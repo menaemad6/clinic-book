@@ -40,4 +40,4 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Status
 
-Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1. Foundation plan: `plans/261125-1954-once-ui-foundation/plan.md`.
+Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1. Foundation plan: `plans/261125-1954-once-ui-foundation/plan.md`. Deployed: https://clinic-book-mdx363lrg-mena-44af.vercel.app

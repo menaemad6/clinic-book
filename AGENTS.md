@@ -29,7 +29,7 @@ The repo contains the **Next.js 15.5 + Once UI foundation**, plus docs, specs, C
 | State | Zustand (client only) |
 | Backend | Supabase (Postgres, Auth, RLS) |
 | Tests | Vitest + React Testing Library, Playwright |
-| CI/CD | GitHub Actions + Vercel (`dxb1`) |
+| CI/CD | GitHub Actions + Vercel (`fra1`) |
 
 ## 4. Bootstrap (first time on this repo)
 

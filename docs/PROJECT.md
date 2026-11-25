@@ -165,6 +165,7 @@ Rules:
 
 - Repository: https://github.com/menaemad6/clinic-book
 - GitHub Project board: https://github.com/users/menaemad6/projects/1
-- Deployed app: _pending — Vercel Hobby account is at its 200-project limit; free a slot, then `vercel --prod` (region `dxb1`)_
+- Deployed app: https://clinic-book-mdx363lrg-mena-44af.vercel.app (Vercel team `mena-44af`, region `fra1`, CLI deploys)
+- Vercel project: `mena-44af/clinic-book` — GitHub auto-deploy is not linked on that account; deploy with `vercel --prod`
 - Excalidraw (architecture + team): `docs/diagrams/clinic-book.excalidraw`
 - Foundation plan (Once UI, issue #1): `plans/261125-1954-once-ui-foundation/plan.md`

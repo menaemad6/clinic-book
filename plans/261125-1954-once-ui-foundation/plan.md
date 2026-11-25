@@ -98,7 +98,7 @@ Replace the docs-only repo with a runnable **Next.js 15.5 + Once UI 3.1.1** foun
 
 Phases 1–4 and the code part of Phase 5 are merged on `main` (`071d2d3`). CI is green on the PR and on `main`; `npm ci`, lint, typecheck, unit tests, build and the Playwright smoke all pass locally.
 
-**One item remains: deployment.** `vercel --prod` failed with `400: this team has reached the 200 project Hobby limit`. The code is deploy-ready; Mena must delete an unused Vercel project (or provide an existing project name), then run `vercel --prod`.
+**Deployment:** live at https://clinic-book-mdx363lrg-mena-44af.vercel.app (Vercel team `mena-44af`, region `fra1`). `dxb1` is unavailable on the Hobby plan, so `vercel.json` uses `fra1`; Vercel Authentication was disabled for the public demo.
 
 ## Risks & mitigations
 

@@ -95,7 +95,7 @@ Add lazy env validation and Supabase client factories (no schema), pin Node 22, 
          - run: npm run build
    ```
    Keep the job name `Lint, typecheck, test, build` (it is the required status check on `main`).
-7. Create `vercel.json`: `{ "regions": ["dxb1"] }`.
+7. Create `vercel.json`: `{ "regions": ["fra1"] }` (`dxb1` is unavailable on Hobby).
 8. Update `README.md`: stack line (`Next.js 15.5 · TypeScript · Once UI · Supabase ...`), quickstart (`npm ci`, `.env.local`, `npm run dev`), and an "English-only Phase 1" note.
 9. Clean-room verification:
    ```powershell
@@ -139,5 +139,5 @@ gh run list --limit 1       # success
 
 - `cookies()` must be awaited in Next 15; a sync call fails at runtime.
 - Service-role key must never reach the client bundle; keep `admin.ts` out of client imports.
-- Vercel region `dxb1` must be allowed on the plan; if rejected, remove `vercel.json`.
+- Vercel region `fra1` is supported on Hobby; `dxb1` is not.
 - Required status check context must stay exactly `Lint, typecheck, test, build`, otherwise merges block.
