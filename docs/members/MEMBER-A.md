@@ -1,0 +1,73 @@
+# Member A — Account & Onboarding
+
+## One-line
+
+You own everything a doctor does **before patients arrive**: signup, the onboarding wizard that creates the page, and the optional patient account.
+
+## Read first
+
+- [`AGENTS.md`](../../AGENTS.md)
+- [`docs/PROJECT.md`](../PROJECT.md) — especially §8 data model
+- [`docs/GIT_WORKFLOW.md`](../GIT_WORKFLOW.md)
+- [`Spec 01 — Landing Page, Signup & Onboarding`](../specs/01-landing-and-onboarding.md) — **signup + onboarding sections**
+- [`Spec 02 — Public Doctor Page & Booking`](../specs/02-public-page-and-booking.md) — **"Optional patient account" section**
+
+## You own (issues)
+
+| # | Issue | Priority | Depends on |
+|---|---|---|---|
+| 8 | Signup with slug validation | P0 | 2, 6 |
+| 9 | 5-step onboarding wizard + publish | P0 | 8 |
+| 19 | Optional patient account + my bookings | P1 | 8 |
+
+## You own (folders/files)
+
+```
+src/app/(auth)/**
+src/app/onboarding/**
+src/features/auth/**
+src/features/tenant/**
+```
+
+## You must NOT touch
+
+- `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Leader
+- `src/app/(marketing)/**`, `src/features/ai/**`, `src/features/reminders/**`, `tests/e2e/**` — Leader
+- `src/app/[slug]/**`, `src/app/booking/[token]/**` — Member B
+- `src/app/dashboard/**` (including `settings/`), `src/features/dashboard/**`, `src/features/settings/**` — Member C
+
+## What you depend on from the Leader
+
+- Tables `tenants`, `users`, `doctors`, `locations`, `services`, `working_hours`, `patients`.
+- RLS policies for tenant reads/writes.
+- Shared UI in `src/components/ui/**`.
+- Subdomain middleware (you preview the slug; you do not implement routing).
+
+## What "done" means
+
+- A visitor can sign up and receive a valid tenant + slug.
+- Duplicate email, duplicate slug, and reserved slug are rejected with clear messages.
+- Onboarding saves progress and cannot publish without profile + service + one location + hours.
+- Onboarding supports **two or more locations**.
+- Publishing makes the page reachable at `<slug>.<domain>`.
+- Optional patient account shows the patient's bookings.
+- AR/EN and RTL pass at 360px.
+
+## Day plan
+
+- **Day 1:** signup form (static), onboarding screens, patient-account shell.
+- **Day 2:** signup wired to DB, onboarding wired, publish flow, optional patient account.
+- **Day 3:** patient-account polish, RTL/mobile.
+
+## Demo (60s)
+
+Sign up → pick a subdomain → onboarding with **two locations** → publish → open the live page URL → sign in as a patient and see a booking.
+
+## Checklist before the demo
+
+- [ ] Duplicate slug shows a clear error
+- [ ] Publish blocked with zero locations
+- [ ] Live page loads after publish
+- [ ] Patient account shows bookings
+- [ ] AR/EN toggle works
+- [ ] No cross-tenant data visible

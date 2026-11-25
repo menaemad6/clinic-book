@@ -1,0 +1,38 @@
+name: Feature
+description: A user-facing feature or behavior
+title: "[area] "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Spec link
+      placeholder: docs/specs/02-public-page-and-booking.md
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: As a <role>, I want <capability>, so that <outcome>.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable bullets. Each must be verifiable in the demo.
+      placeholder: |
+        - [ ] Two patients cannot book the same slot
+        - [ ] The conflict shows a clear message
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P0 — demo blocker", "P1 — should have", "P2 — nice to have"]
+    validations:
+      required: true

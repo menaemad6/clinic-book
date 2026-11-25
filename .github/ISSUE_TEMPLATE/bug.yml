@@ -1,0 +1,36 @@
+name: Bug
+description: Something is broken or behaves incorrectly
+title: "[bug] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a doctor page
+        2. Book the 6:30 slot
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Chrome 131 / Android 14 / deployed or local
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
