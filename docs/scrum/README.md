@@ -8,11 +8,11 @@ Template:
 # 2025-11-26
 
 ## Done
-- #14 landing page merged
+- #7 landing page merged
 
 ## Next
-- #15 availability engine
-- #16 booking flow
+- #4 availability engine
+- #12 slot picker
 
 ## Blockers
 - Subdomain routing on Vercel — @A investigating

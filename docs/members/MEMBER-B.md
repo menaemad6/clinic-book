@@ -17,9 +17,9 @@ You own the patient's entire experience: the public doctor page, choosing a loca
 
 | # | Issue | Priority | Depends on |
 |---|---|---|---|
-| 12 | Public doctor page | P0 | 2, 6 |
-| 13 | Slot picker + booking form | P0 | 4, 6 |
-| 14 | Manage/reschedule/cancel page | P0 | 5, 13 |
+| 20 | Public doctor page | P0 | 2, 6 |
+| 12 | Slot picker + booking form | P0 | 4, 6 |
+| 13 | Manage/reschedule/cancel page | P0 | 5, 12 |
 
 ## You own (folders/files)
 

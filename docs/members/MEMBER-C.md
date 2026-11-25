@@ -19,8 +19,8 @@ You own the clinic's daily screen and its settings: day calendar, walk-ins, bloc
 |---|---|---|---|
 | 10 | Settings: profile, service, locations, hours | P1 | 2, 6 |
 | 11 | Settings: staff + doctors (clinic) | P1 | 10 |
-| 15 | Dashboard day calendar + list | P0 | 2, 6 |
-| 16 | Walk-ins + block slot | P0 | 15 |
+| 14 | Dashboard day calendar + list | P0 | 2, 6 |
+| 15 | Walk-ins + block slot | P0 | 14 |
 
 ## You own (folders/files)
 

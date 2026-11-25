@@ -40,4 +40,4 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Status
 
-Repo initialized · specs complete · GitHub setup in progress.
+Repo initialized · specs complete · GitHub issues, labels, and milestones created.

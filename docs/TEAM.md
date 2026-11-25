@@ -4,11 +4,13 @@
 
 The **Leader** owns the foundation, landing page, AI, email/reminders, E2E tests, and the hard core. The three members own one clear area each. No one edits another person's folder without an issue and a comment.
 
-Fill in real names/GitHub handles below before creating issues.
+> GitHub issue numbers are the source of truth. The table below matches the live repo.
+
+Fill in real names/GitHub handles below before assigning A/B/C.
 
 | Code | Name | GitHub |
 |---|---|---|
-| Leader | | |
+| Leader | Mena Emad | menaemad6 |
 | A | | |
 | B | | |
 | C | | |
@@ -24,7 +26,7 @@ Fill in real names/GitHub handles below before creating issues.
 
 | Owner | Owns | Delivers |
 |---|---|---|
-| **Leader** | Foundation + landing + AI + email + tests + hard core | Scaffold, CI, Vercel, Supabase schema + RLS, auth base, subdomain middleware, availability engine, atomic booking, API contracts, landing page, AI service suggestion, **confirmation email + 24h reminder**, **E2E test suite**, PR reviews |
+| **Leader** | Foundation + landing + AI + email + tests + hard core | Scaffold, CI, Vercel, Supabase schema + RLS, auth base, subdomain middleware, availability engine, atomic booking, API contracts, landing page, AI service suggestion, confirmation email + 24h reminder, E2E test suite, PR reviews |
 | **Member A** | Account & onboarding | Signup, onboarding wizard, optional patient account |
 | **Member B** | Patient side | Public doctor page, availability calendar, booking form, confirmation, manage/reschedule/cancel |
 | **Member C** | Clinic side | Dashboard (day calendar, walk-ins, block slot), settings (profile, service, locations, hours, staff/doctors) |
@@ -44,8 +46,6 @@ Fill in real names/GitHub handles below before creating issues.
 - `tests/e2e/**` — E2E suite
 - `.github/workflows/**`, `vercel.json`, `.env.example`
 
-Everyone builds against the API contracts, not the internals.
-
 ## API contracts (published Day 1)
 
 ```
@@ -56,7 +56,7 @@ POST /api/bookings/[token]/cancel             → { booking }
 POST /api/ai/suggest                          → { doctorId, urgency, reason }
 ```
 
-## Issue list
+## Issue list (live GitHub numbers)
 
 | # | Issue | Owner | Area | Priority | Depends on |
 |---|---|---|---|---|---|
@@ -71,15 +71,15 @@ POST /api/ai/suggest                          → { doctorId, urgency, reason }
 | 9 | 5-step onboarding wizard + publish | A | onboarding | P0 | 8 |
 | 10 | Settings: profile, service, locations, hours | C | settings | P1 | 2, 6 |
 | 11 | Settings: staff + doctors (clinic) | C | settings | P1 | 10 |
-| 12 | Public doctor page | B | page | P0 | 2, 6 |
-| 13 | Slot picker + booking form | B | booking | P0 | 4, 6 |
-| 14 | Manage/reschedule/cancel page | B | booking | P0 | 5, 13 |
-| 15 | Dashboard day calendar + list | C | dashboard | P0 | 2, 6 |
-| 16 | Walk-ins + block slot | C | dashboard | P0 | 15 |
-| 17 | Confirmation email + 24h reminder job | Leader | email | P0 | 5, 6 |
-| 18 | AI symptom → doctor/service panel | Leader | ai | P1 | 6 |
-| 19 | Optional patient account + my bookings | A | auth | P1 | 8 |
-| 20 | E2E test suite | Leader | tests | P0 | 12, 13, 14, 15 |
+| 12 | Slot picker + booking form | B | booking | P0 | 4, 6 |
+| 13 | Manage/reschedule/cancel page | B | booking | P0 | 5, 12 |
+| 14 | Dashboard day calendar + list | C | dashboard | P0 | 2, 6 |
+| 15 | Walk-ins + block slot | C | dashboard | P0 | 14 |
+| 16 | Confirmation email + 24h reminder job | Leader | reminders | P0 | 5, 6 |
+| 17 | AI symptom → doctor/service panel | Leader | ai | P1 | 6 |
+| 18 | Optional patient account + my bookings | A | auth | P1 | 8 |
+| 19 | E2E test suite | Leader | tests | P0 | 12, 13, 14, 20 |
+| 20 | Public doctor page | B | page | P0 | 2, 6 |
 
 ## Day plan
 

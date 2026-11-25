@@ -18,7 +18,7 @@ You own everything a doctor does **before patients arrive**: signup, the onboard
 |---|---|---|---|
 | 8 | Signup with slug validation | P0 | 2, 6 |
 | 9 | 5-step onboarding wizard + publish | P0 | 8 |
-| 19 | Optional patient account + my bookings | P1 | 8 |
+| 18 | Optional patient account + my bookings | P1 | 8 |
 
 ## You own (folders/files)
 
