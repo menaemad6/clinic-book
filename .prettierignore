@@ -1,0 +1,10 @@
+.next
+node_modules
+package-lock.json
+plans
+docs
+public
+coverage
+playwright-report
+test-results
+*.md

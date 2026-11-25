@@ -12,13 +12,12 @@ Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in thi
 
 ## 2. Current state (read this before doing anything)
 
-The repo currently contains **docs, specs, CI, issue templates, and the project board only**. There is **no app yet**.
+The repo contains the **Next.js 15.5 + Once UI foundation**, plus docs, specs, CI, and the board.
 
-- Issue **#1** (scaffold) creates `package.json`, `src/`, and the Next.js 15.5 + Once UI app (English-only).
-- Until #1 is merged, `npm run dev/build/lint/typecheck/test` do not exist.
-- CI is green by design: it skips Node checks until `package.json` exists.
-- **Do not start feature work before #1 is merged.**
-- If `package.json` is missing, **stop** and comment on your issue: "Blocked: waiting on #1 (scaffold)."
+- `package.json`, `src/`, and the app shell exist; `npm run dev` serves the Once UI smoke page at `http://localhost:3000`.
+- Supabase browser/server/admin clients exist, but there are **no tables or RLS yet** (issue #2).
+- English only in Phase 1: `lang="en" dir="ltr"`. Arabic + RTL are Phase 2.
+- **Feature work starts after issue #1 is merged.** If `package.json` is missing on your branch, stop and comment: "Blocked: waiting on #1 (scaffold)."
 
 ## 3. Stack
 

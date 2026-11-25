@@ -57,24 +57,30 @@ Install `@once-ui-system/core` 3.1.1 and wire config, providers, fonts, theme in
 3. Create `src/app/providers.tsx` as a client component:
    ```tsx
    "use client";
-   import { DataThemeProvider, IconProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
-   import { LayoutProvider } from "@once-ui-system/core/next";
+   import {
+     DataThemeProvider,
+     IconProvider,
+     LayoutProvider,
+     ThemeProvider,
+     ToastProvider,
+   } from "@once-ui-system/core";
    import { dataStyle, style } from "@/resources/once-ui.config";
 
    export function Providers({ children }: { children: React.ReactNode }) {
      return (
-       <ThemeProvider {...style}>
-         <DataThemeProvider {...dataStyle}>
-           <ToastProvider>
-             <IconProvider>
-               <LayoutProvider>{children}</LayoutProvider>
-             </IconProvider>
-           </ToastProvider>
-         </DataThemeProvider>
-       </ThemeProvider>
+       <LayoutProvider>
+         <ThemeProvider {...style}>
+           <DataThemeProvider {...dataStyle}>
+             <ToastProvider>
+               <IconProvider>{children}</IconProvider>
+             </ToastProvider>
+           </DataThemeProvider>
+         </ThemeProvider>
+       </LayoutProvider>
      );
    }
    ```
+   Import `LayoutProvider` from the **package root**, not `@once-ui-system/core/next`. The `/next` entry re-exports server-only OG modules (`node:fs/promises`, `next/og`), which breaks the client webpack build with `UnhandledSchemeError`. Next link/image adapters are deferred until a feature actually needs them.
 4. Rewrite `src/app/layout.tsx`:
    ```tsx
    import "@once-ui-system/core/css/styles.css";
