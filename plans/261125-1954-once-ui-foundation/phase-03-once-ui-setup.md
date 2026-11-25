@@ -132,10 +132,10 @@ npm run build
 npm run dev   # manual checks on http://localhost:3000
 ```
 
-- [ ] `@once-ui-system/core` is `3.1.1` in `package.json`.
-- [ ] Home renders heading, panel, Button, Input, Select, Tag, ThemeSwitcher.
-- [ ] Light/dark switch works; no FOUC on reload.
-- [ ] `npm run build` passes.
+- [x] `@once-ui-system/core` is `3.1.1` in `package.json`.
+- [x] Home renders heading, panel, Button, Input, Select, Tag, ThemeSwitcher.
+- [x] Light/dark switch works; no FOUC on reload.
+- [x] `npm run build` passes.
 
 ## Risks
 

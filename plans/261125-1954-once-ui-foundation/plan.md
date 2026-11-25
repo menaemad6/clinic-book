@@ -1,7 +1,7 @@
 ---
 title: "Once UI Foundation (Issue #1)"
 description: "Install the ClinicBook basis: Next.js 15.5 App Router, Once UI 3.1.1, English-only UI, quality gates, Supabase client basis, CI and Vercel."
-status: pending
+status: in-progress
 priority: P1
 effort: "5h"
 issue: 1
@@ -93,6 +93,12 @@ Replace the docs-only repo with a runnable **Next.js 15.5 + Once UI 3.1.1** foun
 - [ ] CI is green on the PR and on `main`; Vercel builds the app.
 - [ ] `AGENTS.md`, `README.md`, `docs/PROJECT.md`, specs and member briefs say Once UI + English-only.
 - [ ] A member can follow `AGENTS.md` §4 and reach a running dev server in under 5 minutes.
+
+## Status (2026-11-25)
+
+Phases 1–4 and the code part of Phase 5 are merged on `main` (`071d2d3`). CI is green on the PR and on `main`; `npm ci`, lint, typecheck, unit tests, build and the Playwright smoke all pass locally.
+
+**One item remains: deployment.** `vercel --prod` failed with `400: this team has reached the 200 project Hobby limit`. The code is deploy-ready; Mena must delete an unused Vercel project (or provide an existing project name), then run `vercel --prod`.
 
 ## Risks & mitigations
 

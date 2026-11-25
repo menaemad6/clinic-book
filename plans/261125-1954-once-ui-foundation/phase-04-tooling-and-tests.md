@@ -85,10 +85,10 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-- [ ] `npm test` runs Vitest and passes.
-- [ ] `npm run lint` has no errors; `format:check` passes.
-- [ ] `npm run test:e2e` opens the app in Chromium and passes.
-- [ ] `package.json` has all scripts the CI expects.
+- [x] `npm test` runs Vitest and passes.
+- [x] `npm run lint` has no errors; `format:check` passes.
+- [x] `npm run test:e2e` opens the app in Chromium and passes.
+- [x] `package.json` has all scripts the CI expects.
 
 ## Risks
 

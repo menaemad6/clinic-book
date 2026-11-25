@@ -49,9 +49,9 @@ git branch --show-current        # chore/scaffold
 git status --short               # empty
 ```
 
-- [ ] On `chore/scaffold`, clean tree.
-- [ ] `package.json` does not exist.
-- [ ] `node -v` is 20+ (22 preferred).
+- [x] On `chore/scaffold`, clean tree.
+- [x] `package.json` does not exist.
+- [x] `node -v` is 20+ (22 preferred).
 
 ## Risks
 
