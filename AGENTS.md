@@ -14,7 +14,7 @@ Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in thi
 
 The repo currently contains **docs, specs, CI, issue templates, and the project board only**. There is **no app yet**.
 
-- Issue **#1** (scaffold) creates `package.json`, `src/`, and the Next.js app.
+- Issue **#1** (scaffold) creates `package.json`, `src/`, and the Next.js 15.5 + Once UI app (English-only).
 - Until #1 is merged, `npm run dev/build/lint/typecheck/test` do not exist.
 - CI is green by design: it skips Node checks until `package.json` exists.
 - **Do not start feature work before #1 is merged.**
@@ -24,8 +24,9 @@ The repo currently contains **docs, specs, CI, issue templates, and the project 
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 15 (App Router) + TypeScript strict |
-| Styling | Tailwind CSS + shadcn/ui |
+| Framework | Next.js 15.5 (App Router) + TypeScript strict |
+| UI system | Once UI (`@once-ui-system/core`) — props-first; no Tailwind, no shadcn |
+| Language | English only (Phase 1); Arabic + RTL are Phase 2 |
 | State | Zustand (client only) |
 | Backend | Supabase (Postgres, Auth, RLS) |
 | Tests | Vitest + React Testing Library, Playwright |
@@ -93,8 +94,8 @@ All four (`lint`, `typecheck`, `test`, `build`) must pass before a PR.
 5. Conventional Commits only.
 6. Small PRs (< 400 lines).
 7. No secrets in git. Use `.env.local`; document in `.env.example`.
-8. Arabic-first: all UI strings go through the i18n dictionary.
-9. RTL is default; verify every screen.
+8. English only in Phase 1. No i18n layer yet; write English copy directly.
+9. Use Once UI components (`Column`, `Row`, `Grid`, `Button`, `Input`). Do not add Tailwind or shadcn.
 10. No new dependency without a one-line reason.
 11. No PHI. This is a booking app — never store diagnosis, prescriptions, or medical notes.
 12. Do not rewrite another member's work to make your task easier.
@@ -126,7 +127,8 @@ clinic-book/
 │  ├─ app/              # landing, dashboard, [slug] pages
 │  ├─ components/       # shared UI
 │  ├─ features/         # auth, tenant, doctor-page, booking, availability, dashboard, settings, reminders, ai
-│  ├─ lib/              # supabase, email, i18n, utils
+│  ├─ lib/              # supabase, email, utils
+│  ├─ resources/        # once-ui.config.ts (theme, fonts, data style)
 │  └─ server/           # route handlers
 ├─ tests/
 │  ├─ unit/

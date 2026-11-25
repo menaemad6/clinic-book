@@ -21,6 +21,6 @@ Closes #
 - [ ] Tests added or updated
 - [ ] Spec updated (if behavior changed)
 - [ ] Works on the deployed URL
-- [ ] RTL checked
+- [ ] Mobile (360px) checked
 - [ ] Tenant isolation checked (no cross-tenant reads)
 - [ ] No secrets or debug logs

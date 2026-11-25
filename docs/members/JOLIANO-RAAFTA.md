@@ -56,7 +56,7 @@ src/features/tenant/**
 
 - Tables `tenants`, `users`, `doctors`, `locations`, `services`, `working_hours`, `patients`.
 - RLS policies for tenant reads/writes.
-- Shared UI in `src/components/ui/**`.
+- Shared Once UI components in `src/components/**`.
 - Subdomain middleware (you preview the slug; you do not implement routing).
 
 ## What "done" means
@@ -67,7 +67,7 @@ src/features/tenant/**
 - Onboarding supports **two or more locations**.
 - Publishing makes the page reachable at `<slug>.<domain>`.
 - Optional patient account shows the patient's bookings.
-- AR/EN and RTL pass at 360px.
+- English copy and 360px mobile pass.
 
 ## Verify before every PR
 
@@ -84,7 +84,7 @@ Manual:
 
 - **Day 1:** signup form (static), onboarding screens, patient-account shell.
 - **Day 2:** signup wired to DB, onboarding wired, publish flow, optional patient account.
-- **Day 3:** patient-account polish, RTL/mobile.
+- **Day 3:** patient-account polish, mobile.
 
 ## Demo (60s)
 
@@ -96,7 +96,7 @@ Sign up → pick a subdomain → onboarding with **two locations** → publish �
 - [ ] Publish blocked with zero locations
 - [ ] Live page loads after publish
 - [ ] Patient account shows bookings
-- [ ] AR/EN toggle works
+- [ ] English copy reviewed
 - [ ] No cross-tenant data visible
 
 ## If blocked

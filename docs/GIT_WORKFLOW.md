@@ -89,7 +89,7 @@ Closes #12
 
 Review:
 - One approval from another member.
-- Reviewer checks correctness, tests, RLS, RTL, no secrets, no debug logs.
+- Reviewer checks correctness, tests, RLS, no secrets, no debug logs.
 - Author resolves comments. No self-approval.
 - Review within 24 hours.
 
@@ -110,14 +110,13 @@ Merge:
 ## 7. CI
 
 `.github/workflows/ci.yml` runs on every push and PR:
-1. Install (cached)
+1. Install (cached, `npm ci`)
 2. Lint
 3. Typecheck
-4. Unit tests with coverage
+4. Unit tests
 5. Build
-6. Upload coverage
 
-Phase 2 adds Playwright E2E and a Vercel deploy workflow.
+Playwright E2E runs locally; issue #19 wires it into the suite. Vercel deploys on merge.
 
 A PR cannot merge while CI is red.
 

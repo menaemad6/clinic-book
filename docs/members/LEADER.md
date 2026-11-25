@@ -31,7 +31,7 @@ You build the foundation everyone stands on, the landing page, the AI feature, t
 | 4 | Availability engine + unit tests | P0 | 2 |
 | 5 | Atomic booking + concurrency test | P0 | 2 |
 | 6 | Publish 5 API route contracts | P0 | 1 |
-| 7 | Landing page AR/EN | P0 | 1 |
+| 7 | Landing page (English) | P0 | 1 |
 | 16 | Confirmation email + 24h reminder job | P0 | 5, 6 |
 | 17 | AI symptom → doctor/service panel | P1 | 6 |
 | 19 | E2E test suite | P0 | 12, 13, 14, 20 |
@@ -67,10 +67,11 @@ src/features/ai/**
 src/features/reminders/**
 src/lib/email/**
 tests/e2e/**
-src/components/ui/**            # shared UI, everyone uses it
+src/components/**               # shared Once UI compositions
 .github/workflows/**
 vercel.json
 .env.example
+src/resources/once-ui.config.ts
 ```
 
 ## You must NOT touch
@@ -96,7 +97,7 @@ Ship these as stubs first so Joliano, Abanob, and Andrew can build in parallel.
 - `main` always deploys.
 - Every tenant-owned table has RLS.
 - Availability and booking have unit + concurrency tests.
-- Landing page works in AR/EN and at 360px.
+- Landing page works in English and at 360px.
 - A booking triggers a confirmation email with the correct details and manage link.
 - One reminder email is sent 24h before, never twice.
 - AI panel never exposes the API key and always shows the disclaimer.
@@ -117,7 +118,7 @@ Manual:
 
 ## Day plan
 
-- **Day 1:** scaffold, CI green, Supabase project, schema + RLS, subdomain middleware, API stubs, shared UI, landing page, email stub.
+- **Day 1:** scaffold, CI green, Supabase project, schema + RLS, subdomain middleware, API stubs, shared Once UI components, landing page, email stub.
 - **Day 2:** availability engine, atomic booking, confirmation email, reminder job, review PRs.
 - **Day 3:** AI panel, E2E suite, integration fixes, wildcard domain deploy, demo script.
 

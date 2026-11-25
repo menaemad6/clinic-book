@@ -6,7 +6,7 @@ Multi-tenant doctor booking. Every doctor gets a public page on their own subdom
 
 ## Stack
 
-Next.js 15 · TypeScript · Tailwind + shadcn/ui · Supabase (Postgres, Auth, RLS) · Vitest · Playwright · GitHub Actions · Vercel
+Next.js 15.5 · TypeScript · Once UI · Supabase (Postgres, Auth, RLS) · Vitest · Playwright · GitHub Actions · Vercel
 
 ## Docs (read in order)
 
@@ -27,7 +27,7 @@ Next.js 15 · TypeScript · Tailwind + shadcn/ui · Supabase (Postgres, Auth, RL
 ## Quick start
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev
 ```
@@ -40,4 +40,4 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Status
 
-Repo initialized · specs complete · GitHub issues, labels, and milestones created.
+Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1. Foundation plan: `plans/261125-1954-once-ui-foundation/plan.md`.
