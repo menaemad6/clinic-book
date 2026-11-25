@@ -1,4 +1,4 @@
-# Member A — Account & Onboarding
+# Joliano Raafta — Account & Onboarding
 
 ## One-line
 
@@ -33,8 +33,8 @@ src/features/tenant/**
 
 - `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Leader
 - `src/app/(marketing)/**`, `src/features/ai/**`, `src/features/reminders/**`, `tests/e2e/**` — Leader
-- `src/app/[slug]/**`, `src/app/booking/[token]/**` — Member B
-- `src/app/dashboard/**` (including `settings/`), `src/features/dashboard/**`, `src/features/settings/**` — Member C
+- `src/app/[slug]/**`, `src/app/booking/[token]/**` — Abanob Reda
+- `src/app/dashboard/**` (including `settings/`), `src/features/dashboard/**`, `src/features/settings/**` — Andrew Nagy
 
 ## What you depend on from the Leader
 

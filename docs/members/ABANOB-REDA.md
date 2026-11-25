@@ -1,4 +1,4 @@
-# Member B — Patient Side
+# Abanob Reda — Patient Side
 
 ## One-line
 
@@ -34,8 +34,8 @@ src/features/booking/ui/**
 
 - `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Leader
 - `src/features/availability/**`, `src/features/booking/core/**`, `src/server/api/**` — Leader
-- `src/app/(auth)/**`, `src/app/onboarding/**`, `src/app/dashboard/settings/**` — Member A
-- `src/app/dashboard/**`, `src/features/reminders/**` — Member C
+- `src/app/(auth)/**`, `src/app/onboarding/**`, `src/app/dashboard/settings/**` — Joliano Raafta
+- `src/app/dashboard/**`, `src/features/reminders/**` — Andrew Nagy
 
 ## What you depend on from the Leader
 

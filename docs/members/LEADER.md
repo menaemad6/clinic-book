@@ -51,9 +51,9 @@ vercel.json
 
 ## You must NOT touch
 
-- `src/app/(auth)/**`, `src/app/onboarding/**`, `src/features/auth/**`, `src/features/tenant/**` — Member A
-- `src/app/[slug]/**`, `src/app/booking/[token]/**`, `src/features/doctor-page/**`, `src/features/booking/ui/**` — Member B
-- `src/app/dashboard/**` (including `settings/`), `src/features/dashboard/**`, `src/features/settings/**` — Member C
+- `src/app/(auth)/**`, `src/app/onboarding/**`, `src/features/auth/**`, `src/features/tenant/**` — Joliano Raafta
+- `src/app/[slug]/**`, `src/app/booking/[token]/**`, `src/features/doctor-page/**`, `src/features/booking/ui/**` — Abanob Reda
+- `src/app/dashboard/**` (including `settings/`), `src/features/dashboard/**`, `src/features/settings/**` — Andrew Nagy
 
 ## Contracts you publish on Day 1
 

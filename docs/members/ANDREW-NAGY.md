@@ -1,4 +1,4 @@
-# Member C — Clinic Side
+# Andrew Nagy — Clinic Side
 
 ## One-line
 
@@ -35,8 +35,8 @@ src/features/settings/**
 - `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Leader
 - `src/features/availability/**`, `src/features/booking/core/**`, `src/server/api/**` — Leader
 - `src/features/reminders/**`, `src/lib/email/**`, `tests/e2e/**` — Leader
-- `src/app/(auth)/**`, `src/app/onboarding/**` — Member A
-- `src/app/[slug]/**`, `src/app/booking/[token]/**` — Member B
+- `src/app/(auth)/**`, `src/app/onboarding/**` — Joliano Raafta
+- `src/app/[slug]/**`, `src/app/booking/[token]/**` — Abanob Reda
 
 ## What you depend on from the Leader
 

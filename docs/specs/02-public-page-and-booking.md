@@ -1,6 +1,6 @@
 # Spec 02 — Public Doctor Page & Booking
 
-**Owner:** Member B.
+**Owner:** Abanob Reda.
 
 ## Purpose
 

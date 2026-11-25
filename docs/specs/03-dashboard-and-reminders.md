@@ -1,6 +1,6 @@
 # Spec 03 — Clinic Dashboard & Reminders
 
-**Owner:** Member C (dashboard) + Leader (confirmation email + reminders).
+**Owner:** Andrew Nagy (dashboard) + Mena (confirmation email + reminders).
 
 ## Purpose
 

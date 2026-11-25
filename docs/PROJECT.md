@@ -137,10 +137,10 @@ Rules:
 
 | Owner | Area |
 |---|---|
-| **You (Leader)** | Landing page, scaffold, CI/CD, deployment, Supabase schema + RLS, subdomain routing, availability engine, atomic booking, API contracts, AI service suggestion, confirmation email + reminders, E2E tests, reviews |
-| **Member A** | Signup, onboarding wizard, optional patient account |
-| **Member B** | Public doctor page, availability calendar, booking form, manage/reschedule/cancel |
-| **Member C** | Dashboard (day calendar, walk-ins, block), settings (profile, service, locations, hours, staff/doctors) |
+| **Mena Emad (Leader)** | Landing page, scaffold, CI/CD, deployment, Supabase schema + RLS, subdomain routing, availability engine, atomic booking, API contracts, AI service suggestion, confirmation email + reminders, E2E tests, reviews |
+| **Joliano Raafta** | Signup, onboarding wizard, optional patient account |
+| **Abanob Reda** | Public doctor page, availability calendar, booking form, manage/reschedule/cancel |
+| **Andrew Nagy** | Dashboard (day calendar, walk-ins, block), settings (profile, service, locations, hours, staff/doctors) |
 
 ## 10. Milestones
 

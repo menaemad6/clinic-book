@@ -20,9 +20,9 @@ Next.js 15 · TypeScript · Tailwind + shadcn/ui · Supabase (Postgres, Auth, RL
    - `04-ai-service-suggestion.md`
 5. [`docs/members/`](docs/members/) — one brief per member
    - `LEADER.md`
-   - `MEMBER-A.md`
-   - `MEMBER-B.md`
-   - `MEMBER-C.md`
+   - `JOLIANO-RAAFTA.md`
+   - `ABANOB-REDA.md`
+   - `ANDREW-NAGY.md`
 
 ## Quick start
 

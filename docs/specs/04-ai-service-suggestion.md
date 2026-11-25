@@ -1,6 +1,6 @@
 # Spec 04 — AI Service Suggestion
 
-**Owner:** Leader.
+**Owner:** Mena Emad (Leader).
 
 ## Purpose
 

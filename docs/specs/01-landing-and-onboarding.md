@@ -1,6 +1,6 @@
 # Spec 01 — Landing Page, Signup & Onboarding
 
-**Owner:** Leader (landing page) + Member A (signup & onboarding).
+**Owner:** Mena (landing page) + Joliano Raafta (signup & onboarding).
 
 ## Purpose
 
