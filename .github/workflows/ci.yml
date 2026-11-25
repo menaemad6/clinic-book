@@ -67,4 +67,4 @@ jobs:
 
       - name: No app yet
         if: steps.detect.outputs.present == 'false'
-        run: echo "No package.json yet — scaffold is issue #1. Skipping Node checks."
+        run: echo "No package.json yet - scaffold is issue #1. Skipping Node checks."
