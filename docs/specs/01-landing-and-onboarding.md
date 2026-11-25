@@ -14,15 +14,15 @@ Give a doctor or clinic a public landing page, a fast signup, and a guided setup
 ## Public landing page (`/`)
 
 ### Sections
-1. **Header** — logo (placeholder), links: How it works, Features, Login, language toggle (AR/EN), CTA "Create your page".
+1. **Header** — logo (placeholder), links: How it works, Features, Login, CTA "Create your page".
 2. **Hero** — headline, one-line promise, primary CTA, product screenshot.
 3. **How it works** — 3 steps: sign up → set your hours → share your link.
 4. **Features** — own page, online booking, reminders, dashboard.
 5. **FAQ** — 4–5 questions.
-6. **Footer** — links, language toggle.
+6. **Footer** — links.
 
 ### Rules
-- Arabic first (`dir="rtl"`), English toggle.
+- English only in Phase 1 (`dir="ltr"`); Arabic + RTL are Phase 2.
 - Mobile first (360px), one primary CTA per screen.
 - No pricing section in Phase 1.
 - No fake testimonials or fake numbers.
@@ -62,7 +62,7 @@ Give a doctor or clinic a public landing page, a fast signup, and a guided setup
 - A doctor cannot publish with zero locations.
 
 ### Step 3 — Service
-- One visit type: name (e.g., "استشارة"), duration in minutes.
+- One visit type: name (e.g., "Consultation"), duration in minutes.
 - A 5-minute buffer is applied automatically.
 
 ### Step 4 — Working hours
@@ -91,7 +91,7 @@ Give a doctor or clinic a public landing page, a fast signup, and a guided setup
 - [ ] A doctor can add two or more locations during onboarding.
 - [ ] A page cannot be published with missing required fields, including zero locations.
 - [ ] The public page loads at `<slug>.<domain>` after publish.
-- [ ] AR/EN and RTL work on every screen.
+- [ ] English copy and layout work on every screen.
 - [ ] All screens work at 360px width.
 
 ## Edge cases

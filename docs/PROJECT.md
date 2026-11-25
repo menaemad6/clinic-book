@@ -9,7 +9,8 @@
 | Tenant | Solo doctor **or** clinic (clinic can have many doctors) |
 | Staff roles | Receptionist + manager |
 | Patient account | Optional (guest booking works) |
-| Languages | Arabic default + English toggle |
+| Languages | English only (Phase 1); Arabic + RTL in Phase 2 |
+| UI system | Once UI (`@once-ui-system/core`) — no Tailwind, no shadcn |
 | Doctor page | Subdomain; bio, photo, **multiple locations**, hours, contact; **no prices, no reviews** |
 | Service | One visit type per doctor, own duration, 5-min buffer |
 | Slots | 1 patient per slot, up to 1 month ahead, same-day, no minimum notice |
@@ -53,7 +54,7 @@ Private clinics in Egypt still take bookings by phone and WhatsApp. Receptionist
 - Clinic dashboard (day calendar, walk-ins, cancel, block)
 - Email reminder 24h before with confirm/cancel link
 - One AI feature: symptom → suggested doctor/service
-- Arabic-first (RTL) + English toggle
+- English UI (Arabic + RTL in Phase 2)
 - Deployed, CI green
 
 ### Phase 2 — final lab
@@ -166,3 +167,4 @@ Rules:
 - GitHub Project board: https://github.com/users/menaemad6/projects/1
 - Deployed app: _pending issue #1_
 - Excalidraw (architecture + team): `docs/diagrams/clinic-book.excalidraw`
+- Foundation plan (Once UI, issue #1): `plans/261125-1954-once-ui-foundation/plan.md`

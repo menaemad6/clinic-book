@@ -17,7 +17,7 @@ A patient opens a doctor's page, sees real free times, and books an appointment 
 
 ### Rules
 - No prices. No reviews. No medical content.
-- Arabic first, English toggle.
+- English only in Phase 1.
 - Mobile first.
 - Resolve the tenant from the subdomain in one middleware file.
 - Unknown slug → 404 page.
@@ -94,7 +94,7 @@ A patient opens a doctor's page, sees real free times, and books an appointment 
 - [ ] Cancel frees the slot.
 - [ ] Manage link works without login.
 - [ ] An optional account shows the patient's bookings.
-- [ ] Page and flow work on a 360px phone in Arabic.
+- [ ] Page and flow work on a 360px phone.
 
 ## Edge cases
 

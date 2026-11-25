@@ -59,7 +59,7 @@ src/features/settings/**
 
 - Tables `bookings`, `doctors`, `locations`, `services`, `working_hours`, `time_off`, `users`.
 - RLS that scopes every query to the tenant, and to the doctor for doctor-role users.
-- Shared UI in `src/components/ui/**`.
+- Shared Once UI components in `src/components/**`.
 - Booking data for the calendar; use the API shapes in `AGENTS.md` and do not invent new ones.
 
 ## What "done" means
@@ -70,7 +70,7 @@ src/features/settings/**
 - A blocked slot cannot be booked from the public page.
 - Settings can edit profile, service, locations, and working hours.
 - A clinic manager can add/remove doctors and staff.
-- AR/EN and RTL pass at 360px.
+- English copy and 360px mobile pass.
 
 ## Verify before every PR
 
@@ -88,7 +88,7 @@ Manual:
 
 - **Day 1:** dashboard shell + settings screens.
 - **Day 2:** walk-ins, block slot, settings (profile/service/locations/hours).
-- **Day 3:** settings (staff/doctors), RTL/mobile.
+- **Day 3:** settings (staff/doctors), mobile.
 
 ## Demo (60s)
 

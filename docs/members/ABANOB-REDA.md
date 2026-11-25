@@ -72,7 +72,7 @@ Build against Mena's stubs on Day 1; swap to the real responses on Day 2. If a s
 - Booking is auto-confirmed and shows the correct location address.
 - Double-booking shows a clear conflict and refreshes slots.
 - Manage link works without login; reschedule and cancel free the old slot.
-- AR/EN and RTL pass at 360px.
+- English copy and 360px mobile pass.
 
 ## Verify before every PR
 
@@ -89,7 +89,7 @@ Manual:
 
 - **Day 1:** public page layout, calendar shell with mock slots.
 - **Day 2:** wire availability, booking form, confirmation, manage page.
-- **Day 3:** conflict state, reschedule/cancel polish, mobile/RTL.
+- **Day 3:** conflict state, reschedule/cancel polish, mobile.
 
 ## Demo (60s)
 
@@ -101,7 +101,7 @@ Open `dr-ahmed.<domain>` → see two locations → pick one → pick 6:30 PM →
 - [ ] Location is stored on the booking
 - [ ] Double-booking is impossible
 - [ ] Manage link works in a private window
-- [ ] RTL/mobile checked
+- [ ] Mobile (360px) checked
 
 ## If blocked
 

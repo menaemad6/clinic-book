@@ -72,7 +72,7 @@ POST /api/ai/suggest                          → { doctorId, urgency, reason }
 | 4 | Availability engine + unit tests | Mena | booking | P0 | 2 |
 | 5 | Atomic booking + concurrency test | Mena | booking | P0 | 2 |
 | 6 | Publish 5 API route contracts | Mena | api | P0 | 1 |
-| 7 | Landing page AR/EN | Mena | landing | P0 | 1 |
+| 7 | Landing page (English) | Mena | landing | P0 | 1 |
 | 8 | Signup with slug validation | Joliano | auth | P0 | 2, 6 |
 | 9 | 5-step onboarding wizard + publish | Joliano | onboarding | P0 | 8 |
 | 10 | Settings: profile, service, locations, hours | Andrew | settings | P1 | 2, 6 |
@@ -103,9 +103,9 @@ POST /api/ai/suggest                          → { doctorId, urgency, reason }
 
 **Day 3**
 - Mena: AI panel, E2E suite, integration fixes, wildcard domain deploy, demo script.
-- Joliano: patient-account polish, RTL/mobile.
+- Joliano: patient-account polish, mobile.
 - Abanob: booking polish + conflict state.
-- Andrew: settings (staff/doctors), RTL/mobile.
+- Andrew: settings (staff/doctors), mobile.
 
 ## Rules
 

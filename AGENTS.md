@@ -12,20 +12,20 @@ Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in thi
 
 ## 2. Current state (read this before doing anything)
 
-The repo currently contains **docs, specs, CI, issue templates, and the project board only**. There is **no app yet**.
+The repo contains the **Next.js 15.5 + Once UI foundation**, plus docs, specs, CI, and the board.
 
-- Issue **#1** (scaffold) creates `package.json`, `src/`, and the Next.js app.
-- Until #1 is merged, `npm run dev/build/lint/typecheck/test` do not exist.
-- CI is green by design: it skips Node checks until `package.json` exists.
-- **Do not start feature work before #1 is merged.**
-- If `package.json` is missing, **stop** and comment on your issue: "Blocked: waiting on #1 (scaffold)."
+- `package.json`, `src/`, and the app shell exist; `npm run dev` serves the Once UI smoke page at `http://localhost:3000`.
+- Supabase browser/server/admin clients exist, but there are **no tables or RLS yet** (issue #2).
+- English only in Phase 1: `lang="en" dir="ltr"`. Arabic + RTL are Phase 2.
+- **Feature work starts after issue #1 is merged.** If `package.json` is missing on your branch, stop and comment: "Blocked: waiting on #1 (scaffold)."
 
 ## 3. Stack
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 15 (App Router) + TypeScript strict |
-| Styling | Tailwind CSS + shadcn/ui |
+| Framework | Next.js 15.5 (App Router) + TypeScript strict |
+| UI system | Once UI (`@once-ui-system/core`) — props-first; no Tailwind, no shadcn |
+| Language | English only (Phase 1); Arabic + RTL are Phase 2 |
 | State | Zustand (client only) |
 | Backend | Supabase (Postgres, Auth, RLS) |
 | Tests | Vitest + React Testing Library, Playwright |
@@ -93,8 +93,8 @@ All four (`lint`, `typecheck`, `test`, `build`) must pass before a PR.
 5. Conventional Commits only.
 6. Small PRs (< 400 lines).
 7. No secrets in git. Use `.env.local`; document in `.env.example`.
-8. Arabic-first: all UI strings go through the i18n dictionary.
-9. RTL is default; verify every screen.
+8. English only in Phase 1. No i18n layer yet; write English copy directly.
+9. Use Once UI components (`Column`, `Row`, `Grid`, `Button`, `Input`). Do not add Tailwind or shadcn.
 10. No new dependency without a one-line reason.
 11. No PHI. This is a booking app — never store diagnosis, prescriptions, or medical notes.
 12. Do not rewrite another member's work to make your task easier.
@@ -126,7 +126,8 @@ clinic-book/
 │  ├─ app/              # landing, dashboard, [slug] pages
 │  ├─ components/       # shared UI
 │  ├─ features/         # auth, tenant, doctor-page, booking, availability, dashboard, settings, reminders, ai
-│  ├─ lib/              # supabase, email, i18n, utils
+│  ├─ lib/              # supabase, email, utils
+│  ├─ resources/        # once-ui.config.ts (theme, fonts, data style)
 │  └─ server/           # route handlers
 ├─ tests/
 │  ├─ unit/
