@@ -159,3 +159,10 @@ Rules:
 - Two patients cannot take the same slot.
 - The demo runs from the deployed URL without a terminal.
 - Every member has commits, issues, and PRs.
+
+## 12. Links
+
+- Repository: https://github.com/menaemad6/clinic-book
+- GitHub Project board: https://github.com/users/menaemad6/projects/1
+- Deployed app: _pending issue #1_
+- Excalidraw (architecture + team): `docs/diagrams/clinic-book.excalidraw`
