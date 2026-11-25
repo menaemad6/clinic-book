@@ -1,18 +1,25 @@
-# Leader — Foundation, Landing, AI, Email & Core
+# Mena Emad (Leader) — Foundation, Landing, AI, Email & Core
 
 ## One-line
 
-You build the foundation everyone stands on, the landing page, the AI feature, the email/reminder engine, the E2E suite, and the hard booking core. You also review every PR.
+You build the foundation everyone stands on, the landing page, the AI feature, the email/reminder engine, the E2E suite, and the hard booking core. You also review and merge every PR.
 
 ## Read first
 
-- [`AGENTS.md`](../../AGENTS.md)
+- [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes
 - [`docs/PROJECT.md`](../PROJECT.md)
 - [`docs/GIT_WORKFLOW.md`](../GIT_WORKFLOW.md)
 - [`Spec 01 — Landing Page, Signup & Onboarding`](../specs/01-landing-and-onboarding.md) — **landing page section only**
 - [`Spec 02 — Public Doctor Page & Booking`](../specs/02-public-page-and-booking.md) — **availability engine + booking rules**
 - [`Spec 03 — Clinic Dashboard & Reminders`](../specs/03-dashboard-and-reminders.md) — **confirmation email + reminder sections**
 - [`Spec 04 — AI Service Suggestion`](../specs/04-ai-service-suggestion.md)
+
+## Prerequisites
+
+- You are the repo admin on `menaemad6/clinic-book`.
+- You have a Supabase project and a Vercel account.
+- You will add Joliano, Abanob, and Andrew as collaborators before they start.
+- You ran `git pull`, `npm install`, and have `.env.local`.
 
 ## You own (issues)
 
@@ -28,6 +35,23 @@ You build the foundation everyone stands on, the landing page, the AI feature, t
 | 16 | Confirmation email + 24h reminder job | P0 | 5, 6 |
 | 17 | AI symptom → doctor/service panel | P1 | 6 |
 | 19 | E2E test suite | P0 | 12, 13, 14, 20 |
+
+## Start here (do them in this order)
+
+| Order | Issue | Branch | PR title |
+|---|---|---|---|
+| 1 | #1 | `chore/scaffold` | `chore(infra): scaffold Next.js + CI + Vercel` |
+| 2 | #2 | `feat/db-schema-rls` | `feat(db): schema and RLS policies` |
+| 3 | #6 | `feat/api-contracts` | `feat(api): publish route contracts` |
+| 4 | #3 | `feat/subdomain-middleware` | `feat(infra): subdomain middleware` |
+| 5 | #4 | `feat/availability-engine` | `feat(booking): availability engine` |
+| 6 | #5 | `feat/atomic-booking` | `feat(booking): atomic booking` |
+| 7 | #7 | `feat/landing-page` | `feat(landing): marketing page` |
+| 8 | #16 | `feat/email-and-reminders` | `feat(reminders): confirmation email and 24h reminder` |
+| 9 | #17 | `feat/ai-suggestion` | `feat(ai): symptom to doctor suggestion` |
+| 10 | #19 | `test/e2e-suite` | `test(e2e): cover the demo path` |
+
+**Order matters:** #1, #2, and #6 unblock everyone. Merge those first.
 
 ## You own (folders/files)
 
@@ -57,7 +81,7 @@ vercel.json
 
 ## Contracts you publish on Day 1
 
-```
+```http
 GET  /api/availability?doctorId=&date=        → { slots: [...] }
 POST /api/bookings                            → { booking, manageToken }   # also sends confirmation email
 POST /api/bookings/[token]/reschedule         → { booking }
@@ -65,7 +89,7 @@ POST /api/bookings/[token]/cancel             → { booking }
 POST /api/ai/suggest                          → { doctorId, urgency, reason }
 ```
 
-Ship these as stubs first so A/B/C can build in parallel.
+Ship these as stubs first so Joliano, Abanob, and Andrew can build in parallel.
 
 ## What "done" means
 
@@ -78,6 +102,18 @@ Ship these as stubs first so A/B/C can build in parallel.
 - AI panel never exposes the API key and always shows the disclaimer.
 - E2E suite is green and covers booking + dashboard.
 - Every member PR reviewed within 24h.
+
+## Verify before every PR
+
+```bash
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+Manual:
+- Two browsers cannot book the same slot.
+- Tenant A cannot read tenant B (RLS test).
+- Confirmation email arrives once; reminder arrives once.
+- E2E suite passes.
 
 ## Day plan
 
@@ -98,3 +134,7 @@ Landing page → sign up → seeded doctor page → book → **confirmation emai
 - [ ] Reminder email sent once, 24h before
 - [ ] AI key is server-only
 - [ ] No member is blocked
+
+## If blocked
+
+Comment on the issue with what you tried and the exact error. Since you are the reviewer, ask a member to review your PRs where possible; if none is available, note it in the PR.

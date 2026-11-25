@@ -6,12 +6,18 @@ You own the patient's entire experience: the public doctor page, choosing a loca
 
 ## Read first
 
-- [`AGENTS.md`](../../AGENTS.md)
+- [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes
 - [`docs/PROJECT.md`](../PROJECT.md) — §8 data model
 - [`docs/GIT_WORKFLOW.md`](../GIT_WORKFLOW.md)
 - [`Spec 01 — Landing Page, Signup & Onboarding`](../specs/01-landing-and-onboarding.md) — **public page content + locations**
 - [`Spec 02 — Public Doctor Page & Booking`](../specs/02-public-page-and-booking.md) — **your main spec**
 - [`Spec 03 — Clinic Dashboard & Reminders`](../specs/03-dashboard-and-reminders.md) — **booking statuses only**
+
+## Prerequisites
+
+- Issue **#1 (scaffold)** is merged and `package.json` exists. **If not, stop.**
+- You are added as a collaborator on `menaemad6/clinic-book`.
+- You ran `git pull`, `npm install`, and have `.env.local`.
 
 ## You own (issues)
 
@@ -20,6 +26,16 @@ You own the patient's entire experience: the public doctor page, choosing a loca
 | 20 | Public doctor page | P0 | 2, 6 |
 | 12 | Slot picker + booking form | P0 | 4, 6 |
 | 13 | Manage/reschedule/cancel page | P0 | 5, 12 |
+
+## Start here (do them in this order)
+
+| Order | Issue | Branch | PR title |
+|---|---|---|---|
+| 1 | #20 | `feat/public-doctor-page` | `feat(page): public doctor page` |
+| 2 | #12 | `feat/booking-form` | `feat(booking): slot picker and booking form` |
+| 3 | #13 | `feat/manage-booking` | `feat(booking): manage, reschedule, cancel` |
+
+For each: move the issue to **In Progress** → branch from `main` → build → verify → PR (`Closes #N`) → move to **In Review** → request `@menaemad6`. **Do not merge.**
 
 ## You own (folders/files)
 
@@ -32,12 +48,13 @@ src/features/booking/ui/**
 
 ## You must NOT touch
 
-- `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Leader
-- `src/features/availability/**`, `src/features/booking/core/**`, `src/server/api/**` — Leader
+- `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Mena
+- `src/features/availability/**`, `src/features/booking/core/**`, `src/server/api/**` — Mena
+- `src/features/reminders/**`, `src/lib/email/**`, `tests/e2e/**` — Mena
 - `src/app/(auth)/**`, `src/app/onboarding/**`, `src/app/dashboard/settings/**` — Joliano Raafta
 - `src/app/dashboard/**`, `src/features/reminders/**` — Andrew Nagy
 
-## What you depend on from the Leader
+## What you depend on from Mena
 
 - `GET /api/availability?doctorId=&date=` → real slots.
 - `POST /api/bookings` → booking + `manageToken`.
@@ -45,7 +62,7 @@ src/features/booking/ui/**
 - `POST /api/bookings/[token]/cancel`
 - The unique constraint that makes double-booking impossible.
 
-Build against the stubs on Day 1; swap to real responses on Day 2.
+Build against Mena's stubs on Day 1; swap to the real responses on Day 2. If a shape is missing a field, comment on issue **#6** — do not invent a parallel API.
 
 ## What "done" means
 
@@ -56,6 +73,17 @@ Build against the stubs on Day 1; swap to real responses on Day 2.
 - Double-booking shows a clear conflict and refreshes slots.
 - Manage link works without login; reschedule and cancel free the old slot.
 - AR/EN and RTL pass at 360px.
+
+## Verify before every PR
+
+```bash
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+Manual:
+- Doctor with 2 locations → both shown; booking stores the chosen one.
+- Book the same slot in two browsers → only one succeeds.
+- Manage link works in a private window; reschedule frees the old slot.
 
 ## Day plan
 
@@ -74,3 +102,7 @@ Open `dr-ahmed.<domain>` → see two locations → pick one → pick 6:30 PM →
 - [ ] Double-booking is impossible
 - [ ] Manage link works in a private window
 - [ ] RTL/mobile checked
+
+## If blocked
+
+Comment on the issue with what you tried and the exact error, and tag `@menaemad6`. Do not guess product behavior.

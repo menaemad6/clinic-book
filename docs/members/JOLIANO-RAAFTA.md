@@ -6,11 +6,17 @@ You own everything a doctor does **before patients arrive**: signup, the onboard
 
 ## Read first
 
-- [`AGENTS.md`](../../AGENTS.md)
+- [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes
 - [`docs/PROJECT.md`](../PROJECT.md) — especially §8 data model
 - [`docs/GIT_WORKFLOW.md`](../GIT_WORKFLOW.md)
 - [`Spec 01 — Landing Page, Signup & Onboarding`](../specs/01-landing-and-onboarding.md) — **signup + onboarding sections**
 - [`Spec 02 — Public Doctor Page & Booking`](../specs/02-public-page-and-booking.md) — **"Optional patient account" section**
+
+## Prerequisites
+
+- Issue **#1 (scaffold)** is merged and `package.json` exists. **If not, stop.**
+- You are added as a collaborator on `menaemad6/clinic-book`.
+- You ran `git pull`, `npm install`, and have `.env.local`.
 
 ## You own (issues)
 
@@ -19,6 +25,16 @@ You own everything a doctor does **before patients arrive**: signup, the onboard
 | 8 | Signup with slug validation | P0 | 2, 6 |
 | 9 | 5-step onboarding wizard + publish | P0 | 8 |
 | 18 | Optional patient account + my bookings | P1 | 8 |
+
+## Start here (do them in this order)
+
+| Order | Issue | Branch | PR title |
+|---|---|---|---|
+| 1 | #8 | `feat/signup` | `feat(auth): signup with slug validation` |
+| 2 | #9 | `feat/onboarding` | `feat(onboarding): wizard and publish` |
+| 3 | #18 | `feat/patient-account` | `feat(auth): optional patient account` |
+
+For each: move the issue to **In Progress** → branch from `main` → build → verify → PR (`Closes #N`) → move to **In Review** → request `@menaemad6`. **Do not merge.**
 
 ## You own (folders/files)
 
@@ -31,12 +47,12 @@ src/features/tenant/**
 
 ## You must NOT touch
 
-- `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Leader
-- `src/app/(marketing)/**`, `src/features/ai/**`, `src/features/reminders/**`, `tests/e2e/**` — Leader
+- `supabase/migrations/**`, `src/lib/supabase/**`, `src/middleware.ts` — Mena
+- `src/app/(marketing)/**`, `src/features/ai/**`, `src/features/reminders/**`, `tests/e2e/**` — Mena
 - `src/app/[slug]/**`, `src/app/booking/[token]/**` — Abanob Reda
 - `src/app/dashboard/**` (including `settings/`), `src/features/dashboard/**`, `src/features/settings/**` — Andrew Nagy
 
-## What you depend on from the Leader
+## What you depend on from Mena
 
 - Tables `tenants`, `users`, `doctors`, `locations`, `services`, `working_hours`, `patients`.
 - RLS policies for tenant reads/writes.
@@ -52,6 +68,17 @@ src/features/tenant/**
 - Publishing makes the page reachable at `<slug>.<domain>`.
 - Optional patient account shows the patient's bookings.
 - AR/EN and RTL pass at 360px.
+
+## Verify before every PR
+
+```bash
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+Manual:
+- Signup with `www` or a taken slug → clear error.
+- Onboarding with 2 locations → publish → live page loads.
+- Patient account shows a booking.
 
 ## Day plan
 
@@ -71,3 +98,7 @@ Sign up → pick a subdomain → onboarding with **two locations** → publish �
 - [ ] Patient account shows bookings
 - [ ] AR/EN toggle works
 - [ ] No cross-tenant data visible
+
+## If blocked
+
+Comment on the issue with what you tried and the exact error, and tag `@menaemad6`. Do not guess product behavior.

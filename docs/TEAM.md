@@ -13,6 +13,14 @@ The **Leader** owns the foundation, landing page, AI, email/reminders, E2E tests
 | B | Abanob Reda | |
 | C | Andrew Nagy | |
 
+## Before members start (blockers)
+
+- [ ] #1 scaffold merged so `package.json` exists on `main`
+- [ ] Fill Joliano's, Abanob's, and Andrew's GitHub handles above
+- [ ] Invite all three as repo collaborators (Settings → Collaborators → Add people)
+- [ ] Give them access to the Project board
+- [ ] Each member runs `git pull`, `npm install`, `npm run dev` and confirms it works
+
 ## Member briefs
 
 - [Mena Emad (Leader) — Foundation, Landing, AI, Email & Core](members/LEADER.md)

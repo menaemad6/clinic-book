@@ -2,13 +2,25 @@
 
 Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in this repo.
 
-**Read this, then `docs/PROJECT.md`, then `docs/GIT_WORKFLOW.md`, then the relevant spec in `docs/specs/`.**
+**Read in this order:** this file → `docs/PROJECT.md` → `docs/GIT_WORKFLOW.md` → `docs/members/<your-member>.md` → the relevant spec in `docs/specs/`.
+
+---
 
 ## 1. What this is
 
 **ClinicBook (working name)** — multi-tenant doctor booking. Each doctor gets a public page on a subdomain; patients book; clinics manage from a dashboard.
 
-## 2. Stack
+## 2. Current state (read this before doing anything)
+
+The repo currently contains **docs, specs, CI, issue templates, and the project board only**. There is **no app yet**.
+
+- Issue **#1** (scaffold) creates `package.json`, `src/`, and the Next.js app.
+- Until #1 is merged, `npm run dev/build/lint/typecheck/test` do not exist.
+- CI is green by design: it skips Node checks until `package.json` exists.
+- **Do not start feature work before #1 is merged.**
+- If `package.json` is missing, **stop** and comment on your issue: "Blocked: waiting on #1 (scaffold)."
+
+## 3. Stack
 
 | Layer | Choice |
 |---|---|
@@ -19,7 +31,19 @@ Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in thi
 | Tests | Vitest + React Testing Library, Playwright |
 | CI/CD | GitHub Actions + Vercel (`dxb1`) |
 
-## 3. Commands
+## 4. Bootstrap (first time on this repo)
+
+```bash
+git checkout main
+git pull
+npm install
+cp .env.example .env.local     # ask Mena for Supabase keys
+npm run dev
+```
+
+If `package.json` does not exist, the scaffold is not merged yet. Stop.
+
+## 5. Commands
 
 ```bash
 npm run dev
@@ -32,7 +56,35 @@ npm run test:e2e
 
 All four (`lint`, `typecheck`, `test`, `build`) must pass before a PR.
 
-## 4. Non-negotiable rules
+## 6. Task loop (every task)
+
+1. Read the GitHub issue and its linked spec.
+2. Move the issue to **In Progress** on the project board.
+3. Branch from up-to-date `main`:
+   ```bash
+   git checkout main && git pull
+   git checkout -b <branch-from-your-member-file>
+   ```
+4. Build only what the issue's acceptance criteria require. No extra scope.
+5. Add or update tests for the behavior.
+6. Verify locally:
+   ```bash
+   npm run lint && npm run typecheck && npm test && npm run build
+   ```
+7. Commit with Conventional Commits:
+   ```bash
+   git add .
+   git commit -m "feat(area): short subject"
+   ```
+8. Push and open a PR:
+   ```bash
+   git push -u origin HEAD
+   gh pr create --fill --body "Closes #N"
+   ```
+9. Move the issue to **In Review** and request a review from `@menaemad6`.
+10. **Do not merge.** Mena merges after review and green CI.
+
+## 7. Non-negotiable rules
 
 1. Never push to `main`. Branch + PR only.
 2. One issue per PR. Link it: `Closes #12`.
@@ -46,8 +98,9 @@ All four (`lint`, `typecheck`, `test`, `build`) must pass before a PR.
 10. No new dependency without a one-line reason.
 11. No PHI. This is a booking app — never store diagnosis, prescriptions, or medical notes.
 12. Do not rewrite another member's work to make your task easier.
+13. Do not change an API contract yourself. Comment on issue #6.
 
-## 5. Definition of Done
+## 8. Definition of Done
 
 - [ ] Merged via reviewed PR
 - [ ] CI green (lint, typecheck, tests, build)
@@ -57,7 +110,7 @@ All four (`lint`, `typecheck`, `test`, `build`) must pass before a PR.
 - [ ] Spec updated if behavior changed
 - [ ] No secrets, no debug logs
 
-## 6. Layout
+## 9. Layout
 
 ```
 clinic-book/
@@ -66,19 +119,22 @@ clinic-book/
 │  ├─ PROJECT.md
 │  ├─ GIT_WORKFLOW.md
 │  ├─ TEAM.md
-│  └─ specs/
+│  ├─ members/          # one brief per member
+│  └─ specs/            # feature specs
 ├─ .github/
 ├─ src/
-│  ├─ app/            # landing, dashboard, [slug] pages
-│  ├─ components/
-│  ├─ features/       # auth, tenant, doctor, booking, availability, reminders, ai
-│  ├─ lib/            # supabase, i18n, utils
-│  └─ server/         # actions, route handlers
+│  ├─ app/              # landing, dashboard, [slug] pages
+│  ├─ components/       # shared UI
+│  ├─ features/         # auth, tenant, doctor-page, booking, availability, dashboard, settings, reminders, ai
+│  ├─ lib/              # supabase, email, i18n, utils
+│  └─ server/           # route handlers
 ├─ tests/
+│  ├─ unit/
+│  └─ e2e/
 └─ supabase/migrations/
 ```
 
-## 7. Domain rules
+## 10. Domain rules
 
 - **Tenant isolation is law.** Every tenant-owned row has `tenant_id`; every table has RLS. A query without a tenant filter is a bug.
 - **Availability is pure.** Slot generation is a pure function of working hours, service duration, buffer, time off, and existing bookings. Inject time; no `Date.now()` inside the engine.
@@ -89,16 +145,61 @@ clinic-book/
 - **Subdomain routing** lives in one middleware file. Do not scatter host parsing.
 - **Manage links** use a random `manage_token`, not the booking id.
 
-## 8. Security
+## 11. Shared contracts
+
+### Data model
+
+| Table | Key fields |
+|---|---|
+| `tenants` | id, name, slug, type, status |
+| `users` | id, tenant_id, email, role (`owner`/`manager`/`receptionist`) |
+| `doctors` | id, tenant_id, name, specialty, bio, photo_url, phone |
+| `locations` | id, tenant_id, doctor_id, name, address, map_url, phone, is_default |
+| `services` | id, tenant_id, doctor_id, name, duration_min, is_default |
+| `working_hours` | id, doctor_id, location_id, weekday, start_time, end_time |
+| `time_off` | id, doctor_id, date, reason |
+| `patients` | id, auth_user_id, name, phone, email |
+| `bookings` | id, doctor_id, location_id, service_id, patient_id, patient_name, phone, age, start_at, end_at, status, manage_token |
+| `reminders` | id, booking_id, channel, scheduled_at, sent_at |
+
+### API shapes (Mena implements; members consume)
+
+```http
+GET /api/availability?doctorId=<uuid>&date=YYYY-MM-DD
+→ { slots: [{ startAt, endAt, locationId }] }
+
+POST /api/bookings
+body: { doctorId, serviceId, locationId, startAt, patient: { name, phone, age } }
+→ { booking: { id, startAt, endAt, status, locationId }, manageToken }
+
+POST /api/bookings/[token]/reschedule
+body: { startAt }
+→ { booking }
+
+POST /api/bookings/[token]/cancel
+→ { booking }
+
+POST /api/ai/suggest
+body: { tenantId, text }
+→ { doctorId, urgency, reason }
+```
+
+If a shape is missing a field you need, comment on issue **#6**. Do not invent a parallel API.
+
+## 12. Security
 
 - RLS on every table.
 - Never trust client-sent `tenant_id`, prices, or slot times; derive them on the server.
 - Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` may reach the browser.
 - Rate-limit signup and booking.
 - Booking pages are public by design; dashboards require auth.
+- The AI key is server-only. Never expose it to the client.
 
-## 9. When unsure
+## 13. If blocked or unsure
 
-1. Read the spec in `docs/specs/`.
-2. Read the linked issue.
-3. If still unclear, ask in the PR. Do not guess.
+1. Re-read the issue and the spec.
+2. Check `docs/specs/` and the API shapes above.
+3. Comment on the issue with what you tried and the exact error, and tag `@menaemad6`.
+4. Do not guess product behavior. Do not edit another member's folder.
+
+Never claim a task is complete without running the verification commands and seeing them pass.
