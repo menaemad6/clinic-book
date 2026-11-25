@@ -25,9 +25,9 @@ You build the foundation everyone stands on, the landing page, the AI feature, t
 | 5 | Atomic booking + concurrency test | P0 | 2 |
 | 6 | Publish 5 API route contracts | P0 | 1 |
 | 7 | Landing page AR/EN | P0 | 1 |
-| 17 | Confirmation email + 24h reminder job | P0 | 5, 6 |
-| 18 | AI symptom → doctor/service panel | P1 | 6 |
-| 20 | E2E test suite | P0 | 12, 13, 14, 20 |
+| 16 | Confirmation email + 24h reminder job | P0 | 5, 6 |
+| 17 | AI symptom → doctor/service panel | P1 | 6 |
+| 19 | E2E test suite | P0 | 12, 13, 14, 20 |
 
 ## You own (folders/files)
 
