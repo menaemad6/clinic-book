@@ -65,9 +65,9 @@ npm run build
 npm run dev   # http://localhost:3000 returns the placeholder
 ```
 
-- [ ] `package.json` exists and has no `tailwindcss` / `shadcn` / `postcss`.
-- [ ] `src/app/` exists; `docs/`, `.github/`, `plans/` untouched.
-- [ ] `npm run build` passes on the placeholder.
+- [x] `package.json` exists and has no `tailwindcss` / `shadcn` / `postcss`.
+- [x] `src/app/` exists; `docs/`, `.github/`, `plans/` untouched.
+- [x] `npm run build` passes on the placeholder.
 
 ## Risks
 
