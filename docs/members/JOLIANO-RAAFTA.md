@@ -16,6 +16,16 @@ Your phase:
 
 Multi-tenant preset theming is deferred; onboarding only needs profile, locations, service and hours, plus the default base look.
 
+## Unblock status (2026-11-26)
+
+**You are not blocked — start now.** On `main` today:
+
+- **Ready:** scaffold (#1), base design system (#26), full schema + RLS + seed (#2, `supabase/migrations/`), API stubs (#6, `src/server/api/`).
+- **Yours to build:** signup (#8), onboarding (#9), patient account (#18). Auth is your slice — nothing waits on Mena for it.
+- **Missing, not blocking:** Supabase keys are empty in `.env.local` (Mena must add them). Create auth users and tenants **server-side** with the service-role client; never trust client `tenant_id`.
+
+**Rule if something is missing or stubbed:** build your slice anyway against the documented contract — the SQL in `supabase/migrations/` and the types/schemas in `src/server/api/schemas.ts`. Isolate any fake with a small adapter so Mena can swap it in. Do not invent a parallel API. Open the PR; Mena reviews and fixes any integration mismatch properly.
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes

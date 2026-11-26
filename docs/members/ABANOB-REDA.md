@@ -16,6 +16,16 @@ Your phase:
 
 MVP renders **one fixed public layout on the base theme**; the preset/template system is deferred to Phase 2.
 
+## Unblock status (2026-11-26)
+
+**You are not blocked — start now.** On `main` today:
+
+- **Ready:** full schema + RLS + seed (#2), all five API routes returning the documented shapes (#6).
+- **Stubbed (safe to build against):** `GET /api/availability` currently returns `{ slots: [] }` (real engine #4 is Mena's next); `POST /api/bookings` + reschedule/cancel return fake bookings (real atomic core #5 follows). **Host routing (#3) is not built yet** — create `src/app/s/[slug]/page.tsx` and the manage routes now; Mena wires `src/middleware.ts`.
+- **Seed for testing:** tenants `dr-ahmed` (2 locations) and `smile-clinic` (2 doctors); see `supabase/seed.sql`.
+
+**Rule if something is missing or stubbed:** build the UI against the documented shapes in `src/server/api/schemas.ts` and `src/features/booking/core/types.ts`. When slots are empty, render from a local fixture behind a flag so you can finish layout; Mena swaps the real engine. Do not change the API shape. Open the PR; Mena reviews and fixes integration properly.
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes
