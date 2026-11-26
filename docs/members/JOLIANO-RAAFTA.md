@@ -4,6 +4,18 @@
 
 You own everything a doctor does **before patients arrive**: signup, the onboarding wizard that creates the page, and the optional patient account.
 
+## Your implementation plan
+
+Master plan: [`plans/261125-2355-phase1-mvp-buildout/plan.md`](../../plans/261125-2355-phase1-mvp-buildout/plan.md)
+
+Your phase:
+
+| Phase | File | Issues |
+|---|---|---|
+| 7 | [Signup + onboarding + patient account](../../plans/261125-2355-phase1-mvp-buildout/phase-07-signup-onboarding.md) | #8, #9, #18 |
+
+Multi-tenant preset theming is deferred; onboarding only needs profile, locations, service and hours, plus the default base look.
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes

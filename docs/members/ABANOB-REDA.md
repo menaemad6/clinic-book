@@ -4,6 +4,18 @@
 
 You own the patient's entire experience: the public doctor page, choosing a location and a slot, booking, and managing the booking afterwards.
 
+## Your implementation plan
+
+Master plan: [`plans/261125-2355-phase1-mvp-buildout/plan.md`](../../plans/261125-2355-phase1-mvp-buildout/plan.md)
+
+Your phase:
+
+| Phase | File | Issues |
+|---|---|---|
+| 8 | [Public page + booking + manage UI](../../plans/261125-2355-phase1-mvp-buildout/phase-08-public-page-booking-ui.md) | #20, #12, #13 |
+
+MVP renders **one fixed public layout on the base theme**; the preset/template system is deferred to Phase 2.
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes
