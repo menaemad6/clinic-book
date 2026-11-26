@@ -2,7 +2,7 @@
 
 Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in this repo.
 
-**Read in this order:** this file → `docs/PROJECT.md` → `docs/GIT_WORKFLOW.md` → `docs/members/<your-member>.md` → the relevant spec in `docs/specs/`.
+**Read in this order:** this file → `DESIGN.md` → `docs/DESIGN_SYSTEM.md` → `docs/PROJECT.md` → `docs/GIT_WORKFLOW.md` → `docs/members/<your-member>.md` → the relevant spec in `docs/specs/`.
 
 ---
 
@@ -99,6 +99,7 @@ All four (`lint`, `typecheck`, `test`, `build`) must pass before a PR.
 11. No PHI. This is a booking app — never store diagnosis, prescriptions, or medical notes.
 12. Do not rewrite another member's work to make your task easier.
 13. Do not change an API contract yourself. Comment on issue #6.
+14. UI work reads `DESIGN.md` and uses the tokens/utilities in `src/app/globals.css`. No hardcoded tenant colours, fonts or arbitrary CSS.
 
 ## 8. Definition of Done
 
