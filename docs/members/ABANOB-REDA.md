@@ -14,7 +14,7 @@ Your phase:
 |---|---|---|
 | 8 | [Public page + booking + manage UI](../../plans/261125-2355-phase1-mvp-buildout/phase-08-public-page-booking-ui.md) | #20, #12, #13 |
 
-The three public templates/sections are detailed in [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md) (Phase 5 there).
+MVP renders **one fixed public layout on the base theme**; the preset/template system is deferred to Phase 2.
 
 ## Read first
 

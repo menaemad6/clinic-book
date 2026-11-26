@@ -14,7 +14,7 @@ Your phase:
 |---|---|---|
 | 9 | [Dashboard + settings](../../plans/261125-2355-phase1-mvp-buildout/phase-09-dashboard-settings.md) | #14, #15, #10, #11 |
 
-The settings "Public page" tab consumes the shared theme pickers from [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md) (Phase 8 there).
+MVP settings edit page copy/logo only; preset/template pickers are deferred.
 
 ## Read first
 

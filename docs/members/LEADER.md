@@ -21,7 +21,7 @@ Your phases (do them in this order — Phase 1/2/3 unblock everyone):
 | 10 | [Email/reminders + AI](../../plans/261125-2355-phase1-mvp-buildout/phase-10-email-reminders-ai.md) | #16, #17 |
 | 11 | [E2E + docs + deploy](../../plans/261125-2355-phase1-mvp-buildout/phase-11-e2e-docs-deploy.md) | #19 |
 
-Theming details live in the separate plan [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md).
+Multi-tenant preset theming is **deferred for the MVP**; Phase 1 is the merged base design system (#26).
 
 ## Read first
 

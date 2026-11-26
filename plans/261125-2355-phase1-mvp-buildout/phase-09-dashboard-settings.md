@@ -47,8 +47,8 @@ is tenant-scoped by RLS; a doctor sees only their own calendar.
 - Deleting a location with future bookings → blocked with a clear message.
 - Clinic manager: add/remove doctors (each gets a `doctors` row + page) and add/remove staff
   (owner/manager/receptionist roles).
-- Add a "Public page" tab consuming the shared `PresetPicker`/`TemplatePicker` + content/asset
-  fields from the theming plan (Phase 8 of that plan) — do not fork theme logic.
+- Add a minimal "Public page" tab for page copy/logo (stores `tenant_pages`). Preset/template
+  pickers are deferred; everyone uses the base theme.
 - Validation mirrors onboarding; saves go through server actions with server-derived `tenant_id`.
 
 ## MVP cut

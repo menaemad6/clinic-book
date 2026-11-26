@@ -29,7 +29,8 @@ every table so tenant isolation is enforced by the database, not by app code.
 ## Schema to implement (from `AGENTS.md` §11)
 
 Tables: `tenants`, `users`, `doctors`, `locations`, `services`, `working_hours`,
-`time_off`, `patients`, `bookings`, `reminders`, plus the existing `tenant_pages`.
+`time_off`, `patients`, `bookings`, `reminders`, plus a minimal `tenant_pages`
+(page copy/logo only; `preset_id='porcelain'`, `template_id='classic'` fixed for MVP).
 
 Key columns / constraints:
 
@@ -66,12 +67,13 @@ Rules:
    - `users`: read own tenant staff; owner/manager write.
    - `doctors/locations/services/working_hours/time_off`: staff read own tenant; owner/manager
      (or doctor for own doctor row) write.
-   - `tenant_pages`: anon read active tenants (already in Phase 1 migration); staff read own; owner/manager write.
+   - `tenant_pages`: anon read active tenants; staff read own; owner/manager write.
    - `patients`: staff read own tenant bookings' patients; patient reads own by `auth_user_id`.
    - `bookings`: staff read own tenant (doctor role filtered to `doctor_id`); public insert via
      server (service role) only; manage updates by token via server.
    - `reminders`: staff read own tenant; server writes.
-4. Storage bucket `tenant-assets` policies stay as in Phase 1.
+4. (Optional, deferred) Storage bucket `tenant-assets` for logo/photo uploads — safe to skip for MVP;
+   store `photo_url` as an external URL until assets land.
 
 ## Tasks & Steps
 

@@ -16,8 +16,6 @@ specs:
   - docs/specs/02-public-page-and-booking.md
   - docs/specs/03-dashboard-and-reminders.md
   - docs/specs/04-ai-service-suggestion.md
-  - docs/specs/05-multi-tenant-theming-and-templates.md
-theme-plan: plans/261126-0059-tenant-theming-and-templates/plan.md
 ---
 
 # Phase 1 MVP Buildout
@@ -33,9 +31,11 @@ Goal: a **working app, not a perfect one**. Every phase has an explicit **MVP cu
 smallest version that satisfies the spec's acceptance checklist and lets the next member
 unblock. Skip polish until the demo path is green.
 
-The theming spec/plan (`plans/261126-0059-tenant-theming-and-templates/`) stays the source
-of truth for presets, templates and theme resolution. This plan consumes it in Phases 1, 4,
-7, 8 and 9; it does not duplicate it.
+**MVP simplification:** the earlier multi-tenant preset/template theming work was never
+committed and is deferred. The MVP uses the merged base design system (`globals.css`,
+`DESIGN.md`) with **one fixed public layout and one base theme**. No preset registry, no
+theme picker, no `ThemeInit` per-tenant injection. This is the "working app, not perfect"
+path; multi-tenant theming returns in Phase 2.
 
 ## Goals
 
@@ -57,7 +57,7 @@ of truth for presets, templates and theme resolution. This plan consumes it in P
 |---|---|
 | Demo scope | Phase 1 capabilities only; no payments, reviews, WhatsApp/SMS, waitlist |
 | Language | English only, `lang="en" dir="ltr"` |
-| UI | Once UI only; tenant presets/templates from the theme plan |
+| UI | Once UI + base design system; one fixed public layout (presets deferred) |
 | Time zone | Africa/Cairo everywhere |
 | Booking | Auto-confirmed, one patient per slot, unique `(doctor_id, start_at)` |
 | Patient fields | name, phone, age only — no medical data |
@@ -69,7 +69,7 @@ of truth for presets, templates and theme resolution. This plan consumes it in P
 ## Critical path
 
 ```
-1 (merge theming) → 2 (DB/RLS) → 3 (API stubs) → 4 (routing/theme)
+1 (foundation) → 2 (DB/RLS) → 3 (API stubs) → 4 (host routing)
                                           │
         ┌─────────────────────────────────┼─────────────────────────────┐
         ▼                                 ▼                             ▼
@@ -88,7 +88,7 @@ against stubs while Mena finishes 4/5 in parallel.
 
 | # | Phase | Owner | Issues | Branch | Depends on |
 |---|-------|-------|--------|--------|------------|
-| 1 | [Land foundation + theming](./phase-01-start.md) | Mena | #1, Spec 05 | `feat/tenant-theming` | — |
+| 1 | [Foundation + design system](./phase-01-start.md) | Mena | #1 | `main` (merged) | — |
 | 2 | [DB schema + RLS](./phase-02-db-schema-rls.md) | Mena | #2 | `feat/db-schema-rls` | 1 |
 | 3 | [API contracts (stubs → real)](./phase-03-api-contracts.md) | Mena | #6 | `feat/api-contracts` | 2 |
 | 4 | [Host routing + theme resolution](./phase-04-host-routing-theme.md) | Mena | #3 | `feat/subdomain-middleware` | 1, 3 |
@@ -164,7 +164,8 @@ reminder email with working confirm/cancel links → "Not sure what to book?" AI
 ## Non-goals
 
 Payments, pricing, reviews, WhatsApp/SMS, waitlist, telemedicine, EMR, medical notes,
-Arabic/RTL (Phase 2), tenant-editable CSS, draft/publish workflow.
+Arabic/RTL (Phase 2), tenant-editable CSS, draft/publish workflow, and **multi-tenant
+preset/template theming (deferred to Phase 2)**.
 
 ## Risks & mitigations
 

@@ -14,7 +14,7 @@ Your phase:
 |---|---|---|
 | 7 | [Signup + onboarding + patient account](../../plans/261125-2355-phase1-mvp-buildout/phase-07-signup-onboarding.md) | #8, #9, #18 |
 
-The "Choose a look" step consumes the shared theme pickers from [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md) (Phase 7 there).
+Multi-tenant preset theming is deferred; onboarding only needs profile, locations, service and hours, plus the default base look.
 
 ## Read first
 

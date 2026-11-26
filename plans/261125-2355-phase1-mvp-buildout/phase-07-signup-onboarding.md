@@ -51,8 +51,8 @@ more**, name/address/map/phone, one default; (3) Service — name + duration, 5-
 - Progress persists server-side (tenant/doctor/location/service/hours rows) so refresh restores.
 - Publish readiness check: name + specialty + ≥1 service + **≥1 location** + ≥1 working day.
 - Publish blocked otherwise with a clear message; page then resolves at `<slug>.<domain>`.
-- Add "Choose a look" as a light step using the shared `PresetPicker`/`TemplatePicker`
-  (from `src/features/theme/**`) if the theming branch is merged; otherwise default look.
+- Page copy (headline, about, logo URL) is optional for MVP; the public page renders the
+  doctor row + the base theme. Multi-tenant preset theming is deferred.
 
 ## Patient account (#18)
 

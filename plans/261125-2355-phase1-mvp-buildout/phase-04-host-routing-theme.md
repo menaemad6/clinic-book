@@ -1,33 +1,29 @@
 ---
 phase: 4
-title: "Host routing + theme resolution"
+title: "Host routing"
 status: pending
 priority: P0
-effort: "3h"
+effort: "2h"
 dependencies: [1, 3]
 owner: "Mena (Leader)"
 issues: ["#3"]
 branch: "feat/subdomain-middleware"
 ---
 
-# Phase 4: Host routing + theme resolution
+# Phase 4: Host routing
 
 ## Goal
 
-Turn the host into a tenant and a theme in exactly one place. Platform hosts render the
-product; `<slug>.<domain>` renders that tenant's public page with its preset, on first paint,
-with no flash of the wrong theme.
+Map the request host to a tenant in exactly one place, so `<slug>.<domain>` renders that
+tenant's public page and platform hosts render the product. MVP uses the base theme only.
 
 ## Files to Create / Modify
 
-- Modify: `src/middleware.ts` — host parsing only (no DB here)
-- Modify: `src/features/tenant-page/core/request-theme.ts` — `getRequestScope()` + `resolveRequestTheme()`
-- Modify: `src/features/tenant-page/core/queries.ts` — cached `getTenantPageBySlug`
-- Modify: `src/app/layout.tsx` — async root layout, `data-tenant`, `data-font-pair`, `<ThemeInit>`
-- Modify: `src/app/providers.tsx` — accept resolved style
-- Modify: `src/features/theme/TenantStyleGuard.tsx` — re-assert preset attributes
-- Create: `tests/unit/tenant-page/request-theme.test.ts`
-- Modify: `next.config.ts` — image `remotePatterns` for Supabase storage
+- Create/Modify: `src/middleware.ts` — host parsing only (no DB here)
+- Create: `src/features/tenant/current.ts` — `getTenantSlugFromHeaders()` helper
+- Create: `src/app/s/[slug]/page.tsx` — public page route (Abanob fills the body in Phase 8)
+- Modify: `src/app/layout.tsx` only if the tenant slug must be exposed on `<html>`
+- Create: `tests/unit/middleware/host.test.ts`
 
 ## Tasks & Steps
 
@@ -36,37 +32,28 @@ with no flash of the wrong theme.
    - Tenant host `<slug>.<domain>` → set request header `x-tenant-slug`, rewrite to
      `/s/<slug><pathname>`.
    - Skip `/_next`, `/api`, static files, `favicon.ico`.
-   - Strip ports; handle `*.localhost` for local dev.
-2. **Resolver:**
-   - `getRequestScope()` reads `x-tenant-slug` (NOT the raw host).
-   - `resolveRequestTheme(scope)` → cached tenant page row → preset registry → template
-     registry; unknown → `porcelain`/`classic`; inactive tenant → not public (404).
-3. **Layout:** pass the same style object to `ThemeInit` and `Providers`; put font catalog
-   classes on `<html>`; render `TenantStyleGuard` for tenant scope only.
-4. **Metadata:** `generateMetadata()` reuses the resolver for title/description/favicon.
-5. **Tests:** platform scope, tenant scope, unknown slug fallback, cache key includes revision.
-6. **Manual:** `tenant-a.localhost:3000` vs `tenant-b.localhost:3000` render different CSS
-   vars/fonts; initial HTML contains the scale style tag.
+   - Strip ports; support `*.localhost` for local dev.
+2. Expose `getTenantSlugFromHeaders()` so server components read the header, never the raw host.
+3. Unknown slug → `notFound()`; inactive tenant → 404 on public routes.
+4. **Local dev:** `tenant-a.localhost:3000` works out of the box on most systems; if not,
+   support `?tenant=<slug>` behind a dev-only guard.
+5. Test host parsing (platform vs tenant vs reserved vs port).
 
 ## MVP cut
 
-If wildcard DNS is unavailable locally, support `?tenant=<slug>` behind a dev-only guard and
-`*.localhost`; document the production wildcard as a deploy task in Phase 11. Fallback to
-`porcelain`/`classic` is mandatory — never 500.
+No presets, no `ThemeInit`, no `TenantStyleGuard`. Every tenant renders the base design
+system. Production wildcard domain is a Phase 11 deploy task.
 
 ## Acceptance criteria
 
-- [ ] Platform and tenant scopes are distinguishable from one header.
-- [ ] Tenant public page uses its preset; dashboard/auth use the base theme.
-- [ ] First HTML response contains `data-font-pair`, `data-tenant` and the scale style tag.
-- [ ] Unknown slug → 404; inactive tenant → 404 on public routes.
+- [ ] `<slug>.<domain>` rewrites to `/s/<slug>/…` and sets `x-tenant-slug`.
+- [ ] Platform hosts never see tenant routes.
+- [ ] Unknown/inactive slug → 404.
 - [ ] Host parsing exists only in `src/middleware.ts`.
 
 ## Verification
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
-# with dev server:
-# http://localhost:3000            → base theme
-# http://tenant-a.localhost:3000   → tenant preset
+# dev: http://tenant-a.localhost:3000 → /s/tenant-a
 ```
