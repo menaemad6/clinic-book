@@ -12,16 +12,26 @@ Your phases (do them in this order — Phase 1/2/3 unblock everyone):
 
 | Phase | File | Issues |
 |---|---|---|
-| 1 | [Land foundation + theming](../../plans/261125-2355-phase1-mvp-buildout/phase-01-start.md) | #1, Spec 05 |
-| 2 | [DB schema + RLS](../../plans/261125-2355-phase1-mvp-buildout/phase-02-db-schema-rls.md) | #2 |
-| 3 | [API contracts](../../plans/261125-2355-phase1-mvp-buildout/phase-03-api-contracts.md) | #6 |
-| 4 | [Host routing + theme resolution](../../plans/261125-2355-phase1-mvp-buildout/phase-04-host-routing-theme.md) | #3 |
+| 1 | [Foundation + design system](../../plans/261125-2355-phase1-mvp-buildout/phase-01-start.md) | #1 (done) |
+| 2 | [DB schema + RLS](../../plans/261125-2355-phase1-mvp-buildout/phase-02-db-schema-rls.md) | #2 (done) |
+| 3 | [API contracts](../../plans/261125-2355-phase1-mvp-buildout/phase-03-api-contracts.md) | #6 (done) |
+| 4 | [Host routing](../../plans/261125-2355-phase1-mvp-buildout/phase-04-host-routing-theme.md) | #3 |
 | 5 | [Availability + atomic booking core](../../plans/261125-2355-phase1-mvp-buildout/phase-05-availability-and-booking-core.md) | #4, #5 |
 | 6 | [Landing page](../../plans/261125-2355-phase1-mvp-buildout/phase-06-landing-page.md) | #7 |
 | 10 | [Email/reminders + AI](../../plans/261125-2355-phase1-mvp-buildout/phase-10-email-reminders-ai.md) | #16, #17 |
 | 11 | [E2E + docs + deploy](../../plans/261125-2355-phase1-mvp-buildout/phase-11-e2e-docs-deploy.md) | #19 |
 
 Multi-tenant preset theming is **deferred for the MVP**; Phase 1 is the merged base design system (#26).
+
+## Unblock status (2026-11-26)
+
+**Merged on `main`:** #1 scaffold, #26 base design system, #2 schema + RLS + seed, #6 API stubs, the buildout plan. Members can start.
+
+**Still yours (publish in this order to unblock the rest):** #3 host routing → #4 availability engine + #5 atomic booking (replace the stubs) → #7 landing → #16 email/reminders + #17 AI → #19 E2E/deploy.
+
+**Before members can run data features:** add Supabase keys to `.env.local` (currently empty) and apply `supabase/migrations/*` + `supabase/seed.sql`. Deploy: PR #24 (fra1) is still open.
+
+**Team rule:** if a member needs something not yet built, they implement their slice against the documented contract and open the PR. You review and fix integration properly — nobody waits.
 
 ## Read first
 

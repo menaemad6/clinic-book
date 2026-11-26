@@ -16,6 +16,16 @@ Your phase:
 
 MVP settings edit page copy/logo only; preset/template pickers are deferred.
 
+## Unblock status (2026-11-26)
+
+**You are not blocked — start now.** On `main` today:
+
+- **Ready:** full schema + RLS + seed (#2). All tables your screens need exist: `bookings`, `doctors`, `locations`, `services`, `working_hours`, `time_off`, `users`, `tenant_pages`. RLS already scopes tenant reads and doctor-role bookings.
+- **Yours to build:** dashboard (#14), walk-ins + block (#15), settings (#10, #11). Read Supabase directly with the server client; no new API needed.
+- **Missing, not blocking:** Supabase keys are empty in `.env.local` (Mena must add them). Host routing (#3) is not needed for the dashboard.
+
+**Rule if something is missing or stubbed:** if the DB is unreachable, put reads behind a small query module and return typed fixtures so you can finish the UI; swap to real queries when keys land. Do not invent a parallel API. Open the PR; Mena reviews and fixes integration properly.
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes
