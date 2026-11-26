@@ -4,6 +4,18 @@
 
 You own the clinic's daily screen and its settings: day calendar, walk-ins, blocking time, and managing the doctor profile, locations, hours, and staff.
 
+## Your implementation plan
+
+Master plan: [`plans/261125-2355-phase1-mvp-buildout/plan.md`](../../plans/261125-2355-phase1-mvp-buildout/plan.md)
+
+Your phase:
+
+| Phase | File | Issues |
+|---|---|---|
+| 9 | [Dashboard + settings](../../plans/261125-2355-phase1-mvp-buildout/phase-09-dashboard-settings.md) | #14, #15, #10, #11 |
+
+The settings "Public page" tab consumes the shared theme pickers from [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md) (Phase 8 there).
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes

@@ -4,6 +4,18 @@
 
 You own everything a doctor does **before patients arrive**: signup, the onboarding wizard that creates the page, and the optional patient account.
 
+## Your implementation plan
+
+Master plan: [`plans/261125-2355-phase1-mvp-buildout/plan.md`](../../plans/261125-2355-phase1-mvp-buildout/plan.md)
+
+Your phase:
+
+| Phase | File | Issues |
+|---|---|---|
+| 7 | [Signup + onboarding + patient account](../../plans/261125-2355-phase1-mvp-buildout/phase-07-signup-onboarding.md) | #8, #9, #18 |
+
+The "Choose a look" step consumes the shared theme pickers from [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md) (Phase 7 there).
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes

@@ -4,6 +4,25 @@
 
 You build the foundation everyone stands on, the landing page, the AI feature, the email/reminder engine, the E2E suite, and the hard booking core. You also review and merge every PR.
 
+## Your implementation plan
+
+Master plan: [`plans/261125-2355-phase1-mvp-buildout/plan.md`](../../plans/261125-2355-phase1-mvp-buildout/plan.md)
+
+Your phases (do them in this order — Phase 1/2/3 unblock everyone):
+
+| Phase | File | Issues |
+|---|---|---|
+| 1 | [Land foundation + theming](../../plans/261125-2355-phase1-mvp-buildout/phase-01-start.md) | #1, Spec 05 |
+| 2 | [DB schema + RLS](../../plans/261125-2355-phase1-mvp-buildout/phase-02-db-schema-rls.md) | #2 |
+| 3 | [API contracts](../../plans/261125-2355-phase1-mvp-buildout/phase-03-api-contracts.md) | #6 |
+| 4 | [Host routing + theme resolution](../../plans/261125-2355-phase1-mvp-buildout/phase-04-host-routing-theme.md) | #3 |
+| 5 | [Availability + atomic booking core](../../plans/261125-2355-phase1-mvp-buildout/phase-05-availability-and-booking-core.md) | #4, #5 |
+| 6 | [Landing page](../../plans/261125-2355-phase1-mvp-buildout/phase-06-landing-page.md) | #7 |
+| 10 | [Email/reminders + AI](../../plans/261125-2355-phase1-mvp-buildout/phase-10-email-reminders-ai.md) | #16, #17 |
+| 11 | [E2E + docs + deploy](../../plans/261125-2355-phase1-mvp-buildout/phase-11-e2e-docs-deploy.md) | #19 |
+
+Theming details live in the separate plan [`plans/261126-0059-tenant-theming-and-templates/`](../../plans/261126-0059-tenant-theming-and-templates/plan.md).
+
 ## Read first
 
 - [`AGENTS.md`](../../AGENTS.md) — rules, current state, task loop, API shapes

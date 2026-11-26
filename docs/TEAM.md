@@ -23,10 +23,14 @@ The **Leader** owns the foundation, landing page, AI, email/reminders, E2E tests
 
 ## Member briefs
 
+Each brief links to that member's phase files in the master plan.
+
 - [Mena Emad (Leader) — Foundation, Landing, AI, Email & Core](members/LEADER.md)
 - [Joliano Raafta — Account & Onboarding](members/JOLIANO-RAAFTA.md)
 - [Abanob Reda — Patient Side](members/ABANOB-REDA.md)
 - [Andrew Nagy — Clinic Side](members/ANDREW-NAGY.md)
+
+> **Master implementation plan:** [`plans/261125-2355-phase1-mvp-buildout/plan.md`](../plans/261125-2355-phase1-mvp-buildout/plan.md) — all phases for issues #2–#20, owner per phase, MVP cuts, acceptance criteria.
 
 ## Ownership
 
