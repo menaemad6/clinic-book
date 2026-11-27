@@ -4,7 +4,8 @@ import type { BookingStatus } from "@/features/booking/core/types";
 import { createClient } from "@/lib/supabase/server";
 
 import { dayRange } from "./day";
-import { demoDay, demoViewer } from "./fixtures";
+import { demoDayWithAdds } from "./demo-store";
+import { demoViewer } from "./fixtures";
 import type { DashboardDay, StaffRole, Viewer } from "./types";
 import { scopeToViewer } from "./view";
 
@@ -73,7 +74,7 @@ export async function getDashboardDay(
   day: string,
   demo: boolean,
 ): Promise<DashboardDay> {
-  if (demo) return scopeToViewer(demoDay(day), viewer);
+  if (demo) return scopeToViewer(demoDayWithAdds(day), viewer);
 
   const empty: DashboardDay = { doctors: [], locations: [], bookings: [] };
   if (viewer.role === "doctor" && !viewer.doctorId) return empty;
