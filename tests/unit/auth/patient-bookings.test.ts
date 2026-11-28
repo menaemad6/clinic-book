@@ -33,4 +33,39 @@ describe("patient booking access", () => {
     expect(eq).toHaveBeenCalledWith("email", "test@example.com");
     expect(from).not.toHaveBeenCalledWith("bookings");
   });
+
+  it("only requests bookings for patients matched to the verified identity", async () => {
+    getUser.mockResolvedValue({
+      data: {
+        user: {
+          id: "verified-id",
+          email: "test@example.com",
+          email_confirmed_at: "confirmed",
+        },
+      },
+    });
+    const owned = { id: "linked-patient" };
+    const emailMatch = { id: "email-patient" };
+    const booking = { id: "my-booking" };
+    const limit = vi.fn().mockResolvedValue({ data: [booking], error: null });
+    const order = vi.fn().mockReturnValue({ limit });
+    const neq = vi.fn().mockReturnValue({ order });
+    const restrict = vi.fn().mockReturnValue({ neq });
+    from
+      .mockReturnValueOnce({
+        select: () => ({
+          eq: vi.fn().mockResolvedValue({ data: [owned], error: null }),
+        }),
+      })
+      .mockReturnValueOnce({
+        select: () => ({
+          is: () => ({ eq: vi.fn().mockResolvedValue({ data: [emailMatch], error: null }) }),
+        }),
+      })
+      .mockReturnValueOnce({ select: () => ({ in: restrict }) });
+
+    expect(await getPatientBookings()).toEqual([booking]);
+    expect(restrict).toHaveBeenCalledWith("patient_id", ["linked-patient", "email-patient"]);
+    expect(neq).toHaveBeenCalledWith("status", "blocked");
+  });
 });
