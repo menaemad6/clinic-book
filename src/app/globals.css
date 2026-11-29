@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap");
 
 /* ==========================================================================
-   ClinicBook design system — CSS only
+   ClinicBook design system ΓÇö CSS only
    Base preset: Porcelain / Pine / Brass.
    Source of truth: DESIGN.md and docs/DESIGN_SYSTEM.md.
    No TSX, no Tailwind, no shadcn.
@@ -693,6 +693,196 @@ a:focus-visible {
   }
 }
 
+/* Booking form */
+.cb-booking {
+  width: 100%;
+  max-width: 560px;
+  padding: 28px;
+  margin-inline: auto;
+}
+
+.cb-booking-header {
+  margin-bottom: 28px;
+}
+
+.cb-booking-title {
+  margin: 10px 0 8px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.cb-booking-description {
+  color: var(--cb-ink-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cb-booking-form {
+  display: grid;
+  gap: 20px;
+}
+
+.cb-booking-field {
+  display: grid;
+  gap: 9px;
+}
+
+.cb-booking-field label,
+.cb-booking-label-row label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cb-booking-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--radius-m);
+  background: var(--surface-background);
+  color: var(--cb-ink);
+  font: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.cb-booking-field input:focus-visible {
+  outline: 3px solid var(--cb-focus);
+  outline-offset: 2px;
+}
+
+.cb-booking-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cb-booking-label-row span,
+.cb-booking-hint,
+.cb-booking-footnote {
+  color: var(--cb-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cb-booking-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cb-booking-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--radius-m);
+  background: var(--surface-background);
+  color: var(--cb-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--cb-fast) var(--cb-ease-standard),
+    border-color var(--cb-fast) var(--cb-ease-standard);
+}
+
+.cb-booking-slot:hover {
+  border-color: var(--brand-solid-medium);
+}
+
+.cb-booking-slot.is-selected {
+  border-color: var(--brand-solid-medium);
+  background: var(--brand-background-weak);
+  color: var(--brand-on-background-strong);
+  font-weight: 700;
+}
+
+.cb-booking-divider {
+  border-top: 1px solid var(--cb-line);
+}
+
+.cb-booking-subtitle {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.cb-booking-submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--brand-solid-medium);
+  color: var(--brand-on-solid-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--cb-fast) var(--cb-ease-standard);
+}
+
+.cb-booking-submit:hover:not(:disabled) {
+  background: var(--brand-solid-strong);
+}
+
+.cb-booking-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cb-booking-message {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--cb-info-line);
+  border-radius: var(--radius-m);
+  background: var(--cb-info-bg);
+  color: var(--cb-info-fg);
+  line-height: 1.5;
+}
+
+.cb-booking-footnote {
+  margin: -8px 0 0;
+  text-align: center;
+}
+
+.cb-booking-success {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.cb-booking-success h3,
+.cb-booking-success p {
+  margin: 0;
+}
+
+.cb-booking-success p {
+  color: var(--cb-ink-muted);
+  line-height: 1.6;
+}
+
+.cb-booking-manage-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--brand-on-background-medium);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .cb-booking {
+    padding: 20px 16px;
+  }
+
+  .cb-booking-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Manage booking page */
 .cb-manage-page {
   min-height: 100vh;
@@ -914,30 +1104,4 @@ a:focus-visible {
   .cb-manage-dialog-actions button {
     width: 100%;
   }
-}
-
-.cb-manage-details {
-  display: grid;
-  gap: 16px;
-  margin: 0 0 20px;
-}
-
-.cb-manage-details div {
-  display: grid;
-  gap: 4px;
-}
-
-.cb-manage-details dt {
-  color: var(--neutral-on-background-medium);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.cb-manage-details dd {
-  margin: 0;
-  line-height: 1.6;
-}
-
-.cb-manage-slots {
-  margin-top: 20px;
 }

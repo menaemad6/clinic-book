@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("home renders the Once UI foundation", async ({ page }) => {
+test("landing page renders the ClinicBook offer", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -8,7 +8,8 @@ test("home renders the Once UI foundation", async ({ page }) => {
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "ClinicBook" })).toBeVisible();
-  await expect(page.getByText("Once UI is live")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Appointments, without the phone tag." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Create your page" }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From signup to a live page in one sitting." })).toBeVisible();
   expect(errors).toEqual([]);
 });
