@@ -42,6 +42,10 @@ npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
+## Email and reminders
+
+Set `RESEND_API_KEY` and `EMAIL_FROM` to send confirmation and reminder emails. The reminder job is `GET /api/cron/reminders`; the `Reminder job` workflow calls it hourly when `APP_URL` and `CRON_SECRET` repository secrets exist.
+
 ## Status
 
 Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1.
