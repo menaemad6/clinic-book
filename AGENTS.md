@@ -15,7 +15,8 @@ Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in thi
 The repo contains the **Next.js 15.5 + Once UI foundation**, plus docs, specs, CI, and the board.
 
 - `package.json`, `src/`, and the app shell exist; `npm run dev` serves the Once UI smoke page at `http://localhost:3000`.
-- Supabase browser/server/admin clients exist, but there are **no tables or RLS yet** (issue #2).
+- Supabase is linked and seeded; migrations and RLS are applied. `.env.local` holds the project keys.
+- API handlers live in `src/app/api/**` (Next.js routes). Shared validation/rate-limit helpers stay in `src/server/api/**`.
 - English only in Phase 1: `lang="en" dir="ltr"`. Arabic + RTL are Phase 2.
 - **Feature work starts after issue #1 is merged.** If `package.json` is missing on your branch, stop and comment: "Blocked: waiting on #1 (scaffold)."
 
@@ -171,7 +172,7 @@ GET /api/availability?doctorId=<uuid>&date=YYYY-MM-DD
 → { slots: [{ startAt, endAt, locationId }] }
 
 POST /api/bookings
-body: { doctorId, serviceId, locationId, startAt, patient: { name, phone, age } }
+body: { doctorId, serviceId, locationId, startAt, patient: { name, phone, age, email? } }
 → { booking: { id, startAt, endAt, status, locationId }, manageToken }
 
 POST /api/bookings/[token]/reschedule
