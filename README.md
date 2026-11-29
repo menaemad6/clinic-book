@@ -52,6 +52,8 @@ supabase db query --linked --file supabase/seed.sql
 
 The seed creates `dr-ahmed` (two locations) and `smile-clinic` (two doctors).
 
+For hourly reminders, add repository secrets `APP_URL` and `CRON_SECRET`; the `Reminder job` workflow calls `/api/cron/reminders`.
+
 ## Status
 
 Core booking is live on `main`: landing page, subdomain middleware, availability engine, atomic booking, confirmation/reminder email, AI suggestion, and API routes under `src/app/api/**`.
