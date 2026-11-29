@@ -15,6 +15,7 @@ export const patientSchema = z.object({
   name: z.string().trim().min(2).max(80),
   phone: z.string().trim().min(8).max(20),
   age: z.coerce.number().int().min(0).max(120),
+  email: z.email().max(254).transform((value) => value.toLowerCase()).optional(),
 });
 
 export const bookingBodySchema = z.object({

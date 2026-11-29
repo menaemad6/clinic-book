@@ -1,10 +1,10 @@
-import { randomUUID } from "node:crypto";
+import { createBooking } from "@/features/booking/core/service";
 import { bookingBodySchema } from "@/server/api/schemas";
 import { clientKey, rateLimit } from "@/server/api/rate-limit";
 import { fail, failFromZod, ok } from "@/server/api/respond";
-import type { BookingDTO } from "@/features/booking/core/types";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!rateLimit(`booking:${clientKey(request)}`, 20)) {
@@ -13,20 +13,14 @@ export async function POST(request: Request) {
 
   const json: unknown = await request.json().catch(() => null);
   const parsed = bookingBodySchema.safeParse(json);
-  if (!parsed.success) {
-    return failFromZod(parsed.error);
+  if (!parsed.success) return failFromZod(parsed.error);
+
+  try {
+    const result = await createBooking(parsed.data);
+    if (!result.ok) return fail(result.error.message, result.error.status);
+    return ok({ booking: result.booking, manageToken: result.manageToken }, 201);
+  } catch (error: unknown) {
+    console.error("Booking failed", error);
+    return fail("Could not create the booking. Please try again.", 500);
   }
-
-  const start = new Date(parsed.data.startAt);
-  const end = new Date(start.getTime() + 30 * 60_000);
-
-  const booking: BookingDTO = {
-    id: randomUUID(),
-    startAt: start.toISOString(),
-    endAt: end.toISOString(),
-    status: "confirmed",
-    locationId: parsed.data.locationId,
-  };
-
-  return ok({ booking, manageToken: randomUUID().replace(/-/g, "") }, 201);
 }
