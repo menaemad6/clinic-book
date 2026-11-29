@@ -57,11 +57,16 @@ function offsetMs(at: number, timeZone: string): number {
   return asUtc - Math.floor(at / 1000) * 1000;
 }
 
-/** The UTC instant at which `day` starts in the clinic time zone (DST-aware). */
-export function startOfDay(day: string, timeZone = CLINIC_TIME_ZONE): Date {
-  const guess = Date.parse(`${day}T00:00:00Z`);
+/** The UTC instant of wall-clock `time` (HH:MM) on `day` in the clinic time zone (DST-aware). */
+export function atClinicTime(day: string, time: string, timeZone = CLINIC_TIME_ZONE): Date {
+  const guess = Date.parse(`${day}T${time}:00Z`);
   const first = guess - offsetMs(guess, timeZone);
   return new Date(guess - offsetMs(first, timeZone));
+}
+
+/** The UTC instant at which `day` starts in the clinic time zone (DST-aware). */
+export function startOfDay(day: string, timeZone = CLINIC_TIME_ZONE): Date {
+  return atClinicTime(day, "00:00", timeZone);
 }
 
 /** Half-open UTC range [from, to) covering one clinic day. */
