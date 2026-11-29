@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function getOnboardingData() {
   const session = await createClient();
@@ -8,7 +7,7 @@ export async function getOnboardingData() {
   } = await session.auth.getUser();
   if (!user) return null;
 
-  const db = createAdminClient();
+  const db = session;
   const owner = await db
     .from("users")
     .select("tenant_id, doctor_id")
