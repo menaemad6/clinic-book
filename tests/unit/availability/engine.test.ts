@@ -77,6 +77,24 @@ describe("generateSlots", () => {
     expect(slots.map((slot) => slot.startAt)).toContain("2026-12-07T07:35:00.000Z");
   });
 
+  it("removes a slot when its own buffer overlaps the next booking", () => {
+    const slots = generateSlots({
+      date: monday,
+      now: beforeDay,
+      durationMin: 30,
+      locationIds: [locationId],
+      workingHours: [
+        { locationId, weekday: 1, startTime: "09:00", endTime: "11:00" },
+      ],
+      bookings: [
+        { startAt: "2026-12-07T07:32:00.000Z", endAt: "2026-12-07T08:02:00.000Z" },
+      ],
+    });
+
+    expect(slots.map((slot) => slot.startAt)).not.toContain("2026-12-07T07:00:00.000Z");
+    expect(slots.map((slot) => slot.startAt)).not.toContain("2026-12-07T07:35:00.000Z");
+    expect(slots.map((slot) => slot.startAt)).toContain("2026-12-07T08:10:00.000Z");
+  });
   it("hides slots that already started", () => {
     const slots = generateSlots({
       date: monday,
