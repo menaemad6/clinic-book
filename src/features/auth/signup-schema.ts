@@ -25,8 +25,10 @@ export const slugSchema = z
 export const signupSchema = z.object({
   fullName: z.string().trim().min(2).max(80),
   email: z
-    .email()
+    .string()
+    .trim()
     .max(254)
+    .pipe(z.email("Enter a valid email address."))
     .transform((value) => value.toLowerCase()),
   password: z
     .string()
