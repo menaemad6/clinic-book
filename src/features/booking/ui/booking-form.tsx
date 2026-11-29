@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -7,8 +6,9 @@ import type { BookingRequest, Slot } from "@/features/booking/core/types";
 
 type BookingFormProps = {
   doctorId: string;
+  doctorName: string;
   serviceId: string;
-  locationId: string;
+  locations: Array<{ id: string; name: string; address: string }>;
 };
 
 type BookingResult = {
@@ -31,11 +31,15 @@ function getCairoDate() {
     day: "2-digit",
   }).formatToParts(new Date());
 
-  const values = Object.fromEntries(
-    parts.map((part) => [part.type, part.value]),
-  );
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
 
   return `${values.year}-${values.month}-${values.day}`;
+}
+
+function addDays(value: string, days: number) {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
 }
 
 function formatAppointmentTime(value: string) {
@@ -46,25 +50,36 @@ function formatAppointmentTime(value: string) {
   }).format(new Date(value));
 }
 
+function isValidEgyptianMobile(value: string) {
+  const compact = value.replace(/[^\d+]/g, "");
+  return /^(?:(?:\+20|0020|20)1[0125]\d{8}|01[0125]\d{8})$/.test(compact);
+}
+
 export default function BookingForm({
   doctorId,
+  doctorName,
   serviceId,
-  locationId,
+  locations,
 }: BookingFormProps) {
+  const defaultLocation = locations[0];
+  const [locationId, setLocationId] = useState(defaultLocation?.id ?? "");
   const [date, setDate] = useState("");
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selectedSlot, setSelectedSlot] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [age, setAge] = useState("");
   const [message, setMessage] = useState("");
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [loadingBooking, setLoadingBooking] = useState(false);
   const [manageUrl, setManageUrl] = useState("");
+  const [confirmation, setConfirmation] = useState<{
+    startAt: string;
+    location: (typeof locations)[number];
+  } | null>(null);
 
-  const availableSlots = slots.filter(
-    (slot) => slot.locationId === locationId,
-  );
+  const availableSlots = slots.filter((slot) => slot.locationId === locationId);
 
   async function loadSlots(selectedDate: string) {
     setDate(selectedDate);
@@ -72,6 +87,7 @@ export default function BookingForm({
     setSelectedSlot("");
     setMessage("");
     setManageUrl("");
+    setConfirmation(null);
 
     if (!selectedDate) return;
 
@@ -91,9 +107,7 @@ export default function BookingForm({
         return;
       }
 
-      const receivedSlots: Slot[] = Array.isArray(result.slots)
-        ? result.slots
-        : [];
+      const receivedSlots: Slot[] = Array.isArray(result.slots) ? result.slots : [];
 
       setSlots(receivedSlots);
 
@@ -115,6 +129,21 @@ export default function BookingForm({
       return;
     }
 
+    if (name.trim().length < 2 || name.trim().length > 80) {
+      setMessage("Enter your name using 2 to 80 characters.");
+      return;
+    }
+
+    if (!isValidEgyptianMobile(phone)) {
+      setMessage("Enter a valid Egyptian mobile number.");
+      return;
+    }
+
+    if (!Number.isInteger(Number(age)) || Number(age) < 0 || Number(age) > 120) {
+      setMessage("Enter an age between 0 and 120.");
+      return;
+    }
+
     setLoadingBooking(true);
     setMessage("");
     setManageUrl("");
@@ -128,6 +157,7 @@ export default function BookingForm({
         name: name.trim(),
         phone: phone.trim(),
         age: Number(age),
+        ...(email.trim() ? { email: email.trim() } : {}),
       },
     };
 
@@ -143,9 +173,7 @@ export default function BookingForm({
       if (response.status === 409) {
         await loadSlots(date);
         setSelectedSlot("");
-        setMessage(
-          "This appointment is no longer available. Please choose another time.",
-        );
+        setMessage("This time was just taken. Please choose another time.");
         return;
       }
 
@@ -155,13 +183,15 @@ export default function BookingForm({
       }
 
       if (!result.manageToken) {
-        setMessage(
-          "The booking response was incomplete. Please contact the clinic.",
-        );
+        setMessage("The booking response was incomplete. Please contact the clinic.");
         return;
       }
 
       setManageUrl(`/booking/${encodeURIComponent(result.manageToken)}`);
+      setConfirmation({
+        startAt: result.booking?.startAt ?? selectedSlot,
+        location: locations.find((location) => location.id === locationId) ?? defaultLocation!,
+      });
       setMessage("Your booking was submitted successfully.");
     } catch {
       setMessage("Something went wrong. Please try again.");
@@ -171,7 +201,7 @@ export default function BookingForm({
   }
 
   return (
-    <section className="cb-booking cb-card" id="booking">
+    <section className="cb-booking cb-card" id={`booking-${doctorId}`}>
       <div className="cb-booking-header">
         <span className="cb-eyebrow">APPOINTMENTS</span>
         <h2 className="cb-booking-title">Book an appointment</h2>
@@ -180,21 +210,53 @@ export default function BookingForm({
         </p>
       </div>
 
-      {manageUrl ? (
+      {manageUrl && confirmation ? (
         <div className="cb-booking-success" role="status">
-          <span className="cb-status cb-status-success">
-            Booking submitted
-          </span>
-          <h3>Your request was submitted successfully.</h3>
+          <span className="cb-status cb-status-success">Appointment confirmed</span>
+          <h3>Your appointment is confirmed.</h3>
+          <p>{doctorName}</p>
           <p>
-            Keep this private link to view or manage your appointment.
+            {new Intl.DateTimeFormat("en", {
+              timeZone: "Africa/Cairo",
+              dateStyle: "full",
+              timeStyle: "short",
+            }).format(new Date(confirmation.startAt))}
           </p>
+          <p>
+            {confirmation.location.name}: {confirmation.location.address}
+          </p>
+          <p>Keep this private link to view or manage your appointment.</p>
           <a className="cb-booking-manage-link" href={manageUrl}>
             Manage your booking
           </a>
         </div>
       ) : (
         <form className="cb-booking-form" onSubmit={submitBooking}>
+          {locations.length > 1 && (
+            <fieldset className="cb-booking-field cb-booking-location-picker">
+              <legend>Choose a clinic location</legend>
+              {locations.map((location) => (
+                <label className="cb-booking-location" key={location.id}>
+                  <input
+                    type="radio"
+                    name={`booking-location-${doctorId}`}
+                    value={location.id}
+                    checked={locationId === location.id}
+                    onChange={() => {
+                      setLocationId(location.id);
+                      setSelectedSlot("");
+                    }}
+                    disabled={loadingBooking}
+                  />
+                  <span>
+                    <strong>{location.name}</strong>
+                    <br />
+                    {location.address}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
           <div className="cb-booking-field">
             <label htmlFor="booking-date">Appointment date</label>
             <input
@@ -202,6 +264,7 @@ export default function BookingForm({
               type="date"
               value={date}
               min={getCairoDate()}
+              max={addDays(getCairoDate(), 30)}
               onChange={(event) => loadSlots(event.target.value)}
               required
               disabled={loadingBooking}
@@ -288,6 +351,19 @@ export default function BookingForm({
               onChange={(event) => setAge(event.target.value)}
               placeholder="Your age"
               required
+            />
+          </div>
+
+          <div className="cb-booking-field">
+            <label htmlFor="patient-email">Email (optional)</label>
+            <input
+              id="patient-email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              maxLength={254}
+              autoComplete="email"
             />
           </div>
 

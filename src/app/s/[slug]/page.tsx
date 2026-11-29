@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DoctorProfile from "@/features/doctor-page/doctor-profile";
+import BookingForm from "@/features/booking/ui/booking-form";
 
 type DoctorPageProps = {
   params: Promise<{ slug: string }>;
@@ -209,6 +210,19 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
                     );
                   })}
                 </div>
+              )}
+
+              {defaultService && doctorLocations.length > 0 && (
+                <BookingForm
+                  doctorId={doctor.id}
+                  doctorName={doctor.name}
+                  serviceId={defaultService.id}
+                  locations={doctorLocations.map((location) => ({
+                    id: location.id,
+                    name: location.name,
+                    address: location.address,
+                  }))}
+                />
               )}
             </section>
           );
