@@ -27,3 +27,7 @@ npm-debug.log*
 .vercel
 .turbo
 tsconfig.tsbuildinfo
+
+# local tooling
+.agentkit/
+supabase/.temp/
