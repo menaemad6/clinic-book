@@ -915,3 +915,29 @@ a:focus-visible {
     width: 100%;
   }
 }
+
+.cb-manage-details {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.cb-manage-details div {
+  display: grid;
+  gap: 4px;
+}
+
+.cb-manage-details dt {
+  color: var(--neutral-on-background-medium);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cb-manage-details dd {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cb-manage-slots {
+  margin-top: 20px;
+}

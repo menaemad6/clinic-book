@@ -1,0 +1,88 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import ManageBooking from "@/features/booking/ui/manage-booking";
+
+const details = {
+  status: "confirmed" as const,
+  startAt: "2026-12-10T09:00:00.000Z",
+  endAt: "2026-12-10T09:30:00.000Z",
+  doctorName: "Dr. Ahmed Hassan",
+  doctorPhone: "+201000000001",
+  locationName: "Nasr City Branch",
+  locationAddress: "5 Abbas El Akkad, Cairo",
+  locationMapUrl: null,
+  serviceName: "Consultation",
+  durationMin: 30,
+};
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("ManageBooking", () => {
+  it("loads same-location availability and reschedules with the manage token", async () => {
+    const newSlot = {
+      startAt: "2026-12-11T09:00:00.000Z",
+      endAt: "2026-12-11T09:30:00.000Z",
+      locationId: "location-branch",
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ slots: [newSlot] }) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ booking: { ...newSlot, status: "confirmed" } }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialDetails={details}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("New appointment date"), {
+      target: { value: "2026-12-11" },
+    });
+    fireEvent.click(await screen.findByRole("button", { name: /11:00 AM/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm new appointment" }));
+
+    expect(await screen.findByText("Your appointment has been rescheduled.")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/availability?doctorId=doctor-1&date=2026-12-11",
+    );
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/api/bookings/private-token/reschedule",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ startAt: newSlot.startAt }),
+      }),
+    );
+  });
+
+  it("cancels a confirmed booking through its manage token", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ booking: { status: "cancelled" } }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialDetails={details}
+      />,
+    );
+    fireEvent.click(screen.getAllByRole("button", { name: "Cancel appointment" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm cancellation" }));
+
+    expect(await screen.findByText("Your appointment has been cancelled.")).toBeInTheDocument();
+    expect(screen.getByText("Cancelled")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith("/api/bookings/private-token/cancel", {
+      method: "POST",
+    });
+  });
+});
