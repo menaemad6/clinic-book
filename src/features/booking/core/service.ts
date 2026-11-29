@@ -113,6 +113,25 @@ async function upsertPatient(
   return data.id;
 }
 
+async function insertReminderRows(
+  admin: Admin,
+  booking: { id: string; tenantId: string; startAt: Date },
+): Promise<void> {
+  await admin.from("reminders").insert([
+    {
+      tenant_id: booking.tenantId,
+      booking_id: booking.id,
+      channel: "confirmation",
+      scheduled_at: new Date().toISOString(),
+    },
+    {
+      tenant_id: booking.tenantId,
+      booking_id: booking.id,
+      channel: "email",
+      scheduled_at: new Date(booking.startAt.getTime() - 24 * 60 * 60_000).toISOString(),
+    },
+  ]);
+}
 
 export async function createBooking(input: BookingRequest): Promise<BookingResult> {
   const admin = createAdminClient();
@@ -194,6 +213,18 @@ export async function createBooking(input: BookingRequest): Promise<BookingResul
     throw error;
   }
 
+  await insertReminderRows(admin, {
+    id: data.id,
+    tenantId: service.tenant_id,
+    startAt: start,
+  }).catch((reminderError: unknown) => {
+    console.error("Could not create reminder rows", reminderError);
+  });
+
+  const { sendBookingConfirmation } = await import("@/lib/email/booking-email");
+  await sendBookingConfirmation(data.id).catch((emailError: unknown) => {
+    console.error("Confirmation email failed", emailError);
+  });
 
   return {
     ok: true,
@@ -352,6 +383,12 @@ export async function rescheduleBooking(
     throw error;
   }
 
+  await admin
+    .from("reminders")
+    .update({ scheduled_at: new Date(start.getTime() - 24 * 60 * 60_000).toISOString() })
+    .eq("booking_id", booking.id)
+    .eq("channel", "email")
+    .is("sent_at", null);
 
   return {
     ok: true,
