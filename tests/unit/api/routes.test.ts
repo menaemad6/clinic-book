@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { POST as cancel } from "@/app/api/bookings/[token]/cancel/route";
 import { POST as reschedule } from "@/app/api/bookings/[token]/reschedule/route";
 import { POST as createBooking } from "@/app/api/bookings/route";
 import { GET as availability } from "@/app/api/availability/route";
+
+vi.mock("@/features/availability/data", () => ({
+  getAvailability: vi.fn(async () => ({ ok: true, value: { slots: [] } })),
+}));
 
 const doctorId = "00000000-0000-4000-8000-000000000000";
 
