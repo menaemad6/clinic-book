@@ -42,8 +42,19 @@ npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
+## Database
+
+```bash
+supabase link --project-ref <ref>
+supabase db push --linked
+supabase db query --linked --file supabase/seed.sql
+```
+
+The seed creates `dr-ahmed` (two locations) and `smile-clinic` (two doctors).
+
 ## Status
 
-Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1.
+Core booking is live on `main`: landing page, subdomain middleware, availability engine, atomic booking, confirmation/reminder email, AI suggestion, and API routes under `src/app/api/**`.
 
 - Design system: `DESIGN.md` + `docs/DESIGN_SYSTEM.md` + `src/app/globals.css`
+- Public doctor page, signup/onboarding and dashboard land through member PRs.
