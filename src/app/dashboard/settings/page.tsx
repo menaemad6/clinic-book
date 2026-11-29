@@ -56,6 +56,14 @@ export default async function SettingsPage({ searchParams }: Props) {
         </Text>
       ) : null}
       {header}
+      <Button
+        variant="secondary"
+        size="s"
+        href="/dashboard/settings/team"
+        style={{ alignSelf: "flex-start" }}
+      >
+        Doctors and staff
+      </Button>
 
       {doctors.length > 1 ? (
         <Row as="nav" aria-label="Doctor" gap="8" wrap>
