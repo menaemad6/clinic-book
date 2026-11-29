@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DoctorProfile from "@/features/doctor-page/doctor-profile";
@@ -6,7 +7,15 @@ type DoctorPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const weekdays = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
 export default async function DoctorPage({ params }: DoctorPageProps) {
   const { slug } = await params;
@@ -82,15 +91,23 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
 
         {doctors.map((doctor) => {
           const doctorLocations =
-            locations?.filter((location) => location.doctor_id === doctor.id) ?? [];
+            locations?.filter(
+              (location) => location.doctor_id === doctor.id,
+            ) ?? [];
 
           const doctorServices =
-            services?.filter((service) => service.doctor_id === doctor.id) ?? [];
+            services?.filter(
+              (service) => service.doctor_id === doctor.id,
+            ) ?? [];
 
           const defaultService =
-            doctorServices.find((service) => service.is_default) ?? doctorServices[0];
+            doctorServices.find((service) => service.is_default) ??
+            doctorServices[0];
 
-          const doctorHours = workingHours?.filter((hours) => hours.doctor_id === doctor.id) ?? [];
+          const doctorHours =
+            workingHours?.filter(
+              (hours) => hours.doctor_id === doctor.id,
+            ) ?? [];
 
           return (
             <section className="cb-section" key={doctor.id}>
@@ -109,7 +126,8 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
 
               {doctor.phone && (
                 <p>
-                  Contact: <a href={`tel:${doctor.phone}`}>{doctor.phone}</a>
+                  Contact:{" "}
+                  <a href={`tel:${doctor.phone}`}>{doctor.phone}</a>
                 </p>
               )}
 
@@ -121,25 +139,36 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
                 <div className="cb-section">
                   {doctorLocations.map((location) => {
                     const locationHours = doctorHours.filter(
-                      (hours) => hours.location_id === location.id || hours.location_id === null,
+                      (hours) =>
+                        hours.location_id === location.id ||
+                        hours.location_id === null,
                     );
 
                     return (
                       <article className="cb-card" key={location.id}>
                         <h4>{location.name}</h4>
 
-                        {location.is_default && <p className="cb-eyebrow">MAIN LOCATION</p>}
+                        {location.is_default && (
+                          <p className="cb-eyebrow">MAIN LOCATION</p>
+                        )}
 
                         <p>{location.address}</p>
 
                         {location.phone && (
                           <p>
-                            Phone: <a href={`tel:${location.phone}`}>{location.phone}</a>
+                            Phone:{" "}
+                            <a href={`tel:${location.phone}`}>
+                              {location.phone}
+                            </a>
                           </p>
                         )}
 
                         {location.map_url && (
-                          <a href={location.map_url} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={location.map_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             View on map
                           </a>
                         )}
@@ -147,7 +176,9 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
                         <h4>Working Hours</h4>
 
                         {weekdays.map((day, index) => {
-                          const dayHours = locationHours.filter((hours) => hours.weekday === index);
+                          const dayHours = locationHours.filter(
+                            (hours) => hours.weekday === index,
+                          );
 
                           return (
                             <p key={day}>
@@ -168,7 +199,8 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
 
                         {defaultService ? (
                           <p>
-                            {defaultService.name} ({defaultService.duration_min} minutes)
+                            {defaultService.name} (
+                            {defaultService.duration_min} minutes)
                           </p>
                         ) : (
                           <p>Booking information will be available soon.</p>
