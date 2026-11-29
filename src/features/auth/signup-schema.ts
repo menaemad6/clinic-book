@@ -38,5 +38,5 @@ export const signupSchema = z.object({
   type: z.enum(["doctor", "clinic"]),
   practice: z.string().trim().min(2).max(80),
   slug: slugSchema,
-  terms: z.literal("on"),
+  terms: z.literal("on", "Accept the terms to create an account."),
 });
