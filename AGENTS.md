@@ -172,7 +172,7 @@ GET /api/availability?doctorId=<uuid>&date=YYYY-MM-DD
 → { slots: [{ startAt, endAt, locationId }] }
 
 POST /api/bookings
-body: { doctorId, serviceId, locationId, startAt, patient: { name, phone, age } }
+body: { doctorId, serviceId, locationId, startAt, patient: { name, phone, age, email? } }
 → { booking: { id, startAt, endAt, status, locationId }, manageToken }
 
 POST /api/bookings/[token]/reschedule

@@ -1,35 +1,24 @@
-import { randomUUID } from "node:crypto";
+import { rescheduleBooking } from "@/features/booking/core/service";
 import { rescheduleBodySchema } from "@/server/api/schemas";
 import { fail, failFromZod, ok } from "@/server/api/respond";
-import type { BookingDTO } from "@/features/booking/core/types";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ token: string }> },
-) {
-  const { token } = await params;
-  if (!token) {
-    return fail("Booking not found", 404);
-  }
+type Context = { params: Promise<{ token: string }> };
 
+export async function POST(request: Request, context: Context) {
+  const { token } = await context.params;
   const json: unknown = await request.json().catch(() => null);
   const parsed = rescheduleBodySchema.safeParse(json);
-  if (!parsed.success) {
-    return failFromZod(parsed.error);
+  if (!parsed.success) return failFromZod(parsed.error);
+
+  try {
+    const result = await rescheduleBooking(token, parsed.data.startAt);
+    if (!result.ok) return fail(result.error.message, result.error.status);
+    return ok({ booking: result.booking, details: result.details });
+  } catch (error: unknown) {
+    console.error("Reschedule failed", error);
+    return fail("Could not reschedule this booking. Please try again.", 500);
   }
-
-  const start = new Date(parsed.data.startAt);
-  const end = new Date(start.getTime() + 30 * 60_000);
-
-  const booking: BookingDTO = {
-    id: randomUUID(),
-    startAt: start.toISOString(),
-    endAt: end.toISOString(),
-    status: "confirmed",
-    locationId: "00000000-0000-4000-8000-000000000000",
-  };
-
-  return ok({ booking });
 }

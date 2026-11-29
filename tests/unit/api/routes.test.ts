@@ -5,6 +5,41 @@ import { POST as reschedule } from "@/app/api/bookings/[token]/reschedule/route"
 import { POST as createBooking } from "@/app/api/bookings/route";
 import { GET as availability } from "@/app/api/availability/route";
 
+vi.mock("@/features/booking/core/service", () => ({
+  createBooking: vi.fn(async () => ({
+    ok: true,
+    booking: {
+      id: "booking-id",
+      startAt: "2026-12-01T10:00:00.000Z",
+      endAt: "2026-12-01T10:30:00.000Z",
+      status: "confirmed",
+      locationId: "location-id",
+    },
+    manageToken: "token",
+  })),
+  rescheduleBooking: vi.fn(async () => ({
+    ok: true,
+    booking: {
+      id: "booking-id",
+      startAt: "2026-12-01T11:00:00.000Z",
+      endAt: "2026-12-01T11:30:00.000Z",
+      status: "confirmed",
+      locationId: "location-id",
+    },
+    manageToken: "token",
+  })),
+  cancelBooking: vi.fn(async () => ({
+    ok: true,
+    booking: {
+      id: "booking-id",
+      startAt: "2026-12-01T10:00:00.000Z",
+      endAt: "2026-12-01T10:30:00.000Z",
+      status: "cancelled",
+      locationId: "location-id",
+    },
+    manageToken: "token",
+  })),
+}));
 vi.mock("@/features/availability/data", () => ({
   getAvailability: vi.fn(async () => ({ ok: true, value: { slots: [] } })),
 }));

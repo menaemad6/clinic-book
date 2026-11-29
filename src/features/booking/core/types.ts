@@ -26,6 +26,7 @@ export type PatientInput = {
   name: string;
   phone: string;
   age: number;
+  email?: string;
 };
 
 export type BookingRequest = {
