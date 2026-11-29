@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getPatientBookings } from "@/features/auth/patient-bookings";
 
 const { getUser, from } = vi.hoisted(() => ({ getUser: vi.fn(), from: vi.fn() }));
-vi.mock("@/lib/supabase/server", () => ({ createClient: () => ({ auth: { getUser } }) }));
+vi.mock("@/lib/supabase/server", () => ({ createClient: () => ({ auth: { getUser }, from }) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ from }) }));
 
 describe("patient booking access", () => {

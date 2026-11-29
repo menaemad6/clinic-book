@@ -8,10 +8,13 @@ export async function getPatientBookings() {
   } = await client.auth.getUser();
   if (!user?.email_confirmed_at) return null;
 
-  // Bookings are staff-only under RLS. Use the admin client only after finding
+  const linked = await client.from("patients").select("id").eq("auth_user_id", user.id);
+  if (linked.error) throw Error("Could not load patient records.");
+
+  // Bookings are staff-only under RLS. Restrict the admin query to
   // patient rows owned by the verified user or carrying their verified email.
   const db = createAdminClient();
-  const linked = await db.from("patients").select("id").eq("auth_user_id", user.id);
+
   const byEmail = user.email
     ? await db
         .from("patients")
@@ -19,7 +22,7 @@ export async function getPatientBookings() {
         .is("auth_user_id", null)
         .eq("email", user.email.toLowerCase())
     : { error: null, data: [] };
-  if (linked.error || byEmail.error) throw Error("Could not load patient records");
+  if (byEmail.error) throw Error("Could not load patient records");
   const ids = new Set([...linked.data, ...byEmail.data].map(({ id }) => id));
   if (!ids.size) return [];
 
