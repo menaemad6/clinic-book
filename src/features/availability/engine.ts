@@ -73,7 +73,7 @@ export function generateSlots({
         if (start < nowMs) continue;
 
         const overlaps = booked.some(
-          (range) => start < range.end + bufferMs && end > range.start,
+          (range) => start < range.end + bufferMs && end + bufferMs > range.start,
         );
         if (overlaps) continue;
 
