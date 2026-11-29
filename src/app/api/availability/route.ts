@@ -1,8 +1,9 @@
+import { getAvailability } from "@/features/availability/data";
 import { availabilityQuerySchema } from "@/server/api/schemas";
-import { failFromZod, ok } from "@/server/api/respond";
-import type { Slot } from "@/features/booking/core/types";
+import { failFromZod, fail, ok } from "@/server/api/respond";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -11,10 +12,14 @@ export async function GET(request: Request) {
     date: url.searchParams.get("date"),
   });
 
-  if (!parsed.success) {
-    return failFromZod(parsed.error);
-  }
+  if (!parsed.success) return failFromZod(parsed.error);
 
-  const slots: Slot[] = [];
-  return ok({ slots });
+  try {
+    const result = await getAvailability(parsed.data.doctorId, parsed.data.date);
+    if (!result.ok) return fail(result.error.message, result.error.status);
+    return ok({ slots: result.value.slots });
+  } catch (error: unknown) {
+    console.error("Availability failed", error);
+    return fail("Could not load availability. Please try again.", 500);
+  }
 }
