@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DoctorProfile from "@/features/doctor-page/doctor-profile";
 import BookingForm from "@/features/booking/ui/booking-form";
+import { AiSuggestionPanel } from "@/features/ai/AiSuggestionPanel";
 
 type DoctorPageProps = {
   params: Promise<{ slug: string }>;
@@ -79,6 +80,21 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
     throw new Error("Unable to load clinic information.");
   }
 
+  const aiDoctors = doctors.map((doctor) => {
+    const doctorServices =
+      services?.filter((service) => service.doctor_id === doctor.id) ?? [];
+    const defaultService =
+      doctorServices.find((service) => service.is_default) ?? doctorServices[0];
+
+    return {
+      id: doctor.id,
+      name: doctor.name,
+      specialty: doctor.specialty ?? "General",
+      serviceName: defaultService?.name ?? "Consultation",
+      bookingHref: `#booking-${doctor.id}`,
+    };
+  });
+
   return (
     <main className="cb-container">
       <header className="cb-section">
@@ -86,6 +102,10 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
         <h1>{tenant.name}</h1>
         <p>Meet our doctors and explore our clinic locations.</p>
       </header>
+
+      <section className="cb-section">
+        <AiSuggestionPanel tenantId={tenant.id} doctors={aiDoctors} />
+      </section>
 
       <section className="cb-section">
         <h2>Our Doctors</h2>
