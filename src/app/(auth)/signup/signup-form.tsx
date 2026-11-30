@@ -1,13 +1,15 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useState } from "react";
-import { Button, Column, Input, Text } from "@once-ui-system/core";
+import { Button, Checkbox, Column, Feedback, Input, Select, Text } from "@once-ui-system/core";
+
 import { checkSlug, registerDoctor } from "./actions";
 
 export function SignupForm({ domain }: { domain: string }) {
   const [state, action, pending] = useActionState(registerDoctor, null);
   const [slug, setSlug] = useState("");
   const [availability, setAvailability] = useState("");
+  const [accountType, setAccountType] = useState("doctor");
 
   useEffect(() => {
     if (!slug) return;
@@ -26,6 +28,9 @@ export function SignupForm({ domain }: { domain: string }) {
     };
   }, [slug]);
 
+  const available = availability === "Subdomain available.";
+  const showAvailability = availability.length > 0;
+
   return (
     <form
       onSubmit={(event) => {
@@ -42,31 +47,38 @@ export function SignupForm({ domain }: { domain: string }) {
           autoComplete="name"
           minLength={2}
           maxLength={80}
+          focusRing
           required
         />
-        <Input id="email" name="email" label="Email" type="email" autoComplete="email" required />
         <Input
-          id="password"
-          name="password"
-          label="Password"
-          type="password"
-          autoComplete="new-password"
-          minLength={8}
+          id="email"
+          name="email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          focusRing
           required
         />
-        <label>
-          Account type{" "}
-          <select name="type" defaultValue="doctor">
-            <option value="doctor">Doctor</option>
-            <option value="clinic">Clinic</option>
-          </select>
-        </label>
+        <Select
+          id="account-type"
+          label="Account type"
+          value={accountType}
+          options={[
+            { value: "doctor", label: "Doctor" },
+            { value: "clinic", label: "Clinic" },
+          ]}
+          onValueChange={(next) =>
+            setAccountType(Array.isArray(next) ? (next[0] ?? "doctor") : next)
+          }
+        />
+        <input type="hidden" name="type" value={accountType} />
         <Input
           id="practice"
           name="practice"
           label="Practice name"
           minLength={2}
           maxLength={80}
+          focusRing
           required
         />
         <Input
@@ -82,19 +94,27 @@ export function SignupForm({ domain }: { domain: string }) {
           minLength={3}
           maxLength={30}
           aria-describedby="slug-preview slug-status"
+          focusRing
           required
         />
-        <Text id="slug-preview">
-          {slug || "your-slug"}.{domain}
-        </Text>
-        <Text id="slug-status" aria-live="polite">
-          {availability}
-        </Text>
-        <label>
-          <input type="checkbox" name="terms" required /> I agree to the terms of service.
-        </label>
-        {state?.error && <Text role="alert">{state.error}</Text>}
-        <Button type="submit" variant="primary" loading={pending}>
+        <Column gap="4">
+          <Text id="slug-preview" textVariant="body-default-s" className="cb-mono">
+            {slug || "your-slug"}.{domain}
+          </Text>
+          <Text
+            id="slug-status"
+            aria-live="polite"
+            textVariant="body-default-s"
+            onBackground={
+              !showAvailability ? "neutral-weak" : available ? "success-strong" : "danger-strong"
+            }
+          >
+            {availability}
+          </Text>
+        </Column>
+        <Checkbox id="terms" name="terms" label="I agree to the terms of service." required />
+        {state?.error ? <Feedback tone="danger" description={state.error} /> : null}
+        <Button type="submit" variant="primary" size="l" fillWidth loading={pending}>
           Create account
         </Button>
       </Column>

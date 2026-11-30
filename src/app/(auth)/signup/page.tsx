@@ -1,14 +1,29 @@
-import { Column, Heading, Text } from "@once-ui-system/core";
+import { redirect } from "next/navigation";
+
+import { AuthShell } from "@/components/auth-shell";
+import { signedInPath } from "@/features/auth/post-login";
+import { getSessionProfile } from "@/features/auth/session";
+import { APP_DOMAIN } from "@/lib/brand";
+
 import { SignupForm } from "./signup-form";
 
-export default function SignupPage() {
+export default async function SignupPage() {
+  const profile = await getSessionProfile();
+  if (profile) redirect(signedInPath(profile));
+
   return (
-    <Column as="main" fillWidth horizontal="center" padding="24">
-      <Column fillWidth maxWidth="s" background="surface" border radius="l" padding="24" gap="24">
-        <Heading as="h1">Create your practice account</Heading>
-        <Text>Choose the address patients will use to book with your practice.</Text>
-        <SignupForm domain={process.env.NEXT_PUBLIC_ROOT_DOMAIN || "clinicbook.app"} />
-      </Column>
-    </Column>
+    <AuthShell
+      title="Create your practice account"
+      description="Choose the address patients will use to book with your practice."
+      size="form"
+      footer={
+        <>
+          Already have an account? <a href="/login">Sign in</a>
+        </>
+      }
+      note="Your booking page is public. Your dashboard stays private."
+    >
+      <SignupForm domain={process.env.NEXT_PUBLIC_ROOT_DOMAIN || APP_DOMAIN} />
+    </AuthShell>
   );
 }
