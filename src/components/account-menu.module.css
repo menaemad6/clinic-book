@@ -1,0 +1,57 @@
+.trigger {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--cb-ink);
+  cursor: pointer;
+  transition: background var(--cb-fast) var(--cb-ease-standard);
+}
+
+.trigger:hover {
+  background: var(--neutral-alpha-weak);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--cb-focus);
+  outline-offset: 2px;
+}
+
+.avatar {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--radius-full);
+  background: var(--brand-background-weak);
+}
+
+.chevron {
+  color: var(--cb-ink-muted);
+}
+
+.panel {
+  display: flex;
+  min-width: 16rem;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+
+.divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--cb-line);
+}
