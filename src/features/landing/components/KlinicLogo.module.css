@@ -1,0 +1,35 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-s);
+  color: var(--cb-ink);
+  text-decoration: none;
+}
+
+.mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.wordmark {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--cb-ink);
+}
+
+@media (max-width: 560px) {
+  .mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .wordmark {
+    font-size: 1.15rem;
+  }
+}

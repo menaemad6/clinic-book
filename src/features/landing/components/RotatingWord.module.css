@@ -1,0 +1,25 @@
+.rotator {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+
+.word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.16em);
+  transition:
+    opacity var(--cb-slow) var(--cb-ease-out),
+    transform var(--cb-slow) var(--cb-ease-out);
+  white-space: nowrap;
+}
+
+.active {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transition: none;
+  }
+}

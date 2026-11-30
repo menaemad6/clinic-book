@@ -1,0 +1,48 @@
+.header {
+  max-width: 46rem;
+  margin-bottom: 56px;
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.start {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.description {
+  margin: 16px auto 0;
+  text-wrap: pretty;
+}
+
+.start .description {
+  margin-inline: 0;
+}
+
+.onSolid .eyebrow,
+.onSolid .description {
+  color: var(--brand-on-solid-medium);
+}
+
+.onSolid .title {
+  color: var(--brand-on-solid-strong);
+}
+
+@media (max-width: 900px) {
+  .header {
+    margin-bottom: 32px;
+  }
+}

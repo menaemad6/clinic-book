@@ -1,0 +1,39 @@
+.grid {
+  margin-top: 56px;
+}
+
+.card {
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+.media {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--cb-surface-muted);
+  box-shadow: var(--shadow-s);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta {
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    margin-top: 40px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}

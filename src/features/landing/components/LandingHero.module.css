@@ -1,0 +1,120 @@
+.clone-landing-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--page-background);
+}
+
+.clone-landing-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.clone-landing-hero-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--page-background) 72%, transparent) 0%,
+    transparent 36%
+  );
+  pointer-events: none;
+}
+
+.clone-landing-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.clone-landing-hero-inner {
+  align-items: center;
+  text-align: center;
+}
+
+.clone-landing-hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.clone-landing-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--radius-full);
+  background: var(--surface-background);
+  color: var(--cb-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: var(--shadow-xs);
+}
+
+.clone-landing-hero-eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--cb-brand);
+}
+
+.clone-landing-hero-title {
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.clone-landing-hero-titlePrefix {
+  display: block;
+}
+
+.clone-landing-hero-rotatingWord {
+  color: var(--cb-brand);
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.clone-landing-hero-subhead {
+  max-width: 40rem;
+  margin-inline: auto;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.clone-landing-hero-trust {
+  margin-top: -4px;
+  letter-spacing: 0.01em;
+}
+
+.clone-landing-hero-actions {
+  justify-content: center;
+}
+
+.clone-landing-hero-media {
+  position: relative;
+  width: 100%;
+  max-width: 64rem;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--radius-xl);
+  background: var(--surface-background);
+  box-shadow: var(--shadow-l);
+}
+
+.clone-landing-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .clone-landing-hero-actions {
+    gap: 12px;
+  }
+}
