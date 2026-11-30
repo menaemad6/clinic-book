@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ManageBooking from "@/features/booking/ui/manage-booking";
@@ -16,7 +16,10 @@ const details = {
   durationMin: 30,
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("ManageBooking", () => {
   it("loads same-location availability and reschedules with the manage token", async () => {
@@ -59,6 +62,20 @@ describe("ManageBooking", () => {
         body: JSON.stringify({ startAt: newSlot.startAt }),
       }),
     );
+  });
+
+  it("shows a closed state for a cancelled booking", () => {
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialDetails={{ ...details, status: "cancelled" }}
+      />,
+    );
+
+    expect(screen.getByText("This booking can no longer be changed")).toBeInTheDocument();
+    expect(screen.queryByLabelText("New appointment date")).toBeNull();
   });
 
   it("cancels a confirmed booking through its manage token", async () => {
