@@ -1,4 +1,6 @@
-import { Column, Heading, Text } from "@once-ui-system/core";
+import { Feedback } from "@once-ui-system/core";
+
+import { AuthShell } from "@/components/auth-shell";
 
 export default async function VerifyPage({
   searchParams,
@@ -6,14 +8,28 @@ export default async function VerifyPage({
   searchParams: Promise<{ expired?: string }>;
 }) {
   const { expired } = await searchParams;
+
   return (
-    <Column as="main" maxWidth="s" padding="24" gap="16">
-      <Heading as="h1">{expired ? "This link could not be verified" : "Check your email"}</Heading>
-      <Text>
-        {expired
-          ? "Open the verification link in the same browser you used to sign up. If it has expired, request a new sign-in link."
-          : "Open the verification link in this browser to continue to your practice setup."}
-      </Text>
-    </Column>
+    <AuthShell
+      title={expired ? "This link could not be verified" : "Check your email"}
+      description={
+        expired
+          ? "Open the verification link in the same browser you used to sign up."
+          : "Open the verification link in this browser to continue to your practice setup."
+      }
+      footer={
+        <>
+          Need a new link? <a href="/login">Request one</a>
+        </>
+      }
+    >
+      {expired ? (
+        <Feedback
+          tone="warning"
+          title="Link expired or opened elsewhere"
+          description="If it has expired, request a new sign-in link and open it in the same browser."
+        />
+      ) : null}
+    </AuthShell>
   );
 }

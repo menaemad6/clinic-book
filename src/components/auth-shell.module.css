@@ -1,0 +1,157 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  overflow-x: clip;
+  padding: 96px 24px 56px;
+  background: var(--page-background);
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      46% 42% at 12% 0%,
+      color-mix(in oklab, var(--brand-solid-medium) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 38% at 92% 96%,
+      color-mix(in oklab, var(--accent-solid-medium) 18%, transparent),
+      transparent 70%
+    );
+}
+
+.brand {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  padding: 12px;
+}
+
+.topRight {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 12px;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin-block: auto;
+}
+
+.mainWide {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 64px 48px;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--radius-xl);
+  background: var(--surface-background);
+  box-shadow: var(--shadow-m);
+  text-align: center;
+}
+
+.wide {
+  max-width: 880px;
+  padding: 48px;
+}
+
+.form {
+  max-width: 480px;
+}
+
+.plain {
+  max-width: 880px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.title {
+  margin: 0;
+}
+
+.description {
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+.body {
+  text-align: left;
+}
+
+.footer,
+.note {
+  max-width: 400px;
+  text-align: center;
+  color: var(--cb-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.footer a,
+.note a {
+  color: var(--brand-on-background-medium);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 88px 16px 40px;
+  }
+
+  .brand {
+    top: 8px;
+    left: 8px;
+    padding: 8px;
+  }
+
+  .topRight {
+    top: 8px;
+    right: 8px;
+    padding: 8px;
+  }
+
+  .card {
+    padding: 32px 24px;
+  }
+
+  .wide {
+    padding: 24px;
+  }
+
+  .plain {
+    padding: 0;
+  }
+
+  .header {
+    margin-bottom: 24px;
+  }
+}
