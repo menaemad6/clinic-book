@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("landing page renders the ClinicBook offer", async ({ page }) => {
+test("landing page renders the Klinic offer", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());

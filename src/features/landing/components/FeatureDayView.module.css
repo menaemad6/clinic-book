@@ -1,0 +1,106 @@
+.clone-feature-day-view {
+  background: var(--page-background);
+}
+
+.clone-feature-day-view__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.clone-feature-day-view__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: var(--radius-xl);
+  background: var(--cb-surface-muted);
+}
+
+.clone-feature-day-view__copy header {
+  margin: 0;
+}
+
+.clone-feature-day-view__copy h2 {
+  max-width: 13ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.clone-feature-day-view__copy p {
+  max-width: 34ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.clone-feature-day-view__link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--cb-brand);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color var(--cb-fast) var(--cb-ease-standard);
+}
+
+.clone-feature-day-view__link:hover {
+  color: var(--brand-on-background-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.clone-feature-day-view__linkIcon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--brand-background-medium);
+  color: var(--cb-brand);
+}
+
+.clone-feature-day-view__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--brand-background-weak);
+  aspect-ratio: 1 / 1;
+}
+
+.clone-feature-day-view__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .clone-feature-day-view__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .clone-feature-day-view__copy {
+    padding: 32px;
+  }
+
+  .clone-feature-day-view__copy h2,
+  .clone-feature-day-view__copy p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .clone-feature-day-view__copy {
+    padding: 24px;
+    gap: 12px;
+  }
+}
