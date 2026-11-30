@@ -1,6 +1,6 @@
 ---
 title: "Once UI Foundation (Issue #1)"
-description: "Install the ClinicBook basis: Next.js 15.5 App Router, Once UI 3.1.1, English-only UI, quality gates, Supabase client basis, CI and Vercel."
+description: "Install the Klinic basis: Next.js 15.5 App Router, Once UI 3.1.1, English-only UI, quality gates, Supabase client basis, CI and Vercel."
 status: in-progress
 priority: P1
 effort: "5h"

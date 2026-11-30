@@ -1,3 +1,5 @@
+import { APP_DOMAIN } from "@/lib/brand";
+
 export const RESERVED_SUBDOMAINS = new Set([
   "www",
   "app",
@@ -39,7 +41,7 @@ function cleanRoot(value: string): string {
 
 export function tenantSlugFromHost(
   hostHeader: string | null,
-  rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "clinicbook.app",
+  rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? APP_DOMAIN,
 ): string | null {
   const host = cleanHost(hostHeader);
   const root = cleanRoot(rootDomain);

@@ -36,7 +36,7 @@ Fields: full name (2–80), email (valid, unique), password (≥8), account type
 `-`), terms checkbox.
 
 - Reserved slugs blocked: `www, app, admin, api, dashboard, login, signup, mail, support, blog`.
-- Live check against `tenants.slug` unique index; preview `your-slug.clinicbook.app`.
+- Live check against `tenants.slug` unique index; preview `your-slug.klinic.website`.
 - On submit: create auth user → tenant (`status='pending'`) → owner `users` row → default
   `tenant_pages` row (preset `porcelain`, template `classic`) → redirect `/onboarding`.
 - Duplicate email / slug / reserved → clear inline errors. Server re-checks (race → 409).

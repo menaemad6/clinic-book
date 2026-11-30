@@ -44,7 +44,7 @@ export function bookingEmail(details: BookingDetails, kind: EmailKind) {
   const html = `<!doctype html>
 <html><body style="font-family:Helvetica,Arial,sans-serif;background:#f7f5f0;padding:24px;color:#0d100f">
   <div style="max-width:560px;margin:0 auto;background:#fffdf9;border:1px solid #dcdfdd;border-radius:14px;padding:28px">
-    <p style="font-size:12px;letter-spacing:.14em;color:#7e6438;margin:0 0 8px">CLINICBOOK</p>
+    <p style="font-size:12px;letter-spacing:.14em;color:#7e6438;margin:0 0 8px">KLINIC</p>
     <h1 style="font-size:24px;margin:0 0 16px">${escapeHtml(intro)}</h1>
     <p style="margin:0 0 16px">${escapeHtml(details.serviceName)} with <strong>${escapeHtml(details.doctorName)}</strong></p>
     <table style="border-collapse:collapse;font-size:15px;line-height:1.7">

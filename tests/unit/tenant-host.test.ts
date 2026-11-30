@@ -4,22 +4,22 @@ import { shouldRewriteForTenant, tenantSlugFromHost } from "@/lib/tenant-host";
 
 describe("tenantSlugFromHost", () => {
   it("reads a tenant subdomain from the production root", () => {
-    expect(tenantSlugFromHost("dr-ahmed.clinicbook.app", "clinicbook.app")).toBe("dr-ahmed");
+    expect(tenantSlugFromHost("dr-ahmed.klinic.website", "klinic.website")).toBe("dr-ahmed");
   });
 
   it("reads a tenant subdomain from localhost", () => {
-    expect(tenantSlugFromHost("dr-ahmed.localhost:3000", "clinicbook.app")).toBe("dr-ahmed");
+    expect(tenantSlugFromHost("dr-ahmed.localhost:3000", "klinic.website")).toBe("dr-ahmed");
   });
 
   it("ignores the root, www and reserved subdomains", () => {
-    expect(tenantSlugFromHost("clinicbook.app", "clinicbook.app")).toBeNull();
-    expect(tenantSlugFromHost("www.clinicbook.app", "clinicbook.app")).toBeNull();
-    expect(tenantSlugFromHost("dashboard.clinicbook.app", "clinicbook.app")).toBeNull();
+    expect(tenantSlugFromHost("klinic.website", "klinic.website")).toBeNull();
+    expect(tenantSlugFromHost("www.klinic.website", "klinic.website")).toBeNull();
+    expect(tenantSlugFromHost("dashboard.klinic.website", "klinic.website")).toBeNull();
   });
 
   it("ignores unrelated hosts", () => {
-    expect(tenantSlugFromHost("example.com", "clinicbook.app")).toBeNull();
-    expect(tenantSlugFromHost(null, "clinicbook.app")).toBeNull();
+    expect(tenantSlugFromHost("example.com", "klinic.website")).toBeNull();
+    expect(tenantSlugFromHost(null, "klinic.website")).toBeNull();
   });
 });
 

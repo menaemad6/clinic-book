@@ -62,7 +62,7 @@ Enforce code quality and create the test harness the team will use: Prettier, st
    - `testDir: "tests/e2e"`, `baseURL: "http://127.0.0.1:3000"`.
    - `webServer: { command: "npm run dev", url: "http://127.0.0.1:3000", reuseExistingServer: !process.env.CI }`.
    - `projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }]`.
-9. Add `tests/e2e/smoke.spec.ts`: open `/`, expect the ClinicBook heading visible, expect no console `error` events.
+9. Add `tests/e2e/smoke.spec.ts`: open `/`, expect the Klinic heading visible, expect no console `error` events.
 10. Add scripts to `package.json`:
     ```json
     "typecheck": "tsc --noEmit",

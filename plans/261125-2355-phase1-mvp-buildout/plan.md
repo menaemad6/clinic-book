@@ -1,6 +1,6 @@
 ---
 title: "Phase 1 MVP Buildout"
-description: "Everything still needed to ship the working ClinicBook demo: schema, APIs, routing, booking core, landing, auth/onboarding, public booking pages, dashboard/settings, email/AI, and the E2E gate."
+description: "Everything still needed to ship the working Klinic demo: schema, APIs, routing, booking core, landing, auth/onboarding, public booking pages, dashboard/settings, email/AI, and the E2E gate."
 status: pending
 priority: P0
 effort: "~30h across 4 members"
