@@ -1,8 +1,8 @@
-# ClinicBook (working name)
+# Klinic
 
 Multi-tenant doctor booking. Every doctor gets a public page on their own subdomain; patients book directly; clinics manage from a dashboard.
 
-> The final product name is TBD. "ClinicBook" is a placeholder.
+> Klinic is the product name. The public site lives at `klinic.website`.
 
 ## Stack
 
@@ -44,23 +44,10 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Email and reminders
 
-The confirmation/reminder code is merged. Production Resend/domain configuration is **Phase 2**. When configured, set `RESEND_API_KEY` and `EMAIL_FROM`; the `Reminder job` workflow calls `GET /api/cron/reminders` hourly when `APP_URL` and `CRON_SECRET` exist.
+Set `RESEND_API_KEY` and `EMAIL_FROM` to send confirmation and reminder emails. The reminder job is `GET /api/cron/reminders`; the `Reminder job` workflow calls it hourly when `APP_URL` and `CRON_SECRET` repository secrets exist.
 
 ## Status
 
-Phase 1 MVP is implemented and deployed.
+Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1.
 
-- Live: https://www.klinic.website
-- Tenant page: https://dr-ahmed.klinic.website
-- Landing, signup, onboarding, public page, booking/manage, dashboard and settings are live
-- Availability, atomic booking, AI suggestion and email code are merged
 - Design system: `DESIGN.md` + `docs/DESIGN_SYSTEM.md` + `src/app/globals.css`
-
-## Deferred to Phase 2
-
-- Production Resend/domain email configuration
-- Full E2E suite for signup → publish → booking → dashboard
-- Automated GitHub Actions deployment
-- UML, use-case, sequence and class diagrams
-- Full SRS and PDPL consent flow
-- Arabic/RTL, WhatsApp/SMS, payments, reviews, waitlist, analytics, custom domains

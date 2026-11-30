@@ -8,18 +8,17 @@ Rules for every AI agent (OpenCode, Claude Code, Cursor, Copilot) working in thi
 
 ## 1. What this is
 
-**ClinicBook (working name)** — multi-tenant doctor booking. Each doctor gets a public page on a subdomain; patients book; clinics manage from a dashboard.
+**Klinic** — multi-tenant doctor booking. Each doctor gets a public page on a subdomain; patients book; clinics manage from a dashboard.
 
 ## 2. Current state (read this before doing anything)
 
-The repo contains the **Phase 1 ClinicBook MVP** on top of the Next.js 15.5 + Once UI foundation.
+The repo contains the **Next.js 15.5 + Once UI foundation**, plus docs, specs, CI, and the board.
 
-- Landing page, public clinic page, booking/manage flow, signup, onboarding, dashboard and settings are implemented.
+- `package.json`, `src/`, and the app shell exist; `npm run dev` serves the Once UI smoke page at `http://localhost:3000`.
 - Supabase is linked and seeded; migrations and RLS are applied. `.env.local` holds the project keys.
 - API handlers live in `src/app/api/**` (Next.js routes). Shared validation/rate-limit helpers stay in `src/server/api/**`.
-- Email confirmation/reminder code is merged. Production Resend/domain configuration is **Phase 2**.
-- AI suggestion API and panel are merged.
 - English only in Phase 1: `lang="en" dir="ltr"`. Arabic + RTL are Phase 2.
+- **Feature work starts after issue #1 is merged.** If `package.json` is missing on your branch, stop and comment: "Blocked: waiting on #1 (scaffold)."
 
 ## 3. Stack
 
@@ -31,7 +30,7 @@ The repo contains the **Phase 1 ClinicBook MVP** on top of the Next.js 15.5 + On
 | State | Zustand (client only) |
 | Backend | Supabase (Postgres, Auth, RLS) |
 | Tests | Vitest + React Testing Library, Playwright |
-| CI/CD | GitHub Actions + Vercel (`fra1`); automated deploy is Phase 2 |
+| CI/CD | GitHub Actions + Vercel (`dxb1`) |
 
 ## 4. Bootstrap (first time on this repo)
 

@@ -49,7 +49,7 @@ the source of truth, and ship to a URL (or document the deploy blocker and demo 
 3. Update CI: keep unit/build required; add E2E as a required job **only if** a seeded Supabase
    is available in CI, otherwise document "E2E runs locally + on the demo machine".
 4. Update docs: current state, issue map, links to this plan from `PROJECT.md` and `TEAM.md`.
-5. Deploy: `vercel --prod` with wildcard `*.clinicbook.app` (or the available domain); set env
+5. Deploy: `vercel --prod` with wildcard `*.klinic.website` (or the available domain); set env
    vars (`NEXT_PUBLIC_SUPABASE_URL`, anon key, service key, `RESEND_API_KEY`, `CRON_SECRET`,
    `OPENAI_API_KEY`/provider). If the Hobby project limit blocks deploy (see #23), record it in
    `docs/scrum` and demo on localhost with `*.localhost`.

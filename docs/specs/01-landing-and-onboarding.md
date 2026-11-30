@@ -43,7 +43,7 @@ Give a doctor or clinic a public landing page, a fast signup, and a guided setup
 ### Subdomain rules
 - Reserved slugs blocked: `www`, `app`, `admin`, `api`, `dashboard`, `login`, `signup`, `mail`, `support`, `blog`.
 - Checked live against the `tenants.slug` unique index.
-- Preview: `your-slug.clinicbook.app`.
+- Preview: `your-slug.klinic.website`.
 
 ### Flow
 1. Validate fields.

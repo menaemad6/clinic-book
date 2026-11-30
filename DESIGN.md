@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: ClinicBook
+name: Klinic
 description: "A calm, premium booking system for private clinics: warm porcelain, deep pine, one action colour, soft clinical shape, and a strict status language."
 colors:
   brand:
@@ -159,11 +159,11 @@ components:
     padding: "4px 10px"
 ---
 
-# ClinicBook
+# Klinic
 
 ## Overview
 
-ClinicBook is a booking product for people who are slightly worried when they open it. The interface should feel like a well-lit private clinic: warm, uncluttered, and quietly confident. It is not a hospital dashboard, a startup landing page, or a design showcase.
+Klinic is a booking product for people who are slightly worried when they open it. The interface should feel like a well-lit private clinic: warm, uncluttered, and quietly confident. It is not a hospital dashboard, a startup landing page, or a design showcase.
 
 The system is built on **Once UI 3.1.1**. Use its components and props first. The tokens here extend Once UI; they do not replace it. No Tailwind, no shadcn, no CSS framework.
 
@@ -344,9 +344,9 @@ These are the defaults this system exists to reject:
 
 ## Implementation
 
-- The tokens and utilities live in `src/app/globals.css`; they override Once UI's semantic tokens.
-- `src/resources/once-ui.config.ts` keeps the Once UI axes (theme, density, border, surface).
-- The Phase 1 landing, public page, booking, manage and dashboard screens use these tokens.
-- Tenant presets and template routing are Phase 2 work. The app currently ships the Porcelain base.
+- This pass is **CSS only**. The tokens and utilities live in `src/app/globals.css`; they override Once UI's semantic tokens.
+- `src/resources/once-ui.config.ts` keeps the Once UI axes (theme, density, border, surface). It is not rewritten in this pass.
+- No TSX components, pages or feature code are added.
+- Tenant presets and template routing are future work. The CSS currently ships the Porcelain base.
 - Deep implementation guide: `docs/DESIGN_SYSTEM.md`.
 - Read this file before any UI work. If a value is not here or in `globals.css`, it does not belong in the UI.

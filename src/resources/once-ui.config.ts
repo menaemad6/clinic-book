@@ -1,42 +1,24 @@
 import { defineConfig } from "@once-ui-system/core/config";
-import { Geist, Geist_Mono } from "next/font/google";
 
-const heading = Geist({
-  subsets: ["latin"],
-  variable: "--font-heading",
-});
-
-const body = Geist({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
-
-const label = Geist({
-  subsets: ["latin"],
-  variable: "--font-label",
-});
-
-const code = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-code",
-});
-
-export const { baseURL, fonts, style, dataStyle } = defineConfig({
+export const { baseURL, style, dataStyle } = defineConfig({
   baseURL: "http://localhost:3000",
-  fonts: { heading, body, label, code },
   style: {
     theme: "system",
     defaultTheme: "light",
-    neutral: "gray",
-    brand: "blue",
-    accent: "indigo",
-    solid: "contrast",
+    neutral: "sand",
+    brand: "custom",
+    brandSeed: "#3B7759",
+    accent: "custom",
+    accentSeed: "#7E6438",
+    solid: "color",
     solidStyle: "flat",
-    border: "playful",
+    border: "conservative",
     surface: "filled",
-    transition: "all",
+    transition: "micro",
     scaling: "100",
     density: "normal",
+    pageBackground: { light: "#F7F5F0", dark: "#0E1411" },
+    surfaceBackground: { light: "#FFFDF9", dark: "#161E1A" },
   },
   dataStyle: {
     variant: "gradient",

@@ -51,7 +51,7 @@ Create a runnable Next.js 15.5 App Router app at the repo root, with TypeScript 
 11. Replace `src/app/page.tsx` with a minimal placeholder (Once UI comes next):
     ```tsx
     export default function Home() {
-      return <main><h1>ClinicBook</h1></main>;
+      return <main><h1>Klinic</h1></main>;
     }
     ```
 12. Keep `src/app/globals.css` minimal (no Tailwind directives); Once UI styles are imported in Phase 3.

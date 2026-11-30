@@ -30,4 +30,7 @@ tsconfig.tsbuildinfo
 
 # local tooling
 .agentkit/
+.opencode/
+opencode.json
+docs/IMAGE_STYLE_PROMPT.md
 supabase/.temp/

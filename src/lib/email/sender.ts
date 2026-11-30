@@ -1,3 +1,4 @@
+import { APP_DOMAIN, APP_NAME } from "@/lib/brand";
 import { getServerEnv } from "@/lib/env";
 
 export type EmailMessage = {
@@ -20,7 +21,7 @@ async function sendOnce(message: EmailMessage): Promise<boolean> {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: EMAIL_FROM ?? "ClinicBook <no-reply@clinicbook.app>",
+      from: EMAIL_FROM ?? `${APP_NAME} <no-reply@${APP_DOMAIN}>`,
       to: [message.to],
       subject: message.subject,
       html: message.html,
