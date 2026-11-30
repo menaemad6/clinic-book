@@ -1,18 +1,15 @@
 # DESIGN_SYSTEM.md — ClinicBook
 
-> Read `DESIGN.md` first. This file explains the CSS-only implementation in this repo.
+> Read `DESIGN.md` first. This file explains how the ClinicBook design system is implemented.
 
 ## 1. Scope
 
-This pass ships:
-
-- `DESIGN.md` — the design system spec.
+- `DESIGN.md` — the design intent, tokens and component rules.
 - `docs/DESIGN_SYSTEM.md` — this implementation guide.
 - `src/app/globals.css` — the CSS tokens, utilities and component recipes.
+- `src/app/landing.css` — landing-page layout only.
 
-No TSX components, pages, migrations or feature code were added. The current app keeps its existing smoke page; the CSS applies to every Once UI component automatically.
-
-Tenant-specific themes and template routing are planned in `docs/specs/05-multi-tenant-theming-and-templates.md`. They are not wired in this pass.
+The Phase 1 app uses these tokens through Once UI across the landing, public page, booking, manage and dashboard screens. Tenant-specific presets and template routing remain deferred to Phase 2.
 
 ## 2. What is where
 
