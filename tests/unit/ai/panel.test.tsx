@@ -62,6 +62,7 @@ describe("AiSuggestionPanel", () => {
     await userEvent.click(screen.getByRole("button", { name: "Suggest a doctor" }));
 
     expect(await screen.findByText("Dr. Ahmed Hassan")).toBeVisible();
+    expect(screen.getByText("See soon")).toBeVisible();
     expect(screen.getByText(/This is a booking suggestion, not a diagnosis/)).toBeVisible();
     expect(screen.getByRole("link", { name: "Book this" })).toHaveAttribute(
       "href",
