@@ -1,13 +1,14 @@
-import { Button, Column, Heading, Row, Text } from "@once-ui-system/core";
+import { Button, Column, Feedback, Row, Text } from "@once-ui-system/core";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/page-header";
 import { getViewer } from "@/features/dashboard/queries";
 import { HoursForm } from "@/features/settings/components/HoursForm";
 import { LocationsForm } from "@/features/settings/components/LocationsForm";
 import { ProfileForm, ServiceForm } from "@/features/settings/components/ProfileForms";
 import { canEditSettings, getDoctorSettings } from "@/features/settings/queries";
 
-export const metadata = { title: "Settings · ClinicBook" };
+export const metadata = { title: "Settings · Klinic" };
 
 type Props = { searchParams: Promise<{ doctor?: string }> };
 
@@ -16,19 +17,20 @@ export default async function SettingsPage({ searchParams }: Props) {
   if (result.kind !== "ok") redirect("/login");
 
   const header = (
-    <Column gap="4">
-      <span className="cb-eyebrow">Settings</span>
-      <Heading as="h1" variant="display-strong-xs">
-        Practice settings
-      </Heading>
-    </Column>
+    <PageHeader
+      eyebrow="Settings"
+      title="Practice settings"
+      description="Profile, service, locations and hours for the selected doctor."
+    />
   );
 
   if (!canEditSettings(result.viewer)) {
     return (
       <Column gap="24">
         {header}
-        <Text onBackground="neutral-weak">Only owners and managers can change settings.</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-weak">
+          Only owners and managers can change settings.
+        </Text>
       </Column>
     );
   }
@@ -40,7 +42,9 @@ export default async function SettingsPage({ searchParams }: Props) {
     return (
       <Column gap="24">
         {header}
-        <Text onBackground="neutral-weak">No doctors yet. Finish onboarding first.</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-weak">
+          No doctors yet. Finish onboarding first.
+        </Text>
       </Column>
     );
   }
@@ -51,27 +55,20 @@ export default async function SettingsPage({ searchParams }: Props) {
     // Keyed by doctor so switching doctors resets every form.
     <Column gap="24" key={doctor.id}>
       {result.demo ? (
-        <Text variant="body-default-s" className="cb-status cb-status-warning">
-          Demo data: Supabase keys are not set in .env.local, so saving is off.
-        </Text>
+        <Feedback
+          tone="warning"
+          title="Demo data"
+          description="Supabase keys are not set in .env.local, so saving is off."
+        />
       ) : null}
       {header}
-      <Button
-        variant="secondary"
-        size="s"
-        href="/dashboard/settings/team"
-        style={{ alignSelf: "flex-start" }}
-      >
-        Doctors and staff
-      </Button>
-
       {doctors.length > 1 ? (
         <Row as="nav" aria-label="Doctor" gap="8" wrap>
           {doctors.map((item) => (
             <Button
               key={item.id}
               size="s"
-              variant={item.id === doctor.id ? "primary" : "secondary"}
+              variant={item.id === doctor.id ? "secondary" : "tertiary"}
               href={`/dashboard/settings?doctor=${item.id}`}
               aria-current={item.id === doctor.id ? "page" : undefined}
             >

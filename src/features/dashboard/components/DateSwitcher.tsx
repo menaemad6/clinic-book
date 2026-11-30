@@ -36,7 +36,7 @@ export function DateSwitcher({ day, today, locationId }: Props) {
           aria-label="Next day"
         />
       </Row>
-      <Heading as="h2" variant="heading-strong-m" className="cb-tabular">
+      <Heading as="h2" textVariant="heading-strong-m" className="cb-tabular">
         <time dateTime={day}>{formatDayLabel(day)}</time>
       </Heading>
     </Row>

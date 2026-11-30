@@ -1,6 +1,7 @@
-import { Column, Heading, Row, Text } from "@once-ui-system/core";
+import { Column, Feedback, Grid, Row, Text } from "@once-ui-system/core";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/page-header";
 import { BookingList } from "@/features/dashboard/components/BookingList";
 import { DateSwitcher } from "@/features/dashboard/components/DateSwitcher";
 import { DayActions } from "@/features/dashboard/components/DayActions";
@@ -13,7 +14,7 @@ import { buildDayView } from "@/features/dashboard/view";
 
 const FIVE_MINUTES = 5 * 60_000;
 
-export const metadata = { title: "Dashboard · ClinicBook" };
+export const metadata = { title: "Dashboard · Klinic" };
 
 type Props = {
   searchParams: Promise<{ date?: string; location?: string }>;
@@ -33,29 +34,38 @@ export default async function DashboardPage({ searchParams }: Props) {
   const { viewer } = result;
   const nextFiveMinutes = new Date(Math.ceil(now.getTime() / FIVE_MINUTES) * FIVE_MINUTES);
 
+  const appointments = view.bookings.filter((booking) => booking.status !== "blocked");
+  const stats = [
+    { label: "Appointments", value: appointments.length },
+    {
+      label: "Confirmed",
+      value: appointments.filter((booking) => booking.status === "confirmed").length,
+    },
+    {
+      label: "Cancelled",
+      value: appointments.filter((booking) => booking.status === "cancelled").length,
+    },
+    {
+      label: "Blocked",
+      value: view.bookings.filter((booking) => booking.status === "blocked").length,
+    },
+  ];
+
   return (
     <Column gap="24">
       {result.demo ? (
-        <Text variant="body-default-s" className="cb-status cb-status-warning">
-          Demo data: Supabase keys are not set in .env.local.
-        </Text>
+        <Feedback
+          tone="warning"
+          title="Demo data"
+          description="Supabase keys are not set in .env.local."
+        />
       ) : null}
 
-      <Column gap="4">
-        <span className="cb-eyebrow">Dashboard</span>
-        <Heading as="h1" variant="display-strong-xs">
-          {viewer.role === "doctor" ? "Your day" : "Clinic day"}
-        </Heading>
-      </Column>
-
-      <Row gap="16" horizontal="between" vertical="end" wrap>
-        <DateSwitcher day={day} today={today} locationId={view.locationId} />
-        <Row gap="12" vertical="end" wrap>
-          {data.locations.length > 1 ? (
-            <Column style={{ minWidth: "14rem" }}>
-              <LocationFilter day={day} locations={data.locations} value={view.locationId} />
-            </Column>
-          ) : null}
+      <PageHeader
+        eyebrow="Dashboard"
+        title={viewer.role === "doctor" ? "Your day" : "Clinic day"}
+        description="See the day, add walk-ins and block time without a paper diary."
+        actions={
           <DayActions
             day={day}
             locations={data.locations}
@@ -64,8 +74,49 @@ export default async function DashboardPage({ searchParams }: Props) {
             canWalkIn={canAddWalkIn(viewer)}
             canBlock={canBlockFor(viewer, viewer.doctorId)}
           />
-        </Row>
+        }
+      />
+
+      <Row
+        className="cb-dash-toolbar"
+        background="surface"
+        border
+        radius="l"
+        padding="16"
+        gap="16"
+        horizontal="between"
+        vertical="end"
+        wrap
+      >
+        <DateSwitcher day={day} today={today} locationId={view.locationId} />
+        {data.locations.length > 1 ? (
+          <Column style={{ minWidth: "14rem" }}>
+            <LocationFilter day={day} locations={data.locations} value={view.locationId} />
+          </Column>
+        ) : null}
       </Row>
+
+      <Grid
+        className="cb-dash-stats"
+        background="neutral-alpha-weak"
+        border
+        radius="l"
+        columns={4}
+        m={{ columns: 2 }}
+        s={{ columns: 2 }}
+        gap="1px"
+      >
+        {stats.map((stat) => (
+          <Column key={stat.label} className="cb-dash-stat" background="surface" gap="2" padding="16">
+            <Text textVariant="label-default-s" onBackground="neutral-weak">
+              {stat.label}
+            </Text>
+            <Text textVariant="heading-strong-l" className="cb-tabular">
+              {stat.value}
+            </Text>
+          </Column>
+        ))}
+      </Grid>
 
       <DayCalendar columns={view.columns} />
       <BookingList bookings={view.bookings} doctors={data.doctors} />
