@@ -344,9 +344,9 @@ These are the defaults this system exists to reject:
 
 ## Implementation
 
-- This pass is **CSS only**. The tokens and utilities live in `src/app/globals.css`; they override Once UI's semantic tokens.
-- `src/resources/once-ui.config.ts` keeps the Once UI axes (theme, density, border, surface). It is not rewritten in this pass.
-- No TSX components, pages or feature code are added.
-- Tenant presets and template routing are future work. The CSS currently ships the Porcelain base.
+- The tokens and utilities live in `src/app/globals.css`; they override Once UI's semantic tokens.
+- `src/resources/once-ui.config.ts` keeps the Once UI axes (theme, density, border, surface).
+- The Phase 1 landing, public page, booking, manage and dashboard screens use these tokens.
+- Tenant presets and template routing are Phase 2 work. The app currently ships the Porcelain base.
 - Deep implementation guide: `docs/DESIGN_SYSTEM.md`.
 - Read this file before any UI work. If a value is not here or in `globals.css`, it does not belong in the UI.
