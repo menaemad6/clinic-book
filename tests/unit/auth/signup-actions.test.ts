@@ -5,7 +5,7 @@ const db = vi.hoisted(() => ({
   from: vi.fn(),
   createUser: vi.fn(),
   deleteUser: vi.fn(),
-  signInWithOtp: vi.fn(),
+  signInWithPassword: vi.fn(),
   redirect: vi.fn((url: string) => {
     throw Error(url);
   }),
@@ -20,7 +20,7 @@ vi.mock("@/lib/supabase/admin", () => ({
   }),
 }));
 vi.mock("@/lib/supabase/server", () => ({
-  createClient: () => ({ auth: { signInWithOtp: db.signInWithOtp } }),
+  createClient: () => ({ auth: { signInWithPassword: db.signInWithPassword } }),
 }));
 
 function form() {
@@ -28,7 +28,6 @@ function form() {
   const values = {
     fullName: "Test Doctor",
     email: "test@example.com",
-    password: "test-password",
     type: "doctor",
     practice: "Test Practice",
     slug: "test-practice",
@@ -47,7 +46,7 @@ describe("practice signup", () => {
     tenantDelete.mockResolvedValue({ error: null });
     db.from.mockReturnValue({ insert, delete: () => ({ eq: tenantDelete }) });
     db.createUser.mockResolvedValue({ data: { user: { id: "owner" } }, error: null });
-    db.signInWithOtp.mockResolvedValue({ error: null });
+    db.signInWithPassword.mockResolvedValue({ error: null });
   });
 
   it("returns a slug conflict without creating a user", async () => {
@@ -63,18 +62,25 @@ describe("practice signup", () => {
     expect(db.deleteUser).not.toHaveBeenCalled();
   });
 
-  it("removes partial signup records if the verification email fails", async () => {
-    db.signInWithOtp.mockResolvedValueOnce({ error: { message: "mail unavailable" } });
+  it("removes partial signup records if sign-in fails", async () => {
+    db.signInWithPassword.mockResolvedValueOnce({ error: { message: "no session" } });
     expect(await registerDoctor(null, form())).toMatchObject({
-      error: expect.stringContaining("verification email"),
+      error: expect.stringContaining("Could not sign you in"),
     });
     expect(db.deleteUser).toHaveBeenCalledWith("owner");
     expect(tenantDelete).toHaveBeenCalledWith("id", insert.mock.calls[0][0].id);
   });
 
-  it("creates the owner and page before going to verification", async () => {
-    await expect(registerDoctor(null, form())).rejects.toThrow("/signup/verify");
+  it("creates the owner and page, signs in, and goes to onboarding", async () => {
+    await expect(registerDoctor(null, form())).rejects.toThrow("/onboarding");
     const tenantId = insert.mock.calls[0][0].id;
+    expect(db.createUser).toHaveBeenCalledWith(
+      expect.objectContaining({ email: "test@example.com", email_confirm: true, password: expect.any(String) }),
+    );
+    expect(db.signInWithPassword).toHaveBeenCalledWith({
+      email: "test@example.com",
+      password: expect.any(String),
+    });
     expect(insert).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({ id: "owner", tenant_id: tenantId, role: "owner" }),

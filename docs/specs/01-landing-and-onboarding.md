@@ -34,7 +34,6 @@ Give a doctor or clinic a public landing page, a fast signup, and a guided setup
 |---|---|
 | Full name | required, 2–80 chars |
 | Email | required, valid, unique |
-| Password | required, min 8 chars |
 | Account type | `doctor` or `clinic` |
 | Practice name | required, 2–80 chars |
 | Subdomain (slug) | required, unique, 3–30 chars, `a-z 0-9 -`, cannot start/end with `-` |
@@ -48,8 +47,10 @@ Give a doctor or clinic a public landing page, a fast signup, and a guided setup
 ### Flow
 1. Validate fields.
 2. Create auth user + tenant + owner user.
-3. Send a verification email (link may auto-login in the demo).
+3. Sign the new owner in immediately. Phase 1 auto-confirms the demo account and does not send a signup verification email.
 4. Redirect to `/onboarding`.
+
+Login stays passwordless: the user enters an email and receives a sign-in link.
 
 ## Onboarding wizard (`/onboarding`)
 

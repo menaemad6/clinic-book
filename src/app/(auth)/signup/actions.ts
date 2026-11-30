@@ -40,7 +40,8 @@ export async function registerDoctor(
     return { field: String(issue.path[0]), error: issue.message };
   }
   const input = parsed.data;
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const requestHeaders = await headers();
+  const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (!rateLimit(`signup:${ip}`, 5)) return { error: "Too many attempts. Try again in a minute." };
 
   try {
@@ -61,9 +62,11 @@ export async function registerDoctor(
     let userId: string | undefined;
     let complete = false;
     try {
+      const password = randomUUID();
       const { data, error } = await admin.auth.admin.createUser({
         email: input.email,
-        password: input.password,
+        password,
+        email_confirm: true,
         user_metadata: { full_name: input.fullName },
       });
       if (error?.code === "email_exists" || error?.code === "user_already_exists") {
@@ -83,16 +86,14 @@ export async function registerDoctor(
         : await admin.from("tenant_pages").insert({ tenant_id: tenantId });
       if (pageError) return { error: "Could not set up your practice. Please try again." };
 
-      const { error: emailError } = await client.auth.signInWithOtp({
+      const { error: signInError } = await client.auth.signInWithPassword({
         email: input.email,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: process.env.NEXT_PUBLIC_APP_URL
-            ? new URL("/signup/confirm", process.env.NEXT_PUBLIC_APP_URL).href
-            : undefined,
-        },
+        password,
       });
-      if (emailError) return { error: "Could not send the verification email. Please try again." };
+      if (signInError) {
+        console.error("Signup sign-in failed", signInError);
+        return { error: "Could not sign you in. Please try again." };
+      }
 
       complete = true;
     } finally {
@@ -104,5 +105,5 @@ export async function registerDoctor(
     return { error: "Signup is temporarily unavailable. Please try again." };
   }
 
-  redirect("/signup/verify");
+  redirect("/onboarding");
 }

@@ -30,13 +30,6 @@ export const signupSchema = z.object({
     .max(254)
     .pipe(z.email("Enter a valid email address."))
     .transform((value) => value.toLowerCase()),
-  password: z
-    .string()
-    .min(8)
-    .refine(
-      (value) => new TextEncoder().encode(value).length <= 72,
-      "Use a password of at most 72 bytes.",
-    ),
   type: z.enum(["doctor", "clinic"]),
   practice: z.string().trim().min(2).max(80),
   slug: slugSchema,

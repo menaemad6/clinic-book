@@ -90,7 +90,7 @@ Private clinics in Egypt still take bookings by phone and WhatsApp. Receptionist
 ## 6. Features
 
 1. **Landing page** — hero, how it works, features, "Create your page" CTA.
-2. **Signup** — email, password, doctor/clinic name, subdomain.
+2. **Signup** — email, doctor/clinic name, subdomain; the owner is signed in and sent to onboarding.
 3. **Onboarding wizard** — profile, photo, locations, hours → publish.
 4. **Public page** — bio, photo, locations + maps, working hours, contact.
 5. **Availability** — slots from hours + service duration + 5-min buffer.
