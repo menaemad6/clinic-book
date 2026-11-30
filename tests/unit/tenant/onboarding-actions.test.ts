@@ -81,6 +81,23 @@ describe("onboarding server actions", () => {
     expect(filter).toHaveBeenCalledWith("id", "tenant-1");
   });
 
+  it("saves a location in place when redirect=0", async () => {
+    await expect(
+      saveOnboarding(
+        form("locations", {
+          id: "",
+          name: "In-place Clinic",
+          address: "Test address",
+          map: "",
+          phone: "",
+          redirect: "0",
+        }),
+      ),
+    ).resolves.toBeUndefined();
+    expect(insert).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "In-place Clinic", tenant_id: "tenant-1" }),
+    );
+  });
   it("blocks publishing with no saved locations", async () => {
     await expect(saveOnboarding(form("publish"))).rejects.toThrow("step=publish&error=1");
     expect(db.from).not.toHaveBeenCalled();

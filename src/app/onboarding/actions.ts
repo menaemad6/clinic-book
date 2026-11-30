@@ -126,6 +126,7 @@ export async function saveOnboarding(form: FormData) {
     error = true;
   }
   revalidatePath("/onboarding");
+  if (form.get("redirect") === "0" && !error) return;
   redirect(
     `/onboarding?step=${encodeURIComponent(String(error ? step : next))}${error ? "&error=1" : ""}`,
   );
