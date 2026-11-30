@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import BookingForm from "@/features/booking/ui/booking-form";
@@ -21,7 +21,10 @@ const props = {
   locations,
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("BookingForm", () => {
   it("books the selected location and confirms its details and manage link", async () => {
@@ -100,4 +103,5 @@ describe("BookingForm", () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[2]![0]).toContain("/api/availability?");
   });
+
 });
