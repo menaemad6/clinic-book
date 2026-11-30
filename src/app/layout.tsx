@@ -1,25 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 import "./globals.css";
 import "./landing.css";
 import { ThemeInit } from "@once-ui-system/core";
 
-import { dataStyle, fonts, style } from "@/resources/once-ui.config";
+import { APP_DOMAIN, APP_NAME } from "@/lib/brand";
+import { dataStyle, style } from "@/resources/once-ui.config";
 import { Providers } from "./providers";
 
-const fontVariables = [
-  fonts.heading?.variable,
-  fonts.body?.variable,
-  fonts.label?.variable,
-  fonts.code?.variable,
-]
-  .filter(Boolean)
-  .join(" ");
-
 export const metadata: Metadata = {
-  title: "ClinicBook",
-  description: "Multi-tenant doctor booking.",
+  metadataBase: new URL(`https://${APP_DOMAIN}`),
+  title: APP_NAME,
+  applicationName: APP_NAME,
+  description: "Appointments without the phone tag.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#3B7759",
+  colorScheme: "light dark",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -28,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         <ThemeInit config={style} dataStyle={dataStyle} />
       </head>
