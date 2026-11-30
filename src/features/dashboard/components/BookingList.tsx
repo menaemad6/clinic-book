@@ -15,42 +15,57 @@ export function BookingList({ bookings, doctors }: Props) {
 
   return (
     <Column gap="12">
-      <Heading as="h2" variant="heading-strong-m">
-        Bookings
-      </Heading>
+      <Row horizontal="between" vertical="end" gap="16" wrap>
+        <Heading as="h2" textVariant="heading-strong-m">
+          Bookings
+        </Heading>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
+          {bookings.length} {bookings.length === 1 ? "entry" : "entries"}
+        </Text>
+      </Row>
 
       {bookings.length === 0 ? (
-        <Text onBackground="neutral-weak">No bookings for this day.</Text>
+        <Column className="cb-card" padding="24" gap="4">
+          <Text textVariant="body-strong-s">No bookings for this day</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
+            Online and walk-in bookings will appear here.
+          </Text>
+        </Column>
       ) : (
         <Column as="ul" className="cb-card" style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {bookings.map((booking, index) => (
             <Row
               as="li"
               key={booking.id}
-              padding="12"
+              paddingY="16"
+              paddingX="16"
               gap="16"
               wrap
               vertical="center"
               borderTop={index === 0 ? undefined : "neutral-alpha-weak"}
             >
-              <Text variant="label-strong-s" className="cb-tabular" style={{ minWidth: "3.5rem" }}>
+              <Text textVariant="label-strong-s" className="cb-tabular" style={{ minWidth: "3.5rem" }}>
                 <time dateTime={booking.startAt}>{formatTime(booking.startAt)}</time>
               </Text>
               <Column gap="2" flex={1} style={{ minWidth: "12rem" }}>
-                <Text variant="body-strong-s">
+                <Text textVariant="body-strong-s">
                   {booking.status === "blocked" ? "Blocked time" : booking.patientName}
                 </Text>
                 {booking.status === "blocked" ? null : (
-                  <Text variant="body-default-xs" onBackground="neutral-weak" className="cb-tabular">
+                  <Text
+                    textVariant="body-default-xs"
+                    onBackground="neutral-weak"
+                    className="cb-tabular"
+                  >
                     {booking.phone} · Age {booking.age}
                   </Text>
                 )}
               </Column>
               <Column gap="2" flex={1} style={{ minWidth: "12rem" }}>
-                <Text variant="body-default-s">
+                <Text textVariant="body-default-s">
                   {booking.status === "blocked" ? "—" : booking.serviceName}
                 </Text>
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {booking.locationName}
                   {showDoctor ? ` · ${doctorName.get(booking.doctorId) ?? ""}` : ""}
                 </Text>

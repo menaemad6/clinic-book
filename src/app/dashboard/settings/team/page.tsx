@@ -1,12 +1,13 @@
-import { Button, Column, Heading, Text } from "@once-ui-system/core";
+import { Column, Feedback, Text } from "@once-ui-system/core";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/page-header";
 import { getViewer } from "@/features/dashboard/queries";
 import { TeamPanel } from "@/features/settings/components/TeamPanel";
 import { canManageTeam } from "@/features/settings/team";
 import { getTeam } from "@/features/settings/team-queries";
 
-export const metadata = { title: "Team · ClinicBook" };
+export const metadata = { title: "Team · Klinic" };
 
 export default async function TeamPage() {
   const result = await getViewer();
@@ -18,29 +19,23 @@ export default async function TeamPage() {
   return (
     <Column gap="24">
       {result.demo ? (
-        <Text variant="body-default-s" className="cb-status cb-status-warning">
-          Demo data: Supabase keys are not set in .env.local, so saving is off.
-        </Text>
+        <Feedback
+          tone="warning"
+          title="Demo data"
+          description="Supabase keys are not set in .env.local, so saving is off."
+        />
       ) : null}
-      <Column gap="4">
-        <span className="cb-eyebrow">Settings</span>
-        <Heading as="h1" variant="display-strong-xs">
-          Team
-        </Heading>
-      </Column>
-      <Button
-        variant="tertiary"
-        size="s"
-        prefixIcon="chevronLeft"
-        href="/dashboard/settings"
-        style={{ alignSelf: "flex-start" }}
-      >
-        Practice settings
-      </Button>
+      <PageHeader
+        eyebrow="Settings"
+        title="Team"
+        description="Doctors and staff who work in this clinic."
+      />
       {team ? (
         <TeamPanel doctors={team.doctors} staff={team.staff} viewerId={result.viewer.userId} />
       ) : (
-        <Text onBackground="neutral-weak">Only owners and managers can manage the team.</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-weak">
+          Only owners and managers can manage the team.
+        </Text>
       )}
     </Column>
   );
