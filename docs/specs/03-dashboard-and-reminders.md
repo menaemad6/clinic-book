@@ -68,6 +68,36 @@ Give the clinic one screen to run the day: see bookings, add walk-ins, block tim
 - Cancelled bookings are never reminded.
 - Email failure is logged and retried once.
 
+## Analytics (`/dashboard/analytics`) — Phase 2
+
+A simple numbers page and a CSV export. No chart library, no BI, no medical data.
+
+### Access
+- Same as the dashboard: auth required, tenant-scoped (explicit `tenant_id` filter plus RLS).
+- A doctor sees only their own bookings; receptionist, manager and owner see the clinic.
+
+### Definitions
+- All days are **Africa/Cairo** clinic days. A booking counts on the day it starts.
+- **Booking** = any row that is not `blocked` (`confirmed` or `cancelled`), the same as "Appointments" on the day view.
+- **Week** = Monday to Sunday containing today. **Month** = the calendar month containing today.
+- **Cancellation rate** = `cancelled / (confirmed + cancelled)` for the selected range. Blocked time is never counted. With no bookings the rate shows "—".
+- **Upcoming confirmed** = `confirmed` bookings starting now or later (no end limit).
+
+### Page
+- KPI cards: bookings today, this week, this month; upcoming confirmed.
+- Range control: **This month** (default), **Last 30 days**, or a custom from–to (plain GET forms, keyboard accessible). A reversed range is put in order; ranges are capped at 366 days.
+- For the selected range: bookings in range, cancellation rate, and CSS bars for bookings per doctor (hidden for a doctor) and per location. Every doctor/location is listed, with 0 when it has none.
+- Empty state when the range has no bookings. Works at 360px.
+
+### CSV export
+- `GET /api/dashboard/bookings/export?from=YYYY-MM-DD&to=YYYY-MM-DD` (inclusive clinic days). 401 signed out, 403 no clinic, 400 for a missing, invalid, reversed or > 366-day range.
+- Columns: `Date, Time, Patient name, Phone, Age, Doctor, Service, Location, Status` (Cairo date and time), oldest first. Blocked time is left out.
+- RFC 4180 quoting, CRLF lines, UTF-8 with a byte-order mark (so Excel reads Arabic names). Cells starting with `= + - @`, tab or CR get a leading `'` so spreadsheets do not run them as formulas.
+- `Content-Disposition: attachment; filename="klinic-bookings-<from>-to-<to>.csv"`, `Cache-Control: private, no-store`.
+
+### Tests
+- Unit: range helpers (week/month/30-day, custom, cap), aggregation on fixed fixtures (Cairo day edges, blocked excluded, cancellation rate), CSV quoting and formula guard, export route auth/validation/headers.
+
 ## Data touched
 
 `bookings`, `doctors`, `locations`, `services`, `working_hours`, `time_off`, `users`, `reminders`.
@@ -94,7 +124,7 @@ Give the clinic one screen to run the day: see bookings, add walk-ins, block tim
 
 ## Out of scope
 
-Payments, analytics, CSV export, WhatsApp/SMS, waitlist, reviews, medical records.
+Payments, advanced BI/charts, WhatsApp/SMS, waitlist, reviews, medical records.
 
 ## Tests
 

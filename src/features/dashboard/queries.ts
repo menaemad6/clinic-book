@@ -3,22 +3,18 @@ import { cache } from "react";
 import type { BookingStatus } from "@/features/booking/core/types";
 import { createClient } from "@/lib/supabase/server";
 
-import { dayRange } from "./day";
+import { dayRange, shiftDay, todayIn } from "./day";
 import { demoDayWithAdds } from "./demo-store";
 import { demoViewer } from "./fixtures";
 import type { DashboardDay, StaffRole, Viewer } from "./types";
 import { scopeToViewer } from "./view";
 
 export function hasSupabaseEnv(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
 export type ViewerResult =
-  | { kind: "ok"; viewer: Viewer; demo: boolean }
-  | { kind: "signed-out" }
-  | { kind: "no-tenant" };
+  { kind: "ok"; viewer: Viewer; demo: boolean } | { kind: "signed-out" } | { kind: "no-tenant" };
 
 /** The signed-in staff member, resolved once per request. */
 export const getViewer = cache(async (): Promise<ViewerResult> => {
@@ -74,13 +70,36 @@ export async function getDashboardDay(
   day: string,
   demo: boolean,
 ): Promise<DashboardDay> {
-  if (demo) return scopeToViewer(demoDayWithAdds(day), viewer);
+  return getDashboardRange(viewer, day, day, demo);
+}
+
+/** Supabase returns at most 1000 rows per request; read bookings in pages. */
+const PAGE_SIZE = 1000;
+
+/**
+ * Doctors, locations and bookings for clinic days `fromDay` to `toDay`
+ * (inclusive), scoped to the viewer. The tenant filter is explicit even
+ * though RLS enforces it too.
+ */
+export async function getDashboardRange(
+  viewer: Viewer,
+  fromDay: string,
+  toDay: string,
+  demo: boolean,
+): Promise<DashboardDay> {
+  if (demo) {
+    const days: DashboardDay[] = [];
+    for (let day = fromDay; day <= toDay; day = shiftDay(day, 1)) days.push(demoDayWithAdds(day));
+    const first = days[0] ?? demoDayWithAdds(fromDay);
+    return scopeToViewer({ ...first, bookings: days.flatMap((day) => day.bookings) }, viewer);
+  }
 
   const empty: DashboardDay = { doctors: [], locations: [], bookings: [] };
   if (viewer.role === "doctor" && !viewer.doctorId) return empty;
 
   const supabase = await createClient();
-  const { from, to } = dayRange(day);
+  const from = dayRange(fromDay).from;
+  const to = dayRange(toDay).to;
   const own = viewer.role === "doctor" ? viewer.doctorId : null;
 
   let doctors = supabase
@@ -93,32 +112,38 @@ export async function getDashboardDay(
     .select("id, name, doctor_id")
     .eq("tenant_id", viewer.tenantId)
     .order("name");
-  let bookings = supabase
-    .from("bookings")
-    .select(
-      "id, doctor_id, location_id, patient_name, phone, age, start_at, end_at, status, services(name), locations(name)",
-    )
-    .eq("tenant_id", viewer.tenantId)
-    .gte("start_at", from)
-    .lt("start_at", to)
-    .order("start_at");
 
   if (own) {
     doctors = doctors.eq("id", own);
     locations = locations.eq("doctor_id", own);
-    bookings = bookings.eq("doctor_id", own);
   }
 
-  const [doctorsRes, locationsRes, bookingsRes] = await Promise.all([
-    doctors,
-    locations,
-    bookings,
-  ]);
+  const readBookings = async (): Promise<BookingRow[]> => {
+    const rows: BookingRow[] = [];
+    for (let offset = 0; ; offset += PAGE_SIZE) {
+      let page = supabase
+        .from("bookings")
+        .select(
+          "id, doctor_id, location_id, patient_name, phone, age, start_at, end_at, status, services(name), locations(name)",
+        )
+        .eq("tenant_id", viewer.tenantId)
+        .gte("start_at", from)
+        .lt("start_at", to);
+      if (own) page = page.eq("doctor_id", own);
+      const { data, error } = await page
+        .order("start_at")
+        .order("id")
+        .range(offset, offset + PAGE_SIZE - 1);
+      if (error) throw error;
+      const batch = (data ?? []) as unknown as BookingRow[];
+      rows.push(...batch);
+      if (batch.length < PAGE_SIZE) return rows;
+    }
+  };
+
+  const [doctorsRes, locationsRes, rows] = await Promise.all([doctors, locations, readBookings()]);
   if (doctorsRes.error) throw doctorsRes.error;
   if (locationsRes.error) throw locationsRes.error;
-  if (bookingsRes.error) throw bookingsRes.error;
-
-  const rows = (bookingsRes.data ?? []) as unknown as BookingRow[];
 
   return scopeToViewer(
     {
@@ -148,4 +173,32 @@ export async function getDashboardDay(
     },
     viewer,
   );
+}
+
+/** Confirmed bookings that start at or after `now`, scoped to the viewer. */
+export async function countUpcomingConfirmed(
+  viewer: Viewer,
+  now: Date,
+  demo: boolean,
+): Promise<number> {
+  if (demo) {
+    const today = todayIn(now);
+    const { bookings } = await getDashboardRange(viewer, today, shiftDay(today, 29), true);
+    return bookings.filter(
+      (booking) => booking.status === "confirmed" && Date.parse(booking.startAt) >= now.getTime(),
+    ).length;
+  }
+  if (viewer.role === "doctor" && !viewer.doctorId) return 0;
+
+  const supabase = await createClient();
+  let query = supabase
+    .from("bookings")
+    .select("id", { count: "exact", head: true })
+    .eq("tenant_id", viewer.tenantId)
+    .eq("status", "confirmed")
+    .gte("start_at", now.toISOString());
+  if (viewer.role === "doctor") query = query.eq("doctor_id", viewer.doctorId);
+  const { count, error } = await query;
+  if (error) throw error;
+  return count ?? 0;
 }
