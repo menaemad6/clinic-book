@@ -42,6 +42,14 @@ npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
+## End-to-end tests
+
+```bash
+npm run test:e2e
+```
+
+Playwright covers the full demo path (signup, onboarding with two locations, publish, public booking, reschedule, cancel, dashboard, reminder links) and runs in CI on every push to `main` and every pull request. It uses the Supabase project from `.env.local` locally and the repository secrets in CI; test tenants and bookings are cleaned up automatically.
+
 ## Email and reminders
 
 Set `RESEND_API_KEY` and `EMAIL_FROM` to send confirmation and reminder emails. The reminder job is `GET /api/cron/reminders`; the `Reminder job` workflow calls it hourly when `APP_URL` and `CRON_SECRET` repository secrets exist.

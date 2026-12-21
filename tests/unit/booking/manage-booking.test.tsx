@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import ManageBooking from "@/features/booking/ui/manage-booking";
 
@@ -16,9 +16,15 @@ const details = {
   durationMin: 30,
 };
 
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-10T08:00:00.000Z"));
+});
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("ManageBooking", () => {
@@ -101,5 +107,49 @@ describe("ManageBooking", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/bookings/private-token/cancel", {
       method: "POST",
     });
+  });
+
+  it("opens the cancel confirmation directly from a reminder cancel link", () => {
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialAction="cancel"
+        initialDetails={details}
+      />,
+    );
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Cancel this appointment?" })).toBeInTheDocument();
+  });
+
+  it("confirms attendance from a reminder confirm link without changing a cancelled booking", () => {
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialAction="confirm"
+        initialDetails={details}
+      />,
+    );
+
+    expect(screen.getByText("Your appointment is confirmed.")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    cleanup();
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialAction="cancel"
+        initialDetails={{ ...details, status: "cancelled" }}
+      />,
+    );
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("This booking can no longer be changed")).toBeInTheDocument();
   });
 });

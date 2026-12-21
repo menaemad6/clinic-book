@@ -109,14 +109,13 @@ Merge:
 
 ## 7. CI
 
-`.github/workflows/ci.yml` runs on every push and PR:
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
 1. Install (cached, `npm ci`)
 2. Lint
 3. Typecheck
 4. Unit tests
 5. Build
-
-Playwright E2E runs locally; issue #19 wires it into the suite. Vercel deploys on merge.
+6. Playwright E2E full demo path (`signup -> onboarding -> publish -> book -> reschedule -> cancel -> dashboard -> reminder links`) against the seeded Supabase project.
 
 A PR cannot merge while CI is red.
 

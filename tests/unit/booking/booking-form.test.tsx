@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import BookingForm from "@/features/booking/ui/booking-form";
 
@@ -21,9 +21,16 @@ const props = {
   locations,
 };
 
+beforeEach(() => {
+  // Freeze only Date so relative date validation (min=today) stays deterministic.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-10T08:00:00.000Z"));
+});
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("BookingForm", () => {
