@@ -28,6 +28,37 @@ afterEach(() => {
 });
 
 describe("ManageBooking", () => {
+  it("links confirmed bookings to their calendar download", () => {
+    render(
+      <ManageBooking
+        token="private/token?x"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialDetails={details}
+      />,
+    );
+
+    expect(screen.getByRole("link", { name: "Add to Calendar" })).toHaveAttribute(
+      "href",
+      "/api/bookings/private%2Ftoken%3Fx/calendar",
+    );
+  });
+
+  it.each(["cancelled", "blocked"] as const)(
+    "hides the calendar link for a %s booking",
+    (status) => {
+      render(
+        <ManageBooking
+          token="private-token"
+          doctorId="doctor-1"
+          locationId="location-branch"
+          initialDetails={{ ...details, status }}
+        />,
+      );
+
+      expect(screen.queryByRole("link", { name: "Add to Calendar" })).toBeNull();
+    },
+  );
   it("loads same-location availability and reschedules with the manage token", async () => {
     const newSlot = {
       startAt: "2026-12-11T09:00:00.000Z",
@@ -58,6 +89,10 @@ describe("ManageBooking", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirm new appointment" }));
 
     expect(await screen.findByText("Your appointment has been rescheduled.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Add to Calendar" })).toHaveAttribute(
+      "href",
+      "/api/bookings/private-token/calendar",
+    );
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/availability?doctorId=doctor-1&date=2026-12-11",
     );
@@ -68,6 +103,26 @@ describe("ManageBooking", () => {
         body: JSON.stringify({ startAt: newSlot.startAt }),
       }),
     );
+  });
+
+  it("shows a message when the calendar download fails", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <ManageBooking
+        token="private-token"
+        doctorId="doctor-1"
+        locationId="location-branch"
+        initialDetails={details}
+      />,
+    );
+    fireEvent.click(screen.getByRole("link", { name: "Add to Calendar" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Unable to download the calendar. Please try again.",
+    );
+    expect(fetchMock).toHaveBeenCalledWith("/api/bookings/private-token/calendar");
   });
 
   it("shows a closed state for a cancelled booking", () => {
@@ -104,6 +159,7 @@ describe("ManageBooking", () => {
 
     expect(await screen.findByText("Your appointment has been cancelled.")).toBeInTheDocument();
     expect(screen.getByText("Cancelled")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Add to Calendar" })).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith("/api/bookings/private-token/cancel", {
       method: "POST",
     });

@@ -63,6 +63,17 @@ A patient opens a doctor's page, sees real free times, and books an appointment 
 - **Atomic write**: a unique constraint on `(doctor_id, start_at)` prevents double-booking. On conflict, show "this slot was just taken" and refresh slots.
 - A booking always belongs to exactly one location.
 
+## Calendar download
+
+- The confirmation screen offers an **Add to Calendar** download using the booking manage link.
+- The manage screen shows the link only while the booking is confirmed.
+- If the download fails, the screen displays a retry message. Downloads require the pending backend route.
+- A download should reflect the latest appointment time and location after rescheduling. Cancelled and blocked bookings should not be offered as active events.
+
+### Backend integration proposal
+
+Mena will implement `GET /api/bookings/[token]/calendar` and the backend calendar generation utility and tests. The frontend expects a `text/calendar` response and saves it as `appointment.ics`. The backend should export only confirmed bookings using the latest appointment details, without patient personal information. Actual downloads remain unavailable until the backend implementation is merged. The calendar utility and its seven tests are intentionally excluded from this frontend PR because they belong to the backend owner.
+
 ## Optional patient account
 
 - Booking never requires an account.
