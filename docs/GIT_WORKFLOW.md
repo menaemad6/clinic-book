@@ -25,7 +25,7 @@ test/<short-desc>            test/availability-engine
 
 Areas: `auth`, `tenant`, `page`, `booking`, `dashboard`, `reminders`, `ai`, `ui`, `infra`.
 
-Branch from up-to-date `main`. Delete after merge. Never reuse a branch.
+Branch from up-to-date `main`. Keep merged branches for grading history. Never delete or reuse a merged branch.
 
 ## 3. Commits
 
@@ -95,7 +95,7 @@ Review:
 
 Merge:
 - **Squash and merge** only.
-- Delete the branch.
+- Keep the branch for grading history.
 - Squashed message follows Conventional Commits.
 
 ## 6. Definition of Done

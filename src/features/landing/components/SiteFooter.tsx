@@ -52,6 +52,7 @@ const DEFAULT_GROUPS: FooterGroup[] = [
 ];
 
 const DEFAULT_LEGAL: FooterLink[] = [
+  { label: "Privacy policy", href: "/privacy" },
   { label: "Create a page", href: "/signup" },
   { label: "Log in", href: "/login" },
   { label: "FAQ", href: "#faq" },
