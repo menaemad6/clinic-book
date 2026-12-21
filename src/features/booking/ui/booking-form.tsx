@@ -309,13 +309,18 @@ export default function BookingForm({
           <p className="cb-booking-hint">
             Keep this private link to view or manage your appointment.
           </p>
-          <a className="cb-booking-manage-link" href={`/booking/${encodeURIComponent(manageToken)}`}>
-            Manage your booking
-          </a>
-          <CalendarDownloadLink
-            className="cb-booking-manage-link"
-            href={`/api/bookings/${encodeURIComponent(manageToken)}/calendar`}
-          />
+          <div className="cb-booking-success-actions">
+            <a
+              className="cb-booking-manage-link"
+              href={`/booking/${encodeURIComponent(manageToken)}`}
+            >
+              Manage your booking
+            </a>
+            <CalendarDownloadLink
+              className="cb-booking-manage-link"
+              href={`/api/bookings/${encodeURIComponent(manageToken)}/calendar`}
+            />
+          </div>
         </div>
       ) : (
         <form className="cb-booking-form" onSubmit={submitBooking}>

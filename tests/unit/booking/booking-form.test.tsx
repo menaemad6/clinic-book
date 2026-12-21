@@ -94,7 +94,7 @@ describe("BookingForm", () => {
       "/booking/private-token",
     );
 
-    expect(screen.getByRole("link", { name: "Add to Calendar" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Add to calendar" })).toHaveAttribute(
       "href",
       "/api/bookings/private-token/calendar",
     );

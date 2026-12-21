@@ -214,6 +214,7 @@ test("signup -> onboarding -> publish -> book -> reschedule -> cancel -> dashboa
     await expect(page.getByRole("heading", { name: "Manage your booking" })).toBeVisible();
     await expect(page.getByText("Confirmed").first()).toBeVisible();
     await expect(page.getByText(secondLocation.address).first()).toBeVisible();
+    await page.waitForLoadState("networkidle");
     await page.locator("#manage-date").fill(tomorrow);
     const manageSlots = page.locator(".cb-manage-slots .cb-booking-slot");
     await expect(manageSlots.first()).toBeVisible({ timeout: 20_000 });

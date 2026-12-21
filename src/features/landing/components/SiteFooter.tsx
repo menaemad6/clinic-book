@@ -60,7 +60,7 @@ const DEFAULT_LEGAL: FooterLink[] = [
 
 export function SiteFooter({
   groups = DEFAULT_GROUPS,
-  note = `${APP_NAME} · Phase 1 · English only`,
+  note = `${APP_NAME} · English only`,
   locale = "English",
   legal = DEFAULT_LEGAL,
 }: SiteFooterProps) {

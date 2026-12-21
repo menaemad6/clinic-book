@@ -1,5 +1,4 @@
 import { Heading, Text } from "@once-ui-system/core";
-import Link from "next/link";
 
 import { SiteFooter } from "@/features/landing/components/SiteFooter";
 import { SiteHeader } from "@/features/landing/components/SiteHeader";
@@ -40,11 +39,15 @@ export default function PrivacyPage() {
           <Text onBackground="neutral-weak">Last updated 21 December 2026</Text>
           {sections.map((section) => (
             <section key={section.title} className="cb-privacy-section">
-              <Heading as="h2" variant="heading-strong-l">{section.title}</Heading>
+              <Heading as="h2" variant="heading-strong-l">
+                {section.title}
+              </Heading>
               <p>{section.text}</p>
             </section>
           ))}
-          <Link href="mailto:privacy@klinic.website">Email the platform owner</Link>
+          <a className="cb-link" href="mailto:privacy@klinic.website">
+            Email the platform owner
+          </a>
         </article>
       </main>
       <SiteFooter />
