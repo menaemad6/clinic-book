@@ -27,6 +27,8 @@ Next.js 15.5 · TypeScript · Once UI · Supabase (Postgres, Auth, RLS) · Vites
    - `03-dashboard-and-reminders.md`
    - `04-ai-service-suggestion.md`
 7. [`docs/members/`](docs/members/) — one brief per member
+8. [`docs/SRS.md`](docs/SRS.md) — software requirements (Phase 1 + 2), NFRs, traceability
+9. [`docs/UML.md`](docs/UML.md) — use case, ER, sequence, architecture and state diagrams (Mermaid)
 
 ## Quick start
 
