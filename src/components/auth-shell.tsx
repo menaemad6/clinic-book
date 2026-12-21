@@ -57,6 +57,7 @@ export function AuthShell({
 
         {footer ? <div className={styles.footer}>{footer}</div> : null}
         {note ? <div className={styles.note}>{note}</div> : null}
+        <div className={styles.footer}><a href="/privacy">Privacy policy</a></div>
       </main>
     </div>
   );

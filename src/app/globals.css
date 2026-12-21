@@ -528,6 +528,11 @@ p {
   padding-block: var(--cb-section);
 }
 
+.cb-privacy-section {
+  margin-block: 32px;
+  line-height: 1.6;
+}
+
 .cb-prose {
   max-width: var(--cb-measure);
 }

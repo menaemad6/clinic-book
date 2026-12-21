@@ -57,15 +57,9 @@ Private clinics in Egypt still take bookings by phone and WhatsApp. Receptionist
 - English UI (Arabic + RTL in Phase 2)
 - Deployed, CI green
 
-### Phase 2 — final lab
+### Phase 2 — final lab (deadline 22 December 2026)
 
-- WhatsApp/SMS reminders
-- Payments/deposits
-- Reviews
-- Waitlist
-- Advanced analytics and reports
-- Full test suite, UML, SRS, PDPL consent flow
-- Custom domains
+The final delivery includes the public privacy notice and data inventory, AI clinic chat, booking analytics and CSV export, live email integration and expanded tests. Feature PRs require review before merging. See [PDPL](PDPL.md). Phase 2 prioritizes AI clinic chat, analytics and CSV, email delivery, documentation and privacy notice. Payments, reviews, waitlists and messaging integrations remain outside this delivery.
 
 ### Out of scope (both phases)
 
@@ -168,3 +162,5 @@ Rules:
 - Deployed app: _pending — Vercel Hobby account is at its 200-project limit; free a slot, then `vercel --prod` (region `dxb1`)_
 - Excalidraw (architecture + team): `docs/diagrams/clinic-book.excalidraw`
 - Foundation plan (Once UI, issue #1): `plans/261125-1954-once-ui-foundation/plan.md`
+
+Live app: https://klinic.website

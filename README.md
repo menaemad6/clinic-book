@@ -46,8 +46,18 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 Set `RESEND_API_KEY` and `EMAIL_FROM` to send confirmation and reminder emails. The reminder job is `GET /api/cron/reminders`; the `Reminder job` workflow calls it hourly when `APP_URL` and `CRON_SECRET` repository secrets exist.
 
+## Phase 2
+
+Klinic includes booking, clinic management, email reminders, analytics and AI clinic questions. The public privacy notice is at https://klinic.website/privacy. See [PDPL](docs/PDPL.md) for the data map and [project scope](docs/PROJECT.md).
+
+Run unit tests with `npm test`. Run browser tests with `npm run test:e2e` after installing Playwright Chromium using `npx playwright install chromium`. CI runs the checks configured in .github/workflows.
+
+Configure `GROQ_API_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, and `NEXT_PUBLIC_APP_URL` in the server environment. The reminder workflow needs `APP_URL` and `CRON_SECRET` repository secrets. Keep secrets out of git.
+
 ## Status
 
 Repo initialized · specs complete · GitHub issues, labels, and milestones created. UI: Once UI, English-only Phase 1.
 
 - Design system: `DESIGN.md` + `docs/DESIGN_SYSTEM.md` + `src/app/globals.css`
+
+Live app: https://klinic.website

@@ -20,6 +20,12 @@ The repo contains the **Next.js 15.5 + Once UI foundation**, plus docs, specs, C
 - English only in Phase 1: `lang="en" dir="ltr"`. Arabic + RTL are Phase 2.
 - **Feature work starts after issue #1 is merged.** If `package.json` is missing on your branch, stop and comment: "Blocked: waiting on #1 (scaffold)."
 
+## Phase 2 working state
+
+Final delivery is due 22 December 2026. Keep branches after merge for grading history. Joliano owns email delivery and privacy documentation. Andrew owns SRS/UML and dashboard work. Review Phase 2 PRs before treating features as merged.
+
+The Phase 2 AI chat PR defines `POST /api/ai/chat` with `{ tenantId, messages }` (1–10 messages including a user message). It returns `{ reply, suggestedDoctorId, emergency }`. Confirm the contract after the AI PR merges. See [PDPL](docs/PDPL.md) for data handling.
+
 ## 3. Stack
 
 | Layer | Choice |
