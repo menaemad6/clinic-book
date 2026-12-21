@@ -13,6 +13,7 @@ export const metadata = {
 
 type ManageBookingPageProps = {
   params: Promise<{ token: string }>;
+  searchParams: Promise<{ action?: string }>;
 };
 
 function BookingNotFound() {
@@ -46,8 +47,13 @@ function BookingNotFound() {
   );
 }
 
-export default async function ManageBookingPage({ params }: ManageBookingPageProps) {
+export default async function ManageBookingPage({
+  params,
+  searchParams,
+}: ManageBookingPageProps) {
   const { token } = await params;
+  const { action } = await searchParams;
+  const initialAction = action === "confirm" || action === "cancel" ? action : null;
 
   if (!token) return <BookingNotFound />;
 
@@ -84,6 +90,7 @@ export default async function ManageBookingPage({ params }: ManageBookingPagePro
         token={token}
         doctorId={booking.doctor_id}
         locationId={booking.location_id}
+        initialAction={initialAction}
         initialDetails={{
           status: details.status,
           startAt: details.startAt,

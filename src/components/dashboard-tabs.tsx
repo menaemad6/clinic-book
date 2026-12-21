@@ -21,6 +21,12 @@ const ITEMS: TabItem[] = [
     icon: "calendar",
   },
   {
+    href: "/dashboard/analytics",
+    label: "Analytics",
+    description: "Numbers and CSV export",
+    icon: "barChart",
+  },
+  {
     href: "/dashboard/settings",
     label: "Settings",
     description: "Profile, hours and locations",

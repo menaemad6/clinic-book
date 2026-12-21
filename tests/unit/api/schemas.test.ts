@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  aiSuggestBodySchema,
+  aiChatBodySchema,
   availabilityQuerySchema,
   bookingBodySchema,
   rescheduleBodySchema,
@@ -66,8 +66,35 @@ describe("rescheduleBodySchema", () => {
   });
 });
 
-describe("aiSuggestBodySchema", () => {
-  it("rejects empty text", () => {
-    expect(aiSuggestBodySchema.safeParse({ tenantId: id, text: "   " }).success).toBe(false);
+describe("aiChatBodySchema", () => {
+  it("accepts a valid conversation", () => {
+    expect(
+      aiChatBodySchema.safeParse({
+        tenantId: id,
+        messages: [{ role: "user", content: "Where are you located?" }],
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects empty, overlong, or assistant-only conversations", () => {
+    expect(aiChatBodySchema.safeParse({ tenantId: id, messages: [] }).success).toBe(false);
+    expect(
+      aiChatBodySchema.safeParse({
+        tenantId: id,
+        messages: [{ role: "assistant", content: "Hello" }],
+      }).success,
+    ).toBe(false);
+    expect(
+      aiChatBodySchema.safeParse({
+        tenantId: id,
+        messages: [{ role: "user", content: "x".repeat(1001) }],
+      }).success,
+    ).toBe(false);
+    expect(
+      aiChatBodySchema.safeParse({
+        tenantId: id,
+        messages: Array.from({ length: 11 }, () => ({ role: "user", content: "Hi" })),
+      }).success,
+    ).toBe(false);
   });
 });

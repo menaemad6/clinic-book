@@ -27,6 +27,8 @@ Next.js 15.5 · TypeScript · Once UI · Supabase (Postgres, Auth, RLS) · Vites
    - `03-dashboard-and-reminders.md`
    - `04-ai-service-suggestion.md`
 7. [`docs/members/`](docs/members/) — one brief per member
+8. [`docs/SRS.md`](docs/SRS.md) — software requirements (Phase 1 + 2), NFRs, traceability
+9. [`docs/UML.md`](docs/UML.md) — use case, ER, sequence, architecture and state diagrams (Mermaid)
 
 ## Quick start
 
@@ -41,6 +43,14 @@ npm run dev
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
 ```
+
+## End-to-end tests
+
+```bash
+npm run test:e2e
+```
+
+Playwright covers the full demo path (signup, onboarding with two locations, publish, public booking, reschedule, cancel, dashboard, reminder links) and runs in CI on every push to `main` and every pull request. It uses the Supabase project from `.env.local` locally and the repository secrets in CI; test tenants and bookings are cleaned up automatically.
 
 ## Email and reminders
 

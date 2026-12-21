@@ -8,7 +8,9 @@ test("landing page renders the Klinic offer", async ({ page }) => {
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Appointments, without the phone tag." })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Appointments, without the/i }),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: "Create your page" }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "From signup to a live page in one sitting." })).toBeVisible();
   expect(errors).toEqual([]);

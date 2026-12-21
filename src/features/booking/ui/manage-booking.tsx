@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import type { Slot } from "@/features/booking/core/types";
+import CalendarDownloadLink from "@/features/booking/ui/calendar-download-link";
 
 type BookingDetails = {
   status: "confirmed" | "cancelled" | "blocked";
@@ -21,6 +22,7 @@ type ManageBookingProps = {
   token: string;
   doctorId: string;
   locationId: string;
+  initialAction?: "confirm" | "cancel" | null;
   initialDetails: BookingDetails;
 };
 
@@ -98,17 +100,25 @@ export default function ManageBooking({
   token,
   doctorId,
   locationId,
+  initialAction = null,
   initialDetails,
 }: ManageBookingProps) {
+  const actionable = initialDetails.status === "confirmed";
   const [details, setDetails] = useState(initialDetails);
   const [selectedDate, setSelectedDate] = useState("");
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selectedSlot, setSelectedSlot] = useState("");
   const [busy, setBusy] = useState(false);
   const [loadingSlots, setLoadingSlots] = useState(false);
-  const [message, setMessage] = useState("");
-  const [messageTone, setMessageTone] = useState<MessageTone>("info");
-  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [message, setMessage] = useState(
+    initialAction === "confirm" && actionable ? "Your appointment is confirmed." : "",
+  );
+  const [messageTone, setMessageTone] = useState<MessageTone>(
+    initialAction === "confirm" && actionable ? "success" : "info",
+  );
+  const [confirmCancel, setConfirmCancel] = useState(
+    initialAction === "cancel" && actionable,
+  );
   const canChange = details.status === "confirmed";
   const today = cairoDate(new Date().toISOString());
 
@@ -275,6 +285,12 @@ export default function ManageBooking({
             </dl>
 
             <div className="cb-manage-actions">
+              {canChange ? (
+                <CalendarDownloadLink
+                  className="cb-manage-secondary"
+                  href={`/api/bookings/${encodeURIComponent(token)}/calendar`}
+                />
+              ) : null}
               {details.locationMapUrl ? (
                 <a
                   className="cb-manage-secondary"
