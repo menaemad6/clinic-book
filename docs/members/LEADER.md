@@ -116,7 +116,7 @@ GET  /api/availability?doctorId=&date=        → { slots: [...] }
 POST /api/bookings                            → { booking, manageToken }   # also sends confirmation email
 POST /api/bookings/[token]/reschedule         → { booking }
 POST /api/bookings/[token]/cancel             → { booking }
-POST /api/ai/suggest                          → { doctorId, urgency, reason }
+POST /api/ai/chat                             → { reply, suggestedDoctorId, emergency }
 ```
 
 Ship these as stubs first so Joliano, Abanob, and Andrew can build in parallel.

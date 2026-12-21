@@ -2,7 +2,7 @@ import { Button, Column, Grid, Heading, Logo, Row, Tag, Text } from "@once-ui-sy
 import { notFound } from "next/navigation";
 
 import { SectionHeading } from "@/components/section-heading";
-import { AiSuggestionPanel } from "@/features/ai/AiSuggestionPanel";
+import { AiChatWidget } from "@/features/ai/AiChatWidget";
 import BookingForm from "@/features/booking/ui/booking-form";
 import DoctorProfile from "@/features/doctor-page/doctor-profile";
 import { groupBookableDoctors } from "@/features/doctor-page/public-page-model";
@@ -129,11 +129,6 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
             {locationCount > 0 ? (
               <Button href="#locations" variant="tertiary" size="s">
                 Locations
-              </Button>
-            ) : null}
-            {aiDoctors.length > 0 ? (
-              <Button href="#ai-help" variant="tertiary" size="s">
-                AI help
               </Button>
             ) : null}
           </Row>
@@ -454,22 +449,6 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
         </Column>
       </section>
 
-      {aiDoctors.length > 0 ? (
-        <section className="cb-public-section cb-public-section--muted" id="ai-help">
-          <Column className="cb-container" gap="32">
-            <SectionHeading
-              align="center"
-              eyebrow="AI ASSISTANT"
-              title="Need a hand choosing?"
-              description="Describe what is going on and we will suggest a doctor. This is not a diagnosis."
-            />
-            <Column fillWidth maxWidth="m" style={{ marginInline: "auto" }}>
-              <AiSuggestionPanel tenantId={tenant.id} doctors={aiDoctors} />
-            </Column>
-          </Column>
-        </section>
-      ) : null}
-
       <footer className="cb-container cb-public-footer">
         <Row horizontal="between" vertical="center" gap="16" wrap>
           <Column gap="4">
@@ -496,6 +475,8 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
           </Row>
         </Row>
       </footer>
+
+      <AiChatWidget tenantId={tenant.id} clinicName={tenant.name} doctors={aiDoctors} />
     </Column>
   );
 }

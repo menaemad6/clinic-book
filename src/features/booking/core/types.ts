@@ -1,7 +1,5 @@
 export type BookingStatus = "confirmed" | "cancelled" | "blocked";
 
-export type Urgency = "routine" | "soon" | "emergency";
-
 export type Slot = {
   startAt: string;
   endAt: string;
@@ -14,12 +12,6 @@ export type BookingDTO = {
   endAt: string;
   status: BookingStatus;
   locationId: string;
-};
-
-export type AiSuggestion = {
-  doctorId: string | null;
-  urgency: Urgency;
-  reason: string;
 };
 
 export type PatientInput = {

@@ -30,12 +30,29 @@ export const rescheduleBodySchema = z.object({
   startAt: isoDateTime,
 });
 
-export const aiSuggestBodySchema = z.object({
+export const aiChatMessageSchema = z
+  .object({
+    role: z.enum(["user", "assistant"]),
+    content: z.string().trim().min(1).max(2000),
+  })
+  .refine((message) => message.role !== "user" || message.content.length <= 1000, {
+    message: "Question must be 1000 characters or fewer.",
+    path: ["content"],
+  });
+
+export const aiChatBodySchema = z.object({
   tenantId: uuid,
-  text: z.string().trim().min(1).max(1000),
+  messages: z
+    .array(aiChatMessageSchema)
+    .min(1)
+    .max(10)
+    .refine((messages) => messages.some((message) => message.role === "user"), {
+      message: "Ask a question to get started.",
+      path: ["messages"],
+    }),
 });
 
 export type AvailabilityQuery = z.infer<typeof availabilityQuerySchema>;
 export type BookingBody = z.infer<typeof bookingBodySchema>;
 export type RescheduleBody = z.infer<typeof rescheduleBodySchema>;
-export type AiSuggestBody = z.infer<typeof aiSuggestBodySchema>;
+export type AiChatBody = z.infer<typeof aiChatBodySchema>;
