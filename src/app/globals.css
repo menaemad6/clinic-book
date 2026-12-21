@@ -533,6 +533,17 @@ p {
   line-height: 1.6;
 }
 
+.cb-privacy-section h2 {
+  margin: 0 0 8px;
+}
+
+.cb-privacy-section p {
+  margin: 0;
+  color: var(--cb-ink-muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
 .cb-prose {
   max-width: var(--cb-measure);
 }
@@ -938,6 +949,18 @@ a:focus-visible {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.cb-booking-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.cb-booking-success-actions .cb-booking-message,
+.cb-manage-actions .cb-booking-message {
+  flex-basis: 100%;
 }
 
 @media (max-width: 480px) {

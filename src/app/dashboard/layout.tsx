@@ -47,6 +47,7 @@ const FOOTER_GROUPS = [
 const FOOTER_LEGAL = [
   { label: "Public site", href: "/" },
   { label: "My bookings", href: "/bookings" },
+  { label: "Privacy policy", href: "/privacy" },
 ];
 
 function NoTenantCard() {

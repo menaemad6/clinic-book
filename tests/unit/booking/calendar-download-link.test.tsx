@@ -31,7 +31,7 @@ describe("CalendarDownloadLink", () => {
 
     render(<CalendarDownloadLink href="/api/bookings/token/calendar" className="link" />);
     await act(async () => {
-      fireEvent.click(screen.getByRole("link", { name: "Add to Calendar" }));
+      fireEvent.click(screen.getByRole("link", { name: "Add to calendar" }));
     });
 
     expect(fetchMock).toHaveBeenCalledWith("/api/bookings/token/calendar");
@@ -52,7 +52,7 @@ describe("CalendarDownloadLink", () => {
     );
 
     render(<CalendarDownloadLink href="/api/bookings/token/calendar" className="link" />);
-    fireEvent.click(screen.getByRole("link", { name: "Add to Calendar" }));
+    fireEvent.click(screen.getByRole("link", { name: "Add to calendar" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Unable to download the calendar. Please try again.",

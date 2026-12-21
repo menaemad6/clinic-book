@@ -38,7 +38,7 @@ describe("ManageBooking", () => {
       />,
     );
 
-    expect(screen.getByRole("link", { name: "Add to Calendar" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Add to calendar" })).toHaveAttribute(
       "href",
       "/api/bookings/private%2Ftoken%3Fx/calendar",
     );
@@ -56,7 +56,7 @@ describe("ManageBooking", () => {
         />,
       );
 
-      expect(screen.queryByRole("link", { name: "Add to Calendar" })).toBeNull();
+      expect(screen.queryByRole("link", { name: "Add to calendar" })).toBeNull();
     },
   );
   it("loads same-location availability and reschedules with the manage token", async () => {
@@ -89,7 +89,7 @@ describe("ManageBooking", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirm new appointment" }));
 
     expect(await screen.findByText("Your appointment has been rescheduled.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Add to Calendar" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Add to calendar" })).toHaveAttribute(
       "href",
       "/api/bookings/private-token/calendar",
     );
@@ -117,7 +117,7 @@ describe("ManageBooking", () => {
         initialDetails={details}
       />,
     );
-    fireEvent.click(screen.getByRole("link", { name: "Add to Calendar" }));
+    fireEvent.click(screen.getByRole("link", { name: "Add to calendar" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Unable to download the calendar. Please try again.",
@@ -159,7 +159,7 @@ describe("ManageBooking", () => {
 
     expect(await screen.findByText("Your appointment has been cancelled.")).toBeInTheDocument();
     expect(screen.getByText("Cancelled")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Add to Calendar" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Add to calendar" })).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith("/api/bookings/private-token/cancel", {
       method: "POST",
     });

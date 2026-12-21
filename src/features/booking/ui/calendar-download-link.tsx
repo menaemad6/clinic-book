@@ -43,7 +43,7 @@ export default function CalendarDownloadLink({ href, className }: CalendarDownlo
   return (
     <>
       <a className={className} href={href} download onClick={downloadCalendar} aria-busy={loading}>
-        Add to Calendar
+        Add to calendar
       </a>
       {error ? (
         <span className="cb-booking-message cb-booking-message-error" role="alert">

@@ -472,6 +472,9 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
                 {ctaLabel}
               </Button>
             ) : null}
+            <Button href="/privacy" variant="tertiary" size="s">
+              Privacy policy
+            </Button>
           </Row>
         </Row>
       </footer>
