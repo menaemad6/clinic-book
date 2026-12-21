@@ -46,7 +46,11 @@ export async function sendDueReminders(now = new Date()): Promise<ReminderRun> {
     }
 
     const message = bookingEmail(details, "reminder");
-    const sent = await sendEmail({ to: details.patientEmail, ...message });
+    const sent = await sendEmail({
+      to: details.patientEmail,
+      ...message,
+      idempotencyKey: `booking/${row.booking_id}/reminder`,
+    });
     if (sent.sent) {
       await admin.from("reminders").update({ sent_at: now.toISOString() }).eq("id", row.id);
       result.sent += 1;

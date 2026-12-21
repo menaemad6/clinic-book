@@ -6,6 +6,7 @@ export type EmailMessage = {
   subject: string;
   html: string;
   text: string;
+  idempotencyKey?: string;
 };
 
 export type EmailResult = { sent: boolean; skipped?: boolean };
@@ -19,6 +20,7 @@ async function sendOnce(message: EmailMessage): Promise<boolean> {
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",
+      ...(message.idempotencyKey ? { "Idempotency-Key": message.idempotencyKey } : {}),
     },
     body: JSON.stringify({
       from: EMAIL_FROM ?? `${APP_NAME} <no-reply@${APP_DOMAIN}>`,

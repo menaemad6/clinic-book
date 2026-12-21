@@ -15,6 +15,7 @@ const FOOTER_GROUPS = [
     title: "Clinic",
     links: [
       { label: "Day view", href: "/dashboard" },
+      { label: "Analytics", href: "/dashboard/analytics" },
       { label: "Settings", href: "/dashboard/settings" },
       { label: "Team", href: "/dashboard/settings/team" },
     ],

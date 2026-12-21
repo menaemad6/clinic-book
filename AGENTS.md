@@ -188,9 +188,9 @@ body: { startAt }
 POST /api/bookings/[token]/cancel
 → { booking }
 
-POST /api/ai/suggest
-body: { tenantId, text }
-→ { doctorId, urgency, reason }
+POST /api/ai/chat
+body: { tenantId, messages: [{ role: "user" | "assistant", content }] }
+→ { reply, suggestedDoctorId, emergency }
 ```
 
 If a shape is missing a field you need, comment on issue **#6**. Do not invent a parallel API.
@@ -202,7 +202,7 @@ If a shape is missing a field you need, comment on issue **#6**. Do not invent a
 - Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` may reach the browser.
 - Rate-limit signup and booking.
 - Booking pages are public by design; dashboards require auth.
-- The AI key is server-only. Never expose it to the client.
+- The AI key (GROQ_API_KEY) is server-only. Never expose it to the client.
 
 ## 13. If blocked or unsure
 
