@@ -36,7 +36,11 @@ export async function sendBookingConfirmation(bookingId: string): Promise<void> 
   }
 
   const message = bookingEmail(details, "confirmation");
-  const result = await sendEmail({ to: details.patientEmail, ...message });
+  const result = await sendEmail({
+    to: details.patientEmail,
+    ...message,
+    idempotencyKey: `booking/${bookingId}/confirmation`,
+  });
 
   if (result.sent && marker) {
     await admin
