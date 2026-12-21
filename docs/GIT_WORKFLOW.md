@@ -107,7 +107,7 @@ Merge:
 - Issue closed, board → Done
 - Spec/docs updated
 
-## 7. CI
+## 7. CI/CD
 
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request:
 1. Install (cached, `npm ci`)
@@ -118,6 +118,14 @@ Merge:
 6. Playwright E2E full demo path (`signup -> onboarding -> publish -> book -> reschedule -> cancel -> dashboard -> reminder links`) against the seeded Supabase project.
 
 A PR cannot merge while CI is red.
+
+`.github/workflows/cd.yml` runs on every push to `main` and via manual `workflow_dispatch`:
+1. Pull the Vercel production environment (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` repository secrets)
+2. Build production artifacts with Vercel CLI
+3. Deploy prebuilt production artifacts to `klinic.website`
+4. Verify the production root and seeded clinic subdomain respond successfully
+
+`.github/workflows/reminders.yml` calls the protected reminder endpoint hourly. All workflow secret values live in GitHub Actions secrets — never in git.
 
 ## 8. Project board
 
