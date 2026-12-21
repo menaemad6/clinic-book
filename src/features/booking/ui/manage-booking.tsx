@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import type { Slot } from "@/features/booking/core/types";
+import CalendarDownloadLink from "@/features/booking/ui/calendar-download-link";
 
 type BookingDetails = {
   status: "confirmed" | "cancelled" | "blocked";
@@ -275,6 +276,12 @@ export default function ManageBooking({
             </dl>
 
             <div className="cb-manage-actions">
+              {canChange ? (
+                <CalendarDownloadLink
+                  className="cb-manage-secondary"
+                  href={`/api/bookings/${encodeURIComponent(token)}/calendar`}
+                />
+              ) : null}
               {details.locationMapUrl ? (
                 <a
                   className="cb-manage-secondary"

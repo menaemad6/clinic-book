@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { BookingRequest, Slot } from "@/features/booking/core/types";
+import CalendarDownloadLink from "@/features/booking/ui/calendar-download-link";
 
 type BookingFormProps = {
   doctorId: string;
@@ -121,7 +122,7 @@ export default function BookingForm({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [loadingBooking, setLoadingBooking] = useState(false);
-  const [manageUrl, setManageUrl] = useState("");
+  const [manageToken, setManageToken] = useState("");
   const [confirmation, setConfirmation] = useState<{
     startAt: string;
     location: (typeof locations)[number];
@@ -150,7 +151,7 @@ export default function BookingForm({
     setSlots([]);
     setSelectedSlot("");
     showMessage("");
-    setManageUrl("");
+    setManageToken("");
     setConfirmation(null);
 
     if (!selectedDate) return;
@@ -252,7 +253,7 @@ export default function BookingForm({
         return;
       }
 
-      setManageUrl(`/booking/${encodeURIComponent(result.manageToken)}`);
+      setManageToken(result.manageToken);
       setConfirmation({
         startAt: result.booking?.startAt ?? selectedSlot,
         location: locations.find((location) => location.id === locationId) ?? defaultLocation!,
@@ -280,7 +281,7 @@ export default function BookingForm({
         </div>
       </div>
 
-      {manageUrl && confirmation ? (
+      {manageToken && confirmation ? (
         <div className="cb-booking-success" role="status">
           <span className="cb-success-mark" aria-hidden="true">
             ✓
@@ -308,9 +309,13 @@ export default function BookingForm({
           <p className="cb-booking-hint">
             Keep this private link to view or manage your appointment.
           </p>
-          <a className="cb-booking-manage-link" href={manageUrl}>
+          <a className="cb-booking-manage-link" href={`/booking/${encodeURIComponent(manageToken)}`}>
             Manage your booking
           </a>
+          <CalendarDownloadLink
+            className="cb-booking-manage-link"
+            href={`/api/bookings/${encodeURIComponent(manageToken)}/calendar`}
+          />
         </div>
       ) : (
         <form className="cb-booking-form" onSubmit={submitBooking}>
